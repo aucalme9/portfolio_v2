@@ -7,8 +7,8 @@
 //   · 마우스가 없으면 스스로 크게 떠돎
 //   · 칸 안쪽은 꽉 찬 글자, 칸 밖으로 나간 부분은 사선 해칭
 //   · 글자 칸마다 크기가 다름 (Hero.css 의 --s 글자 배율 / --h 칸 높이 비율)
-//   · 소개 문구도 대형 타이포 — 단어마다 꽉 찬 글자 / 해칭 글자 교차
-//  [숨은 프로젝트] o · k · s 칸 = 프로젝트 01 · 02 · 03
+//   · 소개 문구도 대형 타이포
+//  [숨은 링크] o · k · s 칸 = 프로젝트 01 · 02 · 03 / w = About / r = Contact
 //     올리면 이미지가 비치고 커서 옆에 프로젝트 이름, 클릭하면 상세로 이동
 //  [내용수정] 문장 = strings.js → hero.* , 이름 = profile.name , 숨은 프로젝트 = PEEK
 //  [움직임 세기] 아래 DEPTH / MOTION
@@ -25,6 +25,12 @@ import './Hero.css'
 
 // [내용수정] 어느 글자 칸에 몇 번째 프로젝트를 숨길지 (projects.js 배열 순서, 0부터)
 const PEEK = { o: 0, k: 1, s: 2 }
+
+// [내용수정] 프로젝트가 없는 칸 → 페이지 연결 (커서 옆 이름표 문구도 여기서)
+const PAGES = {
+  w: { to: '/about', label: { ko: 'ABOUT — 소개', en: 'ABOUT' } },
+  r: { to: '/contact', label: { ko: 'CONTACT — 연락처', en: 'CONTACT' } },
+}
 
 // [움직임 세기] 글자별 마우스 추종 거리(px) — dx: 좌우, dy: 상하
 const DEPTH = {
@@ -49,43 +55,42 @@ const MOTION = {
 
 const LETTERS = ['w', 'o', 'r', 'k', 's']
 
-// 소개 문구 — 단어마다 꽉 찬 글자 / 사선 해칭 글자를 번갈아 (WORKS 글자와 같은 표현)
-//  start = 첫 단어 스타일 (0: 꽉 찬 글자부터, 1: 해칭부터)
-function Phrase({ text, className, start = 0 }) {
-  const words = text.split(' ').filter(Boolean)
-  return (
-    <p className={`ph-line ${className}`}>
-      {words.map((w, i) => (
-        <span key={i} className={`ph-word${(i + start) % 2 ? ' ph-word--hatch' : ''}`}>{w}</span>
-      ))}
-    </p>
-  )
+// 소개 문구 — 대형 타이포 한 줄
+function Phrase({ text, className }) {
+  return <p className={`ph-line ${className}`}>{text}</p>
 }
 
 // 글자 칸 — 해칭 글자(칸 밖까지) + 칸 안에서만 보이는 꽉 찬 글자 (+ 숨은 프로젝트)
 function Cell({ ch, className, lang, register }) {
   const p = PEEK[ch] != null ? projects[PEEK[ch]] : null
+  const page = PAGES[ch]
   const [imgOk, setImgOk] = useState(true)
+  // 이 칸이 연결되는 곳: 프로젝트 / 페이지 / 없음
+  const target = p
+    ? { to: `/projects/${p.slug}`, label: `P.${p.index} — ${p.title[lang]}`, img: p.cover }
+    : page
+      ? { to: page.to, label: page.label[lang], img: '' }
+      : null
   const inner = (
     <>
       <span className="ph-glyph ph-glyph--hatch" aria-hidden="true" ref={(el) => register(ch, 'hatch', el)}>{ch}</span>
       <span className="ph-clip">
-        {p && (p.cover && imgOk
-          ? <img className="ph-peek" src={asset(p.cover)} alt="" onError={() => setImgOk(false)} />
+        {target && (target.img && imgOk
+          ? <img className="ph-peek" src={asset(target.img)} alt="" onError={() => setImgOk(false)} />
           : <span className="ph-peek ph-peek--empty" />)}
         <span className="ph-glyph ph-glyph--solid" ref={(el) => register(ch, 'solid', el)}>{ch}</span>
       </span>
     </>
   )
   const cellRef = (el) => register(ch, 'cell', el)
-  if (!p) return <div className={`ph-cell ${className}`} ref={cellRef}>{inner}</div>
+  if (!target) return <div className={`ph-cell ${className}`} ref={cellRef}>{inner}</div>
   return (
     <Link
-      to={`/projects/${p.slug}`}
+      to={target.to}
       ref={cellRef}
       className={`ph-cell ph-cell--peek ${className}`}
-      data-peek={`P.${p.index} — ${p.title[lang]}`}
-      aria-label={`P.${p.index} ${p.title[lang]}`}
+      data-peek={target.label}
+      aria-label={target.label}
     >
       {inner}
     </Link>
@@ -209,10 +214,10 @@ export default function Hero({ style }) {
         <div className="ph">
           <Cell ch="w" className="ph-w" lang={lang} register={register} />
           <Cell ch="o" className="ph-o ph-crop-r" lang={lang} register={register} />
-          <Phrase text={line1} className="ph-line1" start={0} />
+          <Phrase text={line1} className="ph-line1" />
           <Cell ch="r" className="ph-r" lang={lang} register={register} />
           <Cell ch="k" className="ph-k" lang={lang} register={register} />
-          <Phrase text={line2} className="ph-line2" start={1} />
+          <Phrase text={line2} className="ph-line2" />
           <Cell ch="s" className="ph-s" lang={lang} register={register} />
         </div>
 
