@@ -1,9 +1,0 @@
-/* Home — 구조는 src/pages/Home.jsx (포스터는 Hero.css, 작업 목록은 WorkIndex.css) */
-
-.home-works__label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-3);
-}

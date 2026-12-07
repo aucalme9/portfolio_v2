@@ -2,7 +2,12 @@
    12칸 그리드 위에 글자 칸(.ph-cell)과 문장 줄(.ph-line)을 배치.
    [크기조정] 대형 글자 크기 = --L / [레이아웃조정] 각 칸의 grid-column */
 
-.hero { overflow-x: clip; }   /* 오른쪽으로 잘려 나가는 글자가 가로 스크롤을 만들지 않게 */
+.hero {
+  position: relative;
+  overflow-x: clip;     /* 오른쪽으로 잘려 나가는 글자가 가로 스크롤을 만들지 않게 */
+  min-height: calc(100vh - 64px);   /* 홈은 포스터 한 장이 화면을 채움 */
+  cursor: crosshair;
+}
 
 .ph {
   --L: clamp(7rem, 22vw, 19rem);       /* 대형 글자 크기 */
@@ -29,6 +34,9 @@
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--color-text-primary);
+  /* 마우스 위치(--px, --py: -1~1) × 글자별 거리(--dx, --dy) 만큼 칸 안에서 이동 */
+  translate: calc(var(--px, 0) * var(--dx, 0) * 1px) calc(var(--py, 0) * var(--dy, 0) * 1px);
+  z-index: 1;
 }
 /* 칸에 글자를 넣고 잘라낼 방향 — 아래(b) / 위(t) / 오른쪽(r)
    (소문자 몸통 높이 ≈ 0.53L, 칸 높이 0.40L → 글자 1/4 정도가 칸 선에서 잘림) */
@@ -117,4 +125,97 @@
   .ph-m-right { right: -16px; }
   /* 좁은 화면에서는 겹치는 치수선 일부 생략 */
   .ph .ph-d, .ph .ph-m-out-left { display: none; }
+}
+
+/* ═══ 인터랙션 ═══════════════════════════════════════════════════════════ */
+
+/* 도면 커서 — 히어로 전체를 덮는 점선 기준선 + 좌표 (마우스가 있을 때만) */
+.ph-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.ph-cursor.is-on { opacity: 1; }
+.ph-cursor__v,
+.ph-cursor__h {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ph-cursor__v {
+  height: 100%;
+  border-left: 1px dashed var(--color-purple-400);
+  transform: translateX(var(--cx, 0));
+  opacity: 0.55;
+}
+.ph-cursor__h {
+  width: 100%;
+  border-top: 1px dashed var(--color-purple-400);
+  transform: translateY(var(--cy, 0));
+  opacity: 0.55;
+}
+.ph-cursor__read {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(calc(var(--cx, 0) + 14px), calc(var(--cy, 0) + 12px));
+  padding: 2px 6px;
+  white-space: nowrap;
+  color: var(--color-purple-400);
+  background: rgba(var(--color-bg-rgb), 0.85);
+  border: 1px solid var(--color-purple-muted);
+}
+.ph-cursor.is-peek .ph-cursor__read {
+  color: var(--color-text-primary);
+  border-color: var(--color-purple-400);
+}
+
+/* 숨은 프로젝트 칸 — 평소엔 작은 P.0x 표식만, 마우스를 올리면 대표 이미지가 비침 */
+.ph-cell--peek { display: block; cursor: pointer; }
+.ph-peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: grayscale(1) contrast(1.1);
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+.ph-peek--empty { background: var(--hatch); }
+.ph-peek__tag {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  z-index: 2;
+  color: var(--color-text-tertiary);
+  transition: color 200ms ease;
+}
+.ph-cell--peek:hover .ph-peek,
+.ph-cell--peek:focus-visible .ph-peek { opacity: 0.85; filter: grayscale(0.2); }
+.ph-cell--peek:hover .ph-letter,
+.ph-cell--peek:focus-visible .ph-letter {
+  color: transparent;                                   /* 글자를 외곽선만 남겨 이미지가 비치게 */
+  -webkit-text-stroke: 1.5px var(--color-text-primary);
+}
+.ph-cell--peek:hover .ph-peek__tag { color: var(--color-purple-400); }
+.ph-cell--peek:hover { border-color: var(--color-purple-400); border-style: solid; }
+
+/* 정보 블록의 INDEX 링크 */
+.ph-info__index { color: var(--color-text-primary); transition: color var(--transition-base); }
+.ph-info__index:hover { color: var(--color-purple-400); }
+
+/* 터치 화면(마우스 없음): 커서 숨김, 숨은 프로젝트 이미지를 옅게 항상 노출 */
+@media (hover: none) {
+  .hero { cursor: auto; }
+  .ph-cursor { display: none; }
+  .ph-peek { opacity: 0.28; }
+  .ph-peek__tag { color: var(--color-purple-400); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-cell > .ph-letter { translate: none; }
 }
