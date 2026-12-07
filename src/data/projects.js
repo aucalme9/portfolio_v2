@@ -105,10 +105,15 @@ export const projects = [
       poster: '/assets/projects/award/result/still-03.jpg',
     },
     fields: {
-      // [내용수정] 작품 내용·주요 작업은 추후 작성 예정 — 받으면 교체
+      // [내용수정] 주요 작업은 추후 작성 예정 — 받으면 교체
       overview: t(
         'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 수상작. TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
         'An award-winning work at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data.',
+      ),
+      // 작품 설명 (공모전 출품 원문)
+      statement: t(
+        '어쩌면 존재했을지도 모를, 혹은 역사에 기록될 만한 사건이 되었을지도 모르는 시간대를 그의 시각을 빌려 표현한 작품이다. 그는 현재의 모습을 가장 찬란하게 바라볼 수 있는 눈을 지닌 존재라 생각된다. 만약 그가 조금 더 나은 세상에 태어났거나, 더 발전된 시간대에 살았다면 더욱 아름다운 시선으로 가장 찬란히 빛나는 작품을 만들어냈을지도 모른다. 본 작업은 감히 그의 시야를 모방하고 시선을 인용하여, 존재했을지도 모를 순간과 가능성의 장면을 표현하고자 하였다.',
+        'A work that portrays, through his eyes, a time that may once have existed — or might have become an event worth recording in history. I believe he is someone with eyes that can see the present at its most radiant. Had he been born into a slightly better world, or lived in a more advanced time, he might have created even more radiant works through an even more beautiful gaze. This work dares to imitate his field of view and borrow his gaze, to depict moments that may have existed and scenes of possibility.',
       ),
       keyWork: [
         t('Polycam 3D 스캔 데이터를 포인트 클라우드로 변환', 'Converting Polycam 3D scan data into a point cloud'),

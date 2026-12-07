@@ -35,6 +35,7 @@ export default function ProjectDetail() {
 
   // 선택 섹션 (projects.js 에 넣었을 때만 표시) — 핵심 내용 아래 이어서 나옴
   const extras = [
+    has(f.statement) && { key: 'statement', label: L.statement, body: f.statement },
     has(f.concept) && { key: 'concept', label: L.concept, body: f.concept },
     has(f.process) && { key: 'process', label: L.process, body: f.process },
     has(f.result) && { key: 'result', label: L.result, body: f.result },
