@@ -1,13 +1,15 @@
 // ═══════════════════════════════════════════════════════════════════════════
-//  홈 포스터 — 'works' 대형 글자 + 계기판 위젯 + 하단 3단 정보 + 흐르는 띠
+//  홈 포스터 — 타이포그래피만으로 구성: 대형 'works' 글자 + 소개 두 줄 + 하단 이름 정보
 //
-//  [구성]
-//   · 글자 칸: 칸 안쪽은 꽉 찬 글자, 칸 밖으로 나간 부분은 사선 해칭으로 이어짐
-//   · 글자는 마우스를 따라, 마우스가 없으면 천천히 스스로 떠돎
-//   · 숨은 프로젝트: o · k · s 칸 = 프로젝트 01 · 02 · 03 (올리면 이미지가 비치고, 클릭하면 이동)
-//   · 계기판(다이얼 · 레벨 · 노드 · 신호 · 상태)은 components/hero/HudWidgets.jsx
-//   · 도면 커서: 점선 기준선 + 좌표 / 프로젝트 이름
-//  [내용수정] 문장 = strings.js → hero.* , 이름 = profile.name , 숨은 프로젝트 = 아래 PEEK
+//  [움직임]
+//   · 글자마다 스프링: 마우스를 따라 크게 밀려가고, 늦게 따라오며 튕기듯 멈춤
+//   · 빠르게 움직이면 진행 방향으로 기울어짐(skew), 커서 가까운 글자는 커지며 밀려남
+//   · 마우스가 없으면 스스로 크게 떠돎
+//   · 칸 안쪽은 꽉 찬 글자, 칸 밖으로 나간 부분은 사선 해칭
+//  [숨은 프로젝트] o · k · s 칸 = 프로젝트 01 · 02 · 03
+//     올리면 이미지가 비치고 커서 옆에 프로젝트 이름, 클릭하면 상세로 이동
+//  [내용수정] 문장 = strings.js → hero.* , 이름 = profile.name , 숨은 프로젝트 = PEEK
+//  [움직임 세기] 아래 DEPTH / MOTION
 //  [레이아웃조정] src/components/Hero.css (.ph-*)
 // ═══════════════════════════════════════════════════════════════════════════
 import { useEffect, useRef, useState } from 'react'
@@ -16,48 +18,57 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
 import { projects } from '../data/projects'
 import { asset } from '../utils/asset'
-import { Measure, Cross } from './Marks'
-import { subscribe, pointer, leave, setVisible } from './hero/heroLoop'
-import { Dial, Meter, Matrix, Burst, Status, Ticker } from './hero/HudWidgets'
+import { subscribe, pointer, leave, setVisible, reduced } from './hero/heroLoop'
 import './Hero.css'
 
 // [내용수정] 어느 글자 칸에 몇 번째 프로젝트를 숨길지 (projects.js 배열 순서, 0부터)
 const PEEK = { o: 0, k: 1, s: 2 }
 
-// [움직임 세기] 글자별 반응 거리(px) — dx: 좌우, dy: 상하. 0 이면 고정
+// [움직임 세기] 글자별 마우스 추종 거리(px) — dx: 좌우, dy: 상하
 const DEPTH = {
-  w: { dx: 22, dy: 18 },
-  o: { dx: -30, dy: 14 },
-  r: { dx: 16, dy: -22 },
-  k: { dx: -22, dy: 24 },
-  s: { dx: 28, dy: 16 },
+  w: { dx: 90, dy: 46 },
+  o: { dx: -120, dy: 36 },
+  r: { dx: 70, dy: -60 },
+  k: { dx: -84, dy: 64 },
+  s: { dx: 110, dy: 42 },
 }
 
+// [움직임 세기] 공통 값
+const MOTION = {
+  stiffness: 0.055,   // 스프링 당기는 힘 (클수록 빠르게 따라감)
+  damping: 0.84,      // 감쇠 (작을수록 오래 출렁임)
+  skew: 0.9,          // 속도 → 기울기 배율
+  maxSkew: 22,        // 최대 기울기(도)
+  near: 0.22,         // 커서 가까운 글자 확대량 (0.22 = 22%)
+  push: 70,           // 커서 가까운 글자가 밀려나는 거리(px)
+  idle: 1,            // 마우스 없을 때 떠도는 크기 (0 = 정지)
+}
+
+const LETTERS = ['w', 'o', 'r', 'k', 's']
+
 // 글자 칸 — 해칭 글자(칸 밖까지) + 칸 안에서만 보이는 꽉 찬 글자 (+ 숨은 프로젝트)
-function Cell({ ch, className, children, lang }) {
+function Cell({ ch, className, lang, register }) {
   const p = PEEK[ch] != null ? projects[PEEK[ch]] : null
-  const style = { '--dx': DEPTH[ch].dx, '--dy': DEPTH[ch].dy }
   const [imgOk, setImgOk] = useState(true)
   const inner = (
     <>
-      <span className="ph-glyph ph-glyph--hatch" aria-hidden="true">{ch}</span>
+      <span className="ph-glyph ph-glyph--hatch" aria-hidden="true" ref={(el) => register(ch, 'hatch', el)}>{ch}</span>
       <span className="ph-clip">
         {p && (p.cover && imgOk
           ? <img className="ph-peek" src={asset(p.cover)} alt="" onError={() => setImgOk(false)} />
           : <span className="ph-peek ph-peek--empty" />)}
-        <span className="ph-glyph ph-glyph--solid">{ch}</span>
+        <span className="ph-glyph ph-glyph--solid" ref={(el) => register(ch, 'solid', el)}>{ch}</span>
       </span>
-      {p && <span className="sys-label ph-peek__tag">P.{p.index}</span>}
-      {children}
     </>
   )
-  if (!p) return <div className={`ph-cell ${className}`} style={style}>{inner}</div>
+  const cellRef = (el) => register(ch, 'cell', el)
+  if (!p) return <div className={`ph-cell ${className}`} ref={cellRef}>{inner}</div>
   return (
     <Link
       to={`/projects/${p.slug}`}
+      ref={cellRef}
       className={`ph-cell ph-cell--peek ${className}`}
-      style={style}
-      data-peek={`P.${p.index} ${p.title[lang]}`}
+      data-peek={`P.${p.index} — ${p.title[lang]}`}
       aria-label={`P.${p.index} ${p.title[lang]}`}
     >
       {inner}
@@ -71,58 +82,95 @@ export default function Hero({ style }) {
   const last = projects[projects.length - 1]?.index || '01'
 
   const heroRef = useRef(null)
-  const phRef = useRef(null)
-  const cursorRef = useRef(null)
-  const readRef = useRef(null)
+  const tagRef = useRef(null)
+  const parts = useRef({})   // { w: { cell, hatch, solid }, ... }
+  const register = (ch, kind, el) => {
+    parts.current[ch] = parts.current[ch] || {}
+    parts.current[ch][kind] = el
+  }
 
   useEffect(() => {
     const hero = heroRef.current
-    const ph = phRef.current
-    const cursor = cursorRef.current
-    const read = readRef.current
-    if (!hero || !ph || !cursor || !read) return
+    const tag = tagRef.current
+    if (!hero || !tag) return
 
-    // 화면에 보일 때만 루프 실행
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
     io.observe(hero)
 
-    let peekLabel = ''
     const onMove = (e) => {
       if (e.pointerType === 'touch') return
       pointer(e.clientX, e.clientY, hero.getBoundingClientRect())
       const peek = e.target.closest?.('[data-peek]')
-      peekLabel = peek ? peek.dataset.peek : ''
-      cursor.classList.add('is-on')
-      cursor.classList.toggle('is-peek', !!peek)
+      if (peek) {
+        tag.textContent = `${peek.dataset.peek} →`
+        tag.classList.add('is-on')
+      } else {
+        tag.classList.remove('is-on')
+      }
     }
     const onLeave = () => {
       leave()
-      cursor.classList.remove('is-on', 'is-peek')
+      tag.classList.remove('is-on')
     }
     hero.addEventListener('pointermove', onMove)
     hero.addEventListener('pointerleave', onLeave)
 
-    // 매 프레임: 커서 선 위치 + 글자 이동(마우스 / 자율 떠돎)
-    const cur = { x: 0, y: 0, nx: 0, ny: 0 }
-    let first = true
+    // 글자별 스프링 상태
+    const S = {}
+    LETTERS.forEach((ch) => { S[ch] = { x: 0, y: 0, vx: 0, vy: 0, s: 1 } })
+    const tg = { x: 0, y: 0 }
+
     const unsub = subscribe((h) => {
+      // 커서 이름표 위치
       if (h.active) {
-        if (first) { cur.x = h.x; cur.y = h.y; first = false }
-        cur.x += (h.x - cur.x) * 0.25
-        cur.y += (h.y - cur.y) * 0.25
-        cursor.style.setProperty('--cx', `${cur.x.toFixed(1)}px`)
-        cursor.style.setProperty('--cy', `${cur.y.toFixed(1)}px`)
-        const p4 = (v) => String(Math.max(0, Math.round(v))).padStart(4, '0')
-        read.textContent = peekLabel ? `→ ${peekLabel}` : `X ${p4(h.x)} / Y ${p4(h.y)}`
-      } else {
-        first = true
+        tg.x += (h.x - tg.x) * 0.3
+        tg.y += (h.y - tg.y) * 0.3
+        tag.style.transform = `translate(${(tg.x + 18).toFixed(1)}px, ${(tg.y + 14).toFixed(1)}px)`
       }
-      const tx = h.active ? (h.x / h.w) * 2 - 1 : 0.7 * Math.sin(h.t * 0.33)
-      const ty = h.active ? (h.y / h.h) * 2 - 1 : 0.6 * Math.cos(h.t * 0.27)
-      cur.nx += (tx - cur.nx) * 0.06
-      cur.ny += (ty - cur.ny) * 0.06
-      ph.style.setProperty('--px', cur.nx.toFixed(4))
-      ph.style.setProperty('--py', cur.ny.toFixed(4))
+      // 마우스 위치(-1~1) 또는 자율 떠돎
+      const nx = h.active ? (h.x / h.w) * 2 - 1 : MOTION.idle * Math.sin(h.t * 0.42)
+      const ny = h.active ? (h.y / h.h) * 2 - 1 : MOTION.idle * 0.8 * Math.cos(h.t * 0.31)
+
+      LETTERS.forEach((ch, i) => {
+        const el = parts.current[ch]
+        if (!el?.solid || !el?.hatch || !el?.cell) return
+        const st = S[ch]
+        const d = DEPTH[ch]
+        // 글자 크기에 맞춰 움직임 거리 조절 (데스크톱 칸 폭 약 400px 기준 — 모바일은 작게)
+        const k = Math.min(1.2, Math.max(0.35, el.cell.offsetWidth / 400))
+        let tx = nx * d.dx * k
+        let ty = ny * d.dy * k
+        let near = 0
+        if (h.active) {
+          // 커서와 칸 중심 거리 → 가까울수록 커지고 반대쪽으로 밀려남
+          const r = el.cell.getBoundingClientRect()
+          const ccx = r.left + r.width / 2
+          const ccy = r.top + r.height / 2
+          const dx = ccx - h.cx
+          const dy = ccy - h.cy
+          const dist = Math.hypot(dx, dy) || 1
+          const reach = Math.max(r.width, r.height) * 1.1
+          near = Math.exp(-(dist * dist) / (reach * reach))
+          tx += (dx / dist) * MOTION.push * near * k
+          ty += (dy / dist) * MOTION.push * near * k
+        } else {
+          // 떠돌 때도 글자마다 박자를 다르게
+          tx += Math.sin(h.t * 0.9 + i * 1.3) * 14 * MOTION.idle * k
+          ty += Math.cos(h.t * 0.7 + i * 1.7) * 10 * MOTION.idle * k
+        }
+        if (reduced) { st.x = 0; st.y = 0; st.vx = 0; st.vy = 0 }
+        else {
+          st.vx = (st.vx + (tx - st.x) * MOTION.stiffness) * MOTION.damping
+          st.vy = (st.vy + (ty - st.y) * MOTION.stiffness) * MOTION.damping
+          st.x += st.vx
+          st.y += st.vy
+        }
+        st.s += (1 + MOTION.near * near - st.s) * 0.12
+        const skew = Math.max(-MOTION.maxSkew, Math.min(MOTION.maxSkew, -st.vx * MOTION.skew))
+        const tf = `translate(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px) skewX(${skew.toFixed(2)}deg) scale(${st.s.toFixed(3)})`
+        el.solid.style.transform = tf
+        el.hatch.style.transform = tf
+      })
     })
 
     return () => {
@@ -136,66 +184,31 @@ export default function Hero({ style }) {
 
   return (
     <section className="hero" style={style} ref={heroRef}>
-      {/* 도면 커서 — 점선 기준선 2개 + 좌표 */}
-      <div className="ph-cursor" ref={cursorRef} aria-hidden="true">
-        <span className="ph-cursor__v" />
-        <span className="ph-cursor__h" />
-        <span className="sys-label ph-cursor__read" ref={readRef} />
-      </div>
+      {/* 숨은 프로젝트 위에서만 커서 옆에 나타나는 이름표 */}
+      <span className="ph-tag" ref={tagRef} aria-hidden="true" />
 
       <div className="container">
-        <div className="ph" ref={phRef}>
-          {/* 1행: w · [다이얼] · o */}
-          <Cell ch="w" className="ph-w ph-crop-b" lang={lang}>
-            <Measure label="A" dir="v" className="ph-m-right" />
-          </Cell>
-          <div className="ph-slot ph-dial"><Dial /></div>
-          <Cell ch="o" className="ph-o ph-crop-r" lang={lang}>
-            <Measure label="B" dir="v" className="ph-m-out-left ph-m-short" />
-          </Cell>
-
-          {/* 문장 1 */}
-          <p className="ph-line ph-line1">
-            <Measure label="C" dir="v" className="ph-m-left" />
-            <span className="ph-line__t">{line1}</span>
-          </p>
-
-          {/* 2행: r · [레벨] · k · [상태] */}
-          <Cell ch="r" className="ph-r ph-crop-b" lang={lang} />
-          <div className="ph-slot ph-meter"><Meter /></div>
-          <Cell ch="k" className="ph-k ph-crop-b" lang={lang}>
-            <span className="tri ph-tri" />
-          </Cell>
-          <div className="ph-slot ph-status"><Status /></div>
-
-          {/* 문장 2 */}
+        <div className="ph">
+          <Cell ch="w" className="ph-w" lang={lang} register={register} />
+          <Cell ch="o" className="ph-o ph-crop-r" lang={lang} register={register} />
+          <p className="ph-line ph-line1"><span className="ph-line__t">{line1}</span></p>
+          <Cell ch="r" className="ph-r" lang={lang} register={register} />
+          <Cell ch="k" className="ph-k" lang={lang} register={register} />
           <p className="ph-line ph-line2"><span className="ph-line__t">{line2}</span></p>
-
-          {/* 3행: s · [노드] · [신호] */}
-          <Cell ch="s" className="ph-s ph-crop-b" lang={lang}>
-            <Measure label="A" dir="v" className="ph-m-right" />
-          </Cell>
-          <div className="ph-slot ph-matrix"><Matrix /></div>
-          <div className="ph-slot ph-burst"><Burst /></div>
+          <Cell ch="s" className="ph-s" lang={lang} register={register} />
         </div>
 
-        {/* 하단 3단 정보 — 굵은 가로선 아래 이름 / 소개 / 안내 */}
+        {/* 하단 — 굵은 가로선 아래 이름 / 소개 / 작업 목록 링크 */}
         <div className="ph-foot grid12">
-          <Cross pos="tl" />
           <div className="ph-foot__name">
-            <span className="tri" />
             <strong>{strings.profile.name}</strong>
             <span className="sys-label">{strings.hero.eyebrow[lang]}</span>
           </div>
           <p className="ph-foot__desc">{strings.hero.description[lang]}</p>
-          <div className="ph-foot__index sys-label">
-            <span className="ph-foot__hint">{lang === 'ko' ? '숨은 작업 — o · k · s 칸' : 'HIDDEN WORKS — CELLS o · k · s'}</span>
-            <Link to="/projects" className="ph-foot__link">INDEX 01 — {last} <span aria-hidden="true">→</span></Link>
-          </div>
+          <Link to="/projects" className="sys-label ph-foot__link">
+            INDEX 01 — {last} <span aria-hidden="true">→</span>
+          </Link>
         </div>
-
-        {/* 흐르는 띠 — 프로젝트 이름 (마우스 올리면 멈춤) */}
-        <Ticker projects={projects} lang={lang} />
       </div>
     </section>
   )
