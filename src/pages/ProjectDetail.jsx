@@ -82,7 +82,7 @@ export default function ProjectDetail() {
         <section className="pd-media">
           <figure className="pd-fig">
             <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
-            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} />
+            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} fullLabel={lang === 'ko' ? '전체 영상 보기 — YOUTUBE' : 'FULL VIDEO — YOUTUBE'} />
             <figcaption className="pd-fig__cap"><Fig n="A">VIDEO</Fig></figcaption>
           </figure>
           {project.gallery?.length > 0 && (

@@ -31,8 +31,6 @@
 // 한 줄 텍스트 (ko/en) 줄임 헬퍼
 const t = (ko, en) => ({ ko, en })
 
-// 유튜브 영상 ID → 유튜브 대표 썸네일 주소 (직접 만든 대표 이미지가 생기면 cover 에 그 경로를 넣으면 됨)
-const yt = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
 export const projects = [
   // ── 01 — OUTSOURCING PROJECT (아래 블록이 다른 프로젝트의 작성 템플릿) ──
@@ -53,9 +51,18 @@ export const projects = [
       'Audio-reactive visuals for the track 〈PERSONA〉',
     ),
     nextProject: 'award-project',
-    cover: yt('qxnLMa3DgAw'),   // 유튜브 썸네일 사용 중
-    gallery: [],
-    video: { youtubeId: 'qxnLMa3DgAw' },   // https://youtu.be/qxnLMa3DgAw
+    cover: '/assets/projects/outsourcing/result/still-02.jpg',
+    gallery: [
+      '/assets/projects/outsourcing/result/still-01.jpg',
+      '/assets/projects/outsourcing/result/still-02.jpg',
+      '/assets/projects/outsourcing/result/still-03.jpg',
+      '/assets/projects/outsourcing/result/still-04.jpg',
+    ],
+    video: {                 // 사이트에는 47초 하이라이트(1080p·60fps), 전체본(5분 57초)은 유튜브 링크로
+      src: '/assets/projects/outsourcing/result/outsourcing-highlight.mp4',
+      poster: '/assets/projects/outsourcing/result/still-02.jpg',
+      youtubeId: 'qxnLMa3DgAw',   // https://youtu.be/qxnLMa3DgAw
+    },
     // 프로세스 노드 그래프 (상세 FIG.C) — col: 가로 칸(0부터), row: 세로 줄(0부터)
     flow: {
       nodes: [
@@ -168,9 +175,18 @@ export const projects = [
       '2025 Hyupsung University Interior Design graduation exhibition — exhibition video',
     ),
     nextProject: 'outsourcing-project', // 마지막 → 첫 프로젝트로 순환
-    cover: yt('4IQkcImjNCw'),   // 유튜브 썸네일 사용 중
-    gallery: [],
-    video: { youtubeId: '4IQkcImjNCw' },   // https://youtu.be/4IQkcImjNCw
+    cover: '/assets/projects/graduation/result/still-02.jpg',
+    gallery: [
+      '/assets/projects/graduation/result/still-01.jpg',
+      '/assets/projects/graduation/result/still-02.jpg',
+      '/assets/projects/graduation/result/still-03.jpg',
+      '/assets/projects/graduation/result/still-04.jpg',
+      '/assets/projects/graduation/result/still-05.jpg',
+    ],
+    video: {                 // 전시 영상 2편(각 15초, 1080p·60fps) — 01 / 02 버튼으로 전환, 이어서 재생
+      src: ['/assets/projects/graduation/result/graduation-1.mp4', '/assets/projects/graduation/result/graduation-2.mp4'],
+      poster: '/assets/projects/graduation/result/still-02.jpg',
+    },
     flow: {
       nodes: [
         { id: 'visitor', label: 'VISITOR', sub: t('자유롭게 오가는 관람객 동선', 'Visitors moving freely through'), col: 0, row: 0, type: 'source' },

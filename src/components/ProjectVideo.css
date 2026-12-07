@@ -36,3 +36,32 @@
       var(--color-surface-raised) 11px
     );
 }
+
+/* 영상 아래 줄 — 여러 편 전환 버튼(01 / 02) · 전체 영상 링크 */
+.project-video__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.project-video__parts { display: flex; gap: 4px; }
+.project-video__parts button {
+  padding: 4px 10px;
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text-secondary);
+  font: inherit;
+  letter-spacing: inherit;
+  transition: border-color var(--transition-base), color var(--transition-base);
+}
+.project-video__parts button:hover { color: var(--color-text-primary); }
+.project-video__parts button.is-on {
+  border-color: var(--color-purple-400);
+  color: var(--color-purple-400);
+}
+.project-video__full {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-base);
+}
+.project-video__full:hover { color: var(--color-purple-400); }
