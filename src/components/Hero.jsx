@@ -6,6 +6,8 @@
 //   · 빠르게 움직이면 진행 방향으로 기울어짐(skew), 커서 가까운 글자는 커지며 밀려남
 //   · 마우스가 없으면 스스로 크게 떠돎
 //   · 칸 안쪽은 꽉 찬 글자, 칸 밖으로 나간 부분은 사선 해칭
+//   · 글자 칸마다 크기가 다름 (Hero.css 의 --s 글자 배율 / --h 칸 높이 비율)
+//   · 소개 문구도 대형 타이포 — 단어마다 꽉 찬 글자 / 해칭 글자 교차
 //  [숨은 프로젝트] o · k · s 칸 = 프로젝트 01 · 02 · 03
 //     올리면 이미지가 비치고 커서 옆에 프로젝트 이름, 클릭하면 상세로 이동
 //  [내용수정] 문장 = strings.js → hero.* , 이름 = profile.name , 숨은 프로젝트 = PEEK
@@ -35,6 +37,7 @@ const DEPTH = {
 
 // [움직임 세기] 공통 값
 const MOTION = {
+  amount: 0.7,        // ★ 전체 반응 세기 (1 = 100%, 0.7 = 70%) — 거리·기울기·확대·밀림·떠돎에 모두 곱해짐
   stiffness: 0.055,   // 스프링 당기는 힘 (클수록 빠르게 따라감)
   damping: 0.84,      // 감쇠 (작을수록 오래 출렁임)
   skew: 0.9,          // 속도 → 기울기 배율
@@ -45,6 +48,19 @@ const MOTION = {
 }
 
 const LETTERS = ['w', 'o', 'r', 'k', 's']
+
+// 소개 문구 — 단어마다 꽉 찬 글자 / 사선 해칭 글자를 번갈아 (WORKS 글자와 같은 표현)
+//  start = 첫 단어 스타일 (0: 꽉 찬 글자부터, 1: 해칭부터)
+function Phrase({ text, className, start = 0 }) {
+  const words = text.split(' ').filter(Boolean)
+  return (
+    <p className={`ph-line ${className}`}>
+      {words.map((w, i) => (
+        <span key={i} className={`ph-word${(i + start) % 2 ? ' ph-word--hatch' : ''}`}>{w}</span>
+      ))}
+    </p>
+  )
+}
 
 // 글자 칸 — 해칭 글자(칸 밖까지) + 칸 안에서만 보이는 꽉 찬 글자 (+ 숨은 프로젝트)
 function Cell({ ch, className, lang, register }) {
@@ -137,7 +153,8 @@ export default function Hero({ style }) {
         const st = S[ch]
         const d = DEPTH[ch]
         // 글자 크기에 맞춰 움직임 거리 조절 (데스크톱 칸 폭 약 400px 기준 — 모바일은 작게)
-        const k = Math.min(1.2, Math.max(0.35, el.cell.offsetWidth / 400))
+        // 글자 크기에 맞춘 거리 배율(데스크톱 약 380px 기준) × 전체 반응 세기
+        const k = Math.min(1.3, Math.max(0.3, el.solid.offsetHeight / 380)) * MOTION.amount
         let tx = nx * d.dx * k
         let ty = ny * d.dy * k
         let near = 0
@@ -165,8 +182,9 @@ export default function Hero({ style }) {
           st.x += st.vx
           st.y += st.vy
         }
-        st.s += (1 + MOTION.near * near - st.s) * 0.12
-        const skew = Math.max(-MOTION.maxSkew, Math.min(MOTION.maxSkew, -st.vx * MOTION.skew))
+        st.s += (1 + MOTION.near * MOTION.amount * near - st.s) * 0.12
+        const maxSkew = MOTION.maxSkew * MOTION.amount
+        const skew = Math.max(-maxSkew, Math.min(maxSkew, -st.vx * MOTION.skew * MOTION.amount))
         const tf = `translate(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px) skewX(${skew.toFixed(2)}deg) scale(${st.s.toFixed(3)})`
         el.solid.style.transform = tf
         el.hatch.style.transform = tf
@@ -191,10 +209,10 @@ export default function Hero({ style }) {
         <div className="ph">
           <Cell ch="w" className="ph-w" lang={lang} register={register} />
           <Cell ch="o" className="ph-o ph-crop-r" lang={lang} register={register} />
-          <p className="ph-line ph-line1"><span className="ph-line__t">{line1}</span></p>
+          <Phrase text={line1} className="ph-line1" start={0} />
           <Cell ch="r" className="ph-r" lang={lang} register={register} />
           <Cell ch="k" className="ph-k" lang={lang} register={register} />
-          <p className="ph-line ph-line2"><span className="ph-line__t">{line2}</span></p>
+          <Phrase text={line2} className="ph-line2" start={1} />
           <Cell ch="s" className="ph-s" lang={lang} register={register} />
         </div>
 
