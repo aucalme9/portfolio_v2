@@ -150,6 +150,10 @@ main, .site-footer { position: relative; z-index: 1; }
   text-transform: lowercase;
 }
 .ptitle__clip { --ptitle-size: clamp(4.5rem, 15vw, 13rem); }
+/* live: 글자마다 마우스를 따라 움직임 (PageTitle.jsx) */
+.ptitle__ch { display: inline-block; will-change: transform; }
+.ptitle--live .ptitle__clip { overflow: visible; clip-path: inset(-40% -240px 0 -60px); }   /* 아래쪽만 자르고 좌우로는 움직일 여유 */
+.ptitle--live .ptitle__aside { padding-left: clamp(2rem, 5vw, 4.5rem); }   /* 글자가 밀려와도 (03) 과 겹치지 않게 */
 .ptitle__aside {
   display: flex;
   flex-direction: column;

@@ -25,7 +25,16 @@
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: var(--color-text-primary);
-  transition: color var(--transition-base);
+  transition: color var(--transition-base), transform 500ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* hover: 번호가 홈의 '칸 밖 글자'처럼 사선 해칭으로 바뀌며 밀려남 */
+.wi-link:hover .wi-num {
+  color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--color-purple-400) 0 1.6px, transparent 1.6px 7px);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-stroke: 1px var(--color-purple-400);
+  transform: translateX(14px) skewX(-8deg);
 }
 
 /* 텍스트 단 (레퍼런스의 좁은 본문 단) */
@@ -65,8 +74,12 @@
   grid-column: 8 / 13;
   margin: var(--space-4) 0 0;
 }
+.wi-fig { perspective: 900px; }
 .wi-fig__frame {
   aspect-ratio: 16 / 10;
+  /* 마우스 위치에 따라 입체적으로 기울기 (--rx, --ry 는 WorkIndex.jsx 가 지정) */
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 260ms ease-out, clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1);
   overflow: hidden;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
@@ -94,9 +107,42 @@
 .wi-row--flip .wi-text { grid-column: 9 / 13; grid-row: 1; padding-top: var(--space-4); }
 
 /* hover */
-.wi-link:hover .wi-num,
 .wi-link:hover .wi-more { color: var(--color-purple-400); }
 .wi-link:hover .wi-fig__frame img { filter: grayscale(0); transform: scale(1.02); }
+
+/* 스크롤 등장: 줄이 화면에 들어오면 이미지가 위에서 아래로 열림 */
+.wi-row .wi-fig__frame { clip-path: inset(0 0 100% 0); }
+.wi-row.is-in .wi-fig__frame { clip-path: inset(0 0 0 0); }
+.wi-row .wi-text,
+.wi-row .wi-num { opacity: 0; translate: 0 24px; transition: opacity 700ms ease, translate 700ms cubic-bezier(0.2, 0.9, 0.2, 1), color var(--transition-base), transform 500ms cubic-bezier(0.2, 0.9, 0.2, 1); }
+.wi-row.is-in .wi-text,
+.wi-row.is-in .wi-num { opacity: 1; translate: 0 0; }
+.wi-row.is-in .wi-text { transition-delay: 120ms; }
+
+/* 커서 옆 이름표 (홈의 프로젝트 이름표와 같은 스타일) */
+.wi-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.wi-tag.is-on { opacity: 1; }
+@media (hover: none) { .wi-tag { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wi-row .wi-fig__frame { clip-path: none; transform: none; }
+  .wi-row .wi-text, .wi-row .wi-num { opacity: 1; translate: none; }
+}
 
 /* 모바일: 번호 → 이미지 → 텍스트 세로로 */
 @media (max-width: 800px) {
