@@ -1,0 +1,107 @@
+/* 홈 포스터 계기판 위젯 — 구조는 HudWidgets.jsx
+   색은 전부 사이트 토큰 → 라이트/다크 자동 대응 */
+
+.hud {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+.hud__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+.hud__code { color: var(--color-text-tertiary); }
+.hud__read {
+  color: var(--color-purple-400);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-height: 1.2em;
+}
+.hud__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hud--dial .hud__svg { max-width: 132px; }
+.hud--burst .hud__svg { max-width: 112px; }
+.hud--meter .hud__svg { height: 44px; }
+
+/* SVG 선·면 스타일 */
+.hud-s1 { stroke: var(--color-line-strong); stroke-width: 1; fill: none; }
+.hud-s2 { stroke: var(--color-text-secondary); stroke-width: 1; fill: none; }
+.hud-dash { stroke-dasharray: 2 3; }
+.hud-accent { stroke: var(--color-purple-400); stroke-width: 1.5; fill: none; }
+.hud-accent-fill { fill: var(--color-purple-500); stroke: none; }
+.hud-fill { fill: var(--color-text-primary); stroke: none; }
+.hud-dim { fill: var(--color-line-strong); stroke: none; }
+.hud-tiny { font-family: var(--font-mono); font-size: 7px; fill: var(--color-text-tertiary); }
+
+/* 시스템 상태 표 */
+.hud-status {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-line-strong);
+}
+.hud-status > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--color-line);
+}
+.hud-status dt { color: var(--color-text-tertiary); }
+.hud-status dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-blink {
+  width: 6px;
+  height: 6px;
+  background: var(--color-purple-500);
+  animation: hud-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes hud-blink { 50% { opacity: 0.15; } }
+
+/* 하단 흐르는 띠 */
+.hud-ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--color-text-primary);
+  border-bottom: 1px solid var(--color-line-strong);
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.hud-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: hud-ticker 38s linear infinite;
+}
+.hud-ticker:hover .hud-ticker__track { animation-play-state: paused; }
+.hud-ticker__run {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-right: var(--space-3);
+}
+.hud-ticker__item {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+.hud-ticker__item:hover { color: var(--color-text-primary); }
+.hud-ticker__n { color: var(--color-purple-400); }
+.hud-ticker__sep { color: var(--color-text-tertiary); }
+@keyframes hud-ticker { to { transform: translateX(-50%); } }
+
+@media (max-width: 800px) {
+  .hud__read { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-ticker__track, .hud-blink { animation: none; }
+}
