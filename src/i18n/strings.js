@@ -130,6 +130,7 @@ export const strings = {
     overview: { ko: '핵심 내용', en: 'Overview' },
     keyWork: { ko: '주요 작업', en: 'Key Work' },
     statement: { ko: '작품 설명', en: 'Statement' },
+    flow: { ko: 'PROCESS — 노드를 끌어 옮길 수 있습니다', en: 'PROCESS — drag the nodes' },
     concept: { ko: '콘셉트', en: 'Concept' },
     process: { ko: '진행 방식', en: 'Process' },
     result: { ko: '결과물', en: 'Deliverables' },

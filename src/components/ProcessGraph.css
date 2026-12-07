@@ -1,0 +1,107 @@
+/* 상세 페이지 프로세스 노드 그래프 — 구조는 src/components/ProcessGraph.jsx
+   노드 크기를 바꾸면 JSX 의 NODE 값도 같이 맞추세요. */
+
+.pg {
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+}
+.pg__scroll { overflow-x: auto; }
+
+/* 노드 에디터 바탕 — 24px 격자 */
+.pg__field {
+  position: relative;
+  user-select: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, var(--color-line) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, var(--color-line) 23px 24px),
+    var(--color-bg);
+}
+
+.pg__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.pg__wire {
+  fill: none;
+  stroke: var(--color-purple-500);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transition: opacity 200ms ease, stroke-width 200ms ease;
+}
+/* 선 위로 흐르는 신호 */
+.pg__signal {
+  fill: none;
+  stroke: var(--color-purple-400);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 26;
+  animation: pg-flow 1.6s linear infinite;
+  opacity: 0.9;
+}
+@keyframes pg-flow { to { stroke-dashoffset: -28; } }
+
+/* 노드에 올렸을 때: 연결된 선만 강조, 나머지는 흐리게 */
+.pg__field.is-focus .pg__wire { opacity: 0.18; }
+.pg__field.is-focus .pg__signal { opacity: 0.15; }
+.pg__lines .is-on .pg__wire { opacity: 1; stroke-width: 2; }
+.pg__lines .is-on .pg__signal { opacity: 1; }
+
+/* 노드 박스 [크기조정] width·height = JSX 의 NODE */
+.pg-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 172px;
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line-strong);
+  border-left: 3px solid var(--color-purple-500);
+  cursor: grab;
+  touch-action: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.pg-node:active { cursor: grabbing; }
+.pg-node--source { border-left-color: var(--color-text-secondary); }
+.pg-node--output { border-left-color: var(--color-purple-400); }
+.pg-node.is-on {
+  border-color: var(--color-purple-400);
+  box-shadow: 0 0 0 1px var(--color-purple-400);
+}
+
+.pg-node__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.pg-node__n { color: var(--color-text-tertiary); }
+.pg-node__sub {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+}
+
+.pg-node__port {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background: var(--color-purple-500);
+}
+.pg-node__port--in { left: -6px; }
+.pg-node__port--out { right: -5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg__signal { animation: none; }
+}

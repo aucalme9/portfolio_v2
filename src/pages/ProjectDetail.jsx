@@ -5,6 +5,7 @@ import { strings } from '../i18n/strings'
 import { getProjectBySlug } from '../data/projects'
 import ProjectGallery from '../components/ProjectGallery'
 import ProjectVideo from '../components/ProjectVideo'
+import ProcessGraph from '../components/ProcessGraph'
 import { Cross, Fig, Measure } from '../components/Marks'
 import './ProjectDetail.css'
 
@@ -89,6 +90,14 @@ export default function ProjectDetail() {
               <Cross pos="tl" /><Cross pos="tr" />
               <ProjectGallery key={project.slug} images={project.gallery} title={project.title[lang]} />
               <figcaption className="pd-fig__cap"><Fig n="B">STILLS</Fig></figcaption>
+            </figure>
+          )}
+          {/* 프로세스 노드 그래프 — 내용은 projects.js 의 flow */}
+          {project.flow && (
+            <figure className="pd-fig">
+              <Cross pos="tl" /><Cross pos="tr" />
+              <ProcessGraph key={project.slug} flow={project.flow} lang={lang} />
+              <figcaption className="pd-fig__cap"><Fig n={project.gallery?.length > 0 ? 'C' : 'B'}>{L.flow[lang]}</Fig></figcaption>
             </figure>
           )}
         </section>

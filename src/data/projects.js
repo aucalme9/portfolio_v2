@@ -56,6 +56,19 @@ export const projects = [
     cover: yt('qxnLMa3DgAw'),   // 유튜브 썸네일 사용 중
     gallery: [],
     video: { youtubeId: 'qxnLMa3DgAw' },   // https://youtu.be/qxnLMa3DgAw
+    // 프로세스 노드 그래프 (상세 FIG.C) — col: 가로 칸(0부터), row: 세로 줄(0부터)
+    flow: {
+      nodes: [
+        { id: 'stem', label: 'STEM FILES', sub: t('클라이언트 음원 · 스템 분리 수령', 'Client track, received as stems'), col: 0, row: 0, type: 'source' },
+        { id: 'scan', label: '3D SOURCE', sub: t('Polycam · RealityScan · 직접 촬영', 'Polycam / RealityScan / self-captured'), col: 0, row: 2, type: 'source' },
+        { id: 'audio', label: 'AUDIO ANALYSIS', sub: t('스템별 레벨 · 주파수 → 반응 값', 'Per-stem level & frequency → drivers'), col: 1, row: 0, type: 'process' },
+        { id: 'geo', label: 'FORM', sub: t('무형 → 인물 실루엣', 'Formless → human silhouette'), col: 1, row: 2, type: 'process' },
+        { id: 'seq', label: 'SEQUENCE MAP', sub: t('시퀀스별 비주얼 전환 · TouchDesigner', 'Visual per sequence · TouchDesigner'), col: 2, row: 1, type: 'process' },
+        { id: 'lofi', label: 'LO-FI RENDER', sub: t('의도적 저해상도 · 깨진 질감', 'Deliberately low-res, broken texture'), col: 3, row: 1, type: 'process' },
+        { id: 'out', label: 'DELIVERY', sub: t('FHD / QHD · 1:1 · 16:9', 'FHD / QHD · 1:1 · 16:9'), col: 4, row: 1, type: 'output' },
+      ],
+      edges: [['stem', 'audio'], ['scan', 'geo'], ['audio', 'seq'], ['geo', 'seq'], ['seq', 'lofi'], ['lofi', 'out']],
+    },
     fields: {
       overview: t(
         '클라이언트 음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼. 음원 자체의 변화 폭이 크지 않아 스템 파일을 따로 받아, 여러 요소가 각각 반응하도록 설계해 더 다양한 움직임과 풍부한 볼거리를 만들었습니다.',
@@ -107,6 +120,17 @@ export const projects = [
       src: '/assets/projects/award/result/award.mp4',
       poster: '/assets/projects/award/result/still-03.jpg',
     },
+    flow: {
+      nodes: [
+        { id: 'scan', label: 'POLYCAM SCAN', sub: t('3D 스캔 데이터 수집', 'Capturing 3D scan data'), col: 0, row: 1, type: 'source' },
+        { id: 'pc', label: 'POINT CLOUD', sub: t('스캔 → 점 데이터 변환', 'Scan → point data'), col: 1, row: 1, type: 'process' },
+        { id: 'inst', label: 'INSTANCING', sub: t('TouchDesigner 포인트 렌더', 'Point rendering in TouchDesigner'), col: 2, row: 0, type: 'process' },
+        { id: 'gaze', label: 'GAZE CAMERA', sub: t('고흐의 시선을 빌린 시점 설계', 'Viewpoint borrowing Van Gogh’s gaze'), col: 2, row: 2, type: 'process' },
+        { id: 'comp', label: 'COMPOSITE', sub: t('빛 · 움직임 · 장면 구성', 'Light, motion and scene'), col: 3, row: 1, type: 'process' },
+        { id: 'film', label: 'FILM', sub: t('영상 출력 · 창의상 수상', 'Final film · Creativity Award'), col: 4, row: 1, type: 'output' },
+      ],
+      edges: [['scan', 'pc'], ['pc', 'inst'], ['pc', 'gaze'], ['inst', 'comp'], ['gaze', 'comp'], ['comp', 'film']],
+    },
     fields: {
       // [내용수정] 주요 작업은 추후 작성 예정 — 받으면 교체
       overview: t(
@@ -147,6 +171,17 @@ export const projects = [
     cover: yt('4IQkcImjNCw'),   // 유튜브 썸네일 사용 중
     gallery: [],
     video: { youtubeId: '4IQkcImjNCw' },   // https://youtu.be/4IQkcImjNCw
+    flow: {
+      nodes: [
+        { id: 'visitor', label: 'VISITOR', sub: t('자유롭게 오가는 관람객 동선', 'Visitors moving freely through'), col: 0, row: 0, type: 'source' },
+        { id: 'kinect', label: 'KINECT', sub: t('신체 · 움직임 인식', 'Body and motion tracking'), col: 1, row: 0, type: 'process' },
+        { id: 'td', label: 'TOUCHDESIGNER', sub: t('노트북 · 움직임 → 영상 매핑', 'Laptop · motion → visual mapping'), col: 2, row: 0, type: 'process' },
+        { id: 'visual', label: 'VISUAL', sub: t('움직임에 반응하는 영상', 'Visuals responding to movement'), col: 3, row: 0, type: 'process' },
+        { id: 'proj', label: 'UST PROJECTOR', sub: t('초단초점 · 가림 최소화', 'Ultra-short-throw · minimal occlusion'), col: 4, row: 0, type: 'output' },
+      ],
+      // 마지막 → 처음: 투사된 영상을 보고 관람객이 다시 움직이는 순환
+      edges: [['visitor', 'kinect'], ['kinect', 'td'], ['td', 'visual'], ['visual', 'proj'], ['proj', 'visitor']],
+    },
     fields: {
       overview: t(
         '2025 협성대학교 실내디자인학과 졸업전시회의 전시 디자인 요소 중 영상 파트. 관람객이 자유롭게 오가는 공간에 맞춰 영상을 기획하고 설치·운영까지 전담했습니다.',
