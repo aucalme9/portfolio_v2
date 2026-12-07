@@ -8,6 +8,11 @@
 //    - \n 은 줄바꿈입니다. (Hero 타이틀에서 사용)
 // ============================================================================
 export const strings = {
+  // ── 이름 (상단바 좌측 로고 'PORTFOLIO / 이름') [내용수정] ─────────────
+  profile: {
+    name: '이재훈 (LEE JAEHOON)',
+  },
+
   // ── 상단 내비게이션 메뉴 라벨 [내용수정] ──────────────────────────────
   //    메뉴 이름을 바꾸려면 아래 텍스트만 수정. (경로/라우팅은 App.jsx에서 관리)
   nav: {
@@ -105,10 +110,10 @@ export const strings = {
     // SOCIAL / PORTFOLIO·VIDEO 링크 [내용수정][연락처 추가]
     //  label = 화면 표시 텍스트, href = 실제 주소. 줄을 추가/삭제하면 목록이 늘거나 줄어듭니다.
     linksLabel: { ko: 'ELSEWHERE', en: 'ELSEWHERE' },
+    //  About 페이지 PROFILE 아래에도 같은 목록이 표시됩니다. handle = 주소 옆 짧은 표기
     links: [
-      { label: 'Instagram', href: '[https://instagram.com/ placeholder]' },
-      { label: 'Vimeo / YouTube', href: '[video channel URL placeholder]' },
-      { label: 'Portfolio PDF', href: '[portfolio PDF URL placeholder]' },
+      { label: 'Instagram', handle: '@acm._.abyss_', href: 'https://www.instagram.com/acm._.abyss_' },
+      { label: 'YouTube', handle: '@aucalme9', href: 'https://www.youtube.com/@aucalme9' },
     ],
   },
 

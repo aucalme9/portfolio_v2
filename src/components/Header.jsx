@@ -23,9 +23,10 @@ export default function Header() {
     <header className="site-header">
       {/* [레이아웃조정] 상단바 높이·배경·정렬은 src/components/Header.css → .site-header / .site-header__inner */}
       <div className="container site-header__inner">
-        {/* [내용수정] 좌측 로고 텍스트 — 원하는 문구로 변경 (예: 본인 이름/스튜디오명) */}
+        {/* 좌측 로고 — 이름은 strings.js → profile.name (모바일에서는 'PORTFOLIO /' 생략) */}
         <NavLink to="/" className="site-header__logo sys-label">
-          PORTFOLIO / 002
+          <span className="site-header__logo-prefix">PORTFOLIO / </span>
+          {strings.profile.name}
         </NavLink>
 
         <nav className="site-header__nav">

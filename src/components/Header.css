@@ -85,6 +85,9 @@
   .site-header__logo {
     font-size: 0.7rem;
   }
+  .site-header__logo-prefix {
+    display: none;
+  }
   .site-header__actions {
     gap: var(--space-1);
   }

@@ -51,5 +51,6 @@
   transition: color var(--transition-base);
 }
 .contact__link:hover { color: var(--color-purple-400); }
-.contact__link-href { color: var(--color-text-tertiary); }
+.contact__link-href { color: var(--color-text-tertiary); text-transform: none; }
+.contact__link-handle { color: var(--color-text-secondary); }
 

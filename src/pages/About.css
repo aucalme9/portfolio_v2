@@ -29,6 +29,29 @@
   color: var(--color-text-primary);
 }
 
+/* PROFILE 아래 SNS 링크 줄 */
+.about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-3);
+}
+.about__links a {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--color-purple-muted);
+  color: var(--color-purple-400);
+  transition: border-color var(--transition-base), color var(--transition-base);
+}
+.about__links a:hover {
+  border-color: var(--color-purple-400);
+  color: var(--color-text-primary);
+}
+.about__link-handle {
+  color: var(--color-text-secondary);
+  text-transform: none;
+}
+
 /* [열 개수/간격] SKILLS 역할별 그룹 그리드 */
 .about__skills {
   display: grid;

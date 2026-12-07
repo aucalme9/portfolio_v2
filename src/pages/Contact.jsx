@@ -31,7 +31,7 @@ export default function Contact() {
             {strings.contact.links.map((l) => (
               <li key={l.label}>
                 <a className="contact__link" href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label}
+                  {l.label} {l.handle && <span className="contact__link-handle">{l.handle}</span>}
                   <span className="sys-label contact__link-href">{l.href}</span>
                 </a>
               </li>

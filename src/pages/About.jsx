@@ -28,6 +28,16 @@ export default function About() {
             <span className="about__n">01</span>{t.profileLabel[lang]}
           </h1>
           <p className="about__body about__body--lead">{t.body[lang]}</p>
+          {/* SNS 링크 — 항목·주소는 strings.js → contact.links (Contact 페이지와 같은 목록) */}
+          <ul className="about__links sys-label">
+            {strings.contact.links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span className="about__link-handle">{l.handle}</span> ↗
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
