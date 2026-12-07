@@ -4,7 +4,7 @@ import { blockStyle } from '../utils/layout'
 import './About.css'
 
 // 섹션(블럭) 레이아웃 설정 — About  (항목별 설명은 src/utils/layout.js 참고)
-//  6블록 구조: PROFILE / BACKGROUND / APPROACH / SKILLS / CURRENTLY LEARNING / WORKFLOW
+//  블록 구조: PROFILE / BACKGROUND / APPROACH / SKILLS / (CURRENTLY LEARNING — 항목 있을 때만) / WORKFLOW
 //  order 숫자로 재배치 / padTop·padBottom 으로 블럭 상하 여백(rem) 조절.
 const BLOCKS = {
   profile:  { order: 1, minHeight: 0, padTop: 4, padBottom: 4 },
@@ -18,6 +18,7 @@ const BLOCKS = {
 export default function About() {
   const { lang } = useLanguage()
   const t = strings.about
+  const hasLearning = strings.evolution.exploring.length > 0
 
   return (
     <div className="page-blocks">
@@ -80,29 +81,33 @@ export default function About() {
         </div>
       </section>
 
-      {/* 05 · CURRENTLY LEARNING — EXPLORING 항목 (strings.js → evolution.exploring) */}
-      <section className="about about--sec" style={blockStyle(BLOCKS.learning)}>
-        <div className="container">
-          <h2 className="sys-label about__label">
-            <span className="about__n">05</span>{t.currentlyLearningLabel[lang]}
-          </h2>
-          <ul className="about__skills-list about__skills-list--muted about__learning-list">
-            {strings.evolution.exploring.map((x) => <li key={x}>{x}</li>)}
-          </ul>
-        </div>
-      </section>
+      {/* 05 · CURRENTLY LEARNING — 공부 중인 항목 (strings.js → evolution.exploring)
+          목록이 비어 있으면 섹션이 숨겨지고 WORKFLOW 번호가 05 로 당겨집니다. */}
+      {hasLearning && (
+        <section className="about about--sec" style={blockStyle(BLOCKS.learning)}>
+          <div className="container">
+            <h2 className="sys-label about__label">
+              <span className="about__n">05</span>{t.currentlyLearningLabel[lang]}
+            </h2>
+            <ul className="about__skills-list about__skills-list--muted about__learning-list">
+              {strings.evolution.exploring.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
 
-      {/* 06 · WORKFLOW — 작업 흐름 단계 (strings.js → about.workflow) */}
+      {/* WORKFLOW — 작업 흐름 단계 + 한 줄 설명 (strings.js → about.workflow) */}
       <section className="about about--sec" style={blockStyle(BLOCKS.workflow)}>
         <div className="container">
           <h2 className="sys-label about__label">
-            <span className="about__n">06</span>{t.workflowLabel[lang]}
+            <span className="about__n">{hasLearning ? '06' : '05'}</span>{t.workflowLabel[lang]}
           </h2>
-          <ol className="about__workflow sys-label">
-            {t.workflow.map((step, i) => (
-              <li key={step} className="about__workflow-step">
-                <span className="about__workflow-n">{String(i + 1).padStart(2, '0')}</span>
-                {step}
+          <ol className="about__workflow">
+            {t.workflow.map((w, i) => (
+              <li key={w.step} className="about__workflow-step">
+                <span className="sys-label about__workflow-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="sys-label about__workflow-name">{w.step}</span>
+                <span className="about__workflow-desc">{w.desc[lang]}</span>
               </li>
             ))}
           </ol>

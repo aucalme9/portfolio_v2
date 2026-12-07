@@ -57,9 +57,11 @@ export const strings = {
     categoryLabel: { ko: 'CATEGORY', en: 'CATEGORY' },
   },
 
-  // ── About 'CURRENTLY LEARNING' 섹션 항목 [내용수정] ──────────────────
+  // ── About '05 CURRENTLY LEARNING' 섹션 항목 [내용수정] ─────────────────
+  //    실제로 공부 중인 것만 넣어 주세요. 예: 'Projection Mapping', 'Media Server', 'Python for TouchDesigner'
+  //    비워두면([]) 섹션이 숨겨지고, 뒤 섹션(WORKFLOW) 번호가 자동으로 당겨집니다.
   evolution: {
-    exploring: ['Houdini', 'Unreal Engine'],
+    exploring: [],
   },
 
   // ── About 페이지 [내용수정] ─────────────────────────────────────────
@@ -67,8 +69,8 @@ export const strings = {
     label: { ko: 'ABOUT', en: 'ABOUT' },
     // 자기소개 본문 [내용수정]
     body: {
-      ko: '[About 소개 문구 — 여기에 본인 소개를 직접 작성하세요]',
-      en: '[About statement — write your own introduction here]',
+      ko: '공간에서 출발해 실시간으로 반응하는 영상을 만듭니다. 소리와 움직임이 시각적 경험으로 바뀌는 과정을 설계하고, 그 경험이 실제 공간에서 안정적으로 작동하도록 만드는 일에 관심을 두고 있습니다.',
+      en: 'Starting from space, I make visuals that respond in real time. I design the process by which sound and movement turn into a visual experience, and I care about making that experience run reliably in a real space.',
     },
     // 6블록 구조 섹션 제목 [내용수정]
     profileLabel: { ko: 'PROFILE', en: 'PROFILE' },
@@ -79,22 +81,32 @@ export const strings = {
     workflowLabel: { ko: 'WORKFLOW', en: 'WORKFLOW' },
     // BACKGROUND / APPROACH 본문 [내용수정]
     background: {
-      ko: '[Background — Interior Design 기반의 공간적 사고에서 출발한 경로 placeholder]',
-      en: '[Background — the path from a spatial way of thinking rooted in interior design placeholder]',
+      ko: '실내디자인을 전공하며 공간과 동선, 도면으로 생각하는 법을 익혔습니다. 이후 실시간 그래픽과 3D 툴을 스스로 익혀 인터랙티브 설치와 오디오 리액티브 작업으로 영역을 넓혀 왔습니다. 현재는 도면 기반 실무를 하며 반복 작업을 자동화하는 도구를 만들고 있습니다.',
+      en: 'Studying interior design taught me to think in space, circulation and drawings. I then taught myself real-time graphics and 3D tools, expanding into interactive installations and audio-reactive work. I currently work in drawing-based practice, building tools that automate repetitive tasks.',
     },
     approach: {
-      ko: '[Approach — 공간적 사고가 디지털·인터랙티브·실시간 경험으로 확장되는 방식 placeholder]',
-      en: '[Approach — how spatial thinking evolves into digital, interactive and real-time experiences placeholder]',
+      ko: '좋은 결과물은 화면 안이 아니라 현장에서 완성된다고 생각합니다. 공간의 조건과 관객의 움직임, 장비의 한계를 먼저 살피고, 그 안에서 가장 안정적으로 작동하는 방식을 찾습니다. 테스트에서 무너지는 지점을 발견하면 방향을 바꾸는 것을 주저하지 않습니다. 반복되는 과정은 기준과 도구로 정리해 누구나 같은 품질을 낼 수 있게 만듭니다.',
+      en: 'I believe good work is completed on site, not on the screen. I first look at the conditions of the space, the movement of the audience and the limits of the equipment, and find the approach that runs most reliably within them. When testing reveals where things break, I do not hesitate to change direction. Repeated processes are organized into standards and tools so that anyone can deliver the same quality.',
     },
     // SKILLS — 역할별 그룹 (숙련도 % 표기 없음) [내용수정]
     skillGroups: [
       { label: { ko: 'DESIGN', en: 'DESIGN' }, items: ['Spatial Design', 'Visual Composition', 'Spatial Experience'] },
       { label: { ko: '3D / VISUAL', en: '3D / VISUAL' }, items: ['Blender', '3D Modeling', 'Visual Development'] },
       { label: { ko: 'REAL-TIME', en: 'REAL-TIME' }, items: ['TouchDesigner', 'Generative Visual', 'Audio Reactive'] },
+      { label: { ko: 'TECHNICAL', en: 'TECHNICAL' }, items: ['AutoCAD', 'AutoLISP Automation', 'Kinect Interaction'] },
       { label: { ko: 'EXPLORING', en: 'EXPLORING' }, items: ['Houdini', 'Unreal Engine'] },
     ],
-    // WORKFLOW — 작업 흐름 단계 [내용수정]
-    workflow: ['IDEA', 'RESEARCH', 'DESIGN', '3D / VISUAL', 'REAL-TIME SYSTEM', 'TEST', 'ITERATION', 'RESULT'],
+    // WORKFLOW — 작업 흐름 단계 + 한 줄 설명 [내용수정]
+    workflow: [
+      { step: 'IDEA', desc: { ko: '공간과 관객이 무엇을 느껴야 하는지부터 정합니다.', en: 'Define first what the space and the audience should feel.' } },
+      { step: 'RESEARCH', desc: { ko: '설치 환경, 동선, 장비 조건을 확인합니다.', en: 'Check the installation environment, circulation and equipment conditions.' } },
+      { step: 'DESIGN', desc: { ko: '공간 안의 배치와 상호작용 방식을 설계합니다.', en: 'Design the layout within the space and how the interaction works.' } },
+      { step: '3D / VISUAL', desc: { ko: 'Blender로 오브젝트와 비주얼을 만듭니다.', en: 'Build objects and visuals in Blender.' } },
+      { step: 'REAL-TIME SYSTEM', desc: { ko: 'TouchDesigner로 센서, 소리, 영상을 연결합니다.', en: 'Connect sensors, sound and video in TouchDesigner.' } },
+      { step: 'TEST', desc: { ko: '실제 조건에서 인원과 환경을 바꿔 가며 테스트합니다.', en: 'Test under real conditions, changing crowd size and environment.' } },
+      { step: 'ITERATION', desc: { ko: '무너지는 지점을 찾아 방식을 바꿉니다.', en: 'Find where it breaks and change the approach.' } },
+      { step: 'RESULT', desc: { ko: '현장과 플랫폼 규격에 맞춰 완성합니다.', en: 'Finish to fit the site and platform specifications.' } },
+    ],
   },
 
   // ── Contact 페이지 [내용수정] ────────────────────────────────────────
