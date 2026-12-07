@@ -60,7 +60,7 @@ export const projects = [
     flow: {
       nodes: [
         { id: 'stem', label: 'STEM FILES', sub: t('클라이언트 음원 · 스템 분리 수령', 'Client track, received as stems'), col: 0, row: 0, type: 'source' },
-        { id: 'scan', label: '3D SOURCE', sub: t('Polycam · RealityScan · 직접 촬영', 'Polycam / RealityScan / self-captured'), col: 0, row: 2, type: 'source' },
+        { id: 'scan', label: '3D SOURCE', sub: t('Polycam · RealityScan 3D 스캔', 'Polycam / RealityScan 3D scans'), col: 0, row: 2, type: 'source' },
         { id: 'audio', label: 'AUDIO ANALYSIS', sub: t('스템별 레벨 · 주파수 → 반응 값', 'Per-stem level & frequency → drivers'), col: 1, row: 0, type: 'process' },
         { id: 'geo', label: 'FORM', sub: t('무형 → 인물 실루엣', 'Formless → human silhouette'), col: 1, row: 2, type: 'process' },
         { id: 'seq', label: 'SEQUENCE MAP', sub: t('시퀀스별 비주얼 전환 · TouchDesigner', 'Visual per sequence · TouchDesigner'), col: 2, row: 1, type: 'process' },
@@ -87,7 +87,7 @@ export const projects = [
         t('스템 파일을 따로 받아 여러 요소가 각기 반응하도록 구성 — 다양한 반응과 움직임으로 풍부한 볼거리 연출', 'Separate stem files drive different elements independently — more varied reactions and motion for a richer visual'),
         t('무형에서 사람 실루엣으로 변하는 전개', 'A progression from formlessness into a human silhouette'),
         t('의도적으로 해상도를 낮춘 깨진 질감의 렌더', 'A deliberately low-resolution, broken-texture render'),
-        t('3D 소스: Polycam · RealityScan 스캔 및 직접 촬영 소스', '3D sources: Polycam / RealityScan scans and self-captured material'),
+        t('3D 소스: Polycam · RealityScan 스캔 데이터', '3D sources: Polycam / RealityScan scan data'),
       ],
     },
   },
