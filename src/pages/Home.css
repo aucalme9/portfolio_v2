@@ -1,0 +1,23 @@
+/* Home — 소개 문구 + 작업 카드 3개. 구조는 src/pages/Home.jsx */
+
+.home-works__label {
+  display: block;
+  color: var(--color-purple-400);
+  padding-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-top: var(--border);
+}
+
+/* [레이아웃조정] 카드 칸 수 (넓은 화면 3칸 → 태블릿 2칸 → 모바일 1칸) */
+.home-works__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .home-works__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .home-works__grid { grid-template-columns: 1fr; }
+}

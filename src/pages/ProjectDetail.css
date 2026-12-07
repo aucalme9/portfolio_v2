@@ -1,0 +1,183 @@
+/* 프로젝트 상세 — 블럭(header/media/body/next) 여백·높이·순서는 ProjectDetail.jsx 의 BLOCKS,
+   페이지 바깥 상하 여백은 같은 파일의 PAGE_PAD. 여기에는 블럭 '안쪽' 배치만 둡니다. */
+
+/* 블럭별 좌/우 추가 여백 + 최대 가로 폭 (BLOCKS 의 padLeft/padRight/maxWidth). 기본 no-op. */
+.project-detail__header,
+.project-detail__media,
+.project-detail__body,
+.project-detail__next {
+  padding-left: var(--block-pad-left, 0);
+  padding-right: var(--block-pad-right, 0);
+  max-width: var(--block-max-width, none);
+}
+
+/* [여백조정] "← Projects" 뒤로가기 링크와 첫 블럭 사이 간격 */
+.project-detail__back {
+  display: inline-block;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-4);
+}
+
+.project-detail__back:hover {
+  color: var(--color-purple-400);
+}
+
+/* [여백조정] 헤더 내용 아래 구분선까지의 간격 (블럭 사이 간격은 BLOCKS.header.padBottom) */
+.project-detail__header {
+  border-bottom: var(--border);
+  padding-bottom: var(--space-4);
+}
+
+.project-detail__index {
+  color: var(--color-purple-400);
+}
+
+/* [크기조정] 제목 글자 크기(--fs-h1 토큰) / 번호와의 간격 */
+.project-detail__title {
+  font-size: var(--fs-h1);
+  margin-top: var(--space-1);
+}
+
+/* [크기조정] 부제 색·줄폭(max-width: 50ch = 약 50글자) */
+.project-detail__subtitle {
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+  max-width: 50ch;
+}
+
+/* [여백조정] 연도·카테고리 메타 줄 */
+.project-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--color-text-tertiary);
+}
+
+/* ── 미디어 블럭: 영상(위) + 스틸컷(아래), 한 줄로 쌓기 ──────────────
+   [여백조정] gap = 영상과 스틸컷 사이 간격 */
+.project-detail__media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+/* ── 본문 컨테이너 ─────────────────────────────────────────────── */
+.project-detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── 본문 섹션 그리드 (좌: 번호·라벨 / 우: 내용) ────────────────────
+   [위치조정] 200px = 좌측 라벨 칸 고정 폭. 숫자를 키우면 라벨 칸이 넓어짐.
+   [여백조정] gap: 세로간격 가로간격 순서 */
+.project-detail__sections {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-3) var(--space-5);
+}
+
+.project-detail__section {
+  display: contents; /* 각 section 이 위 그리드에 직접 배치되도록 함 (수정 불필요) */
+}
+
+.project-detail__section-label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  color: var(--color-purple-400);
+  padding-top: 2px;
+}
+
+/* 섹션 번호 (01 / 02 …) — technical documentation 톤 */
+.project-detail__section-n {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* [크기조정] 본문 줄폭(max-width: 70ch = 약 70글자) / 아래 구분선까지 간격 */
+.project-detail__section-body {
+  color: var(--color-text-secondary);
+  border-bottom: var(--border);
+  padding-bottom: var(--space-3);
+  max-width: 70ch;
+}
+
+/* 주요 작업 — 한 줄씩 나열되는 목록 */
+.project-detail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 70ch;
+  color: var(--color-text-secondary);
+  border-bottom: var(--border);
+  padding-bottom: var(--space-1);
+}
+.project-detail__list li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 10px 0;
+}
+.project-detail__list li + li {
+  border-top: var(--border);
+}
+.project-detail__list-n {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TOOLS — 태그 목록 */
+.project-detail__tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-content: flex-start;
+  border-bottom: var(--border);
+  padding-bottom: var(--space-3);
+}
+.project-detail__tool-list li {
+  border: 1px solid var(--color-purple-muted);
+  color: var(--color-purple-400);
+  padding: 2px 6px;
+}
+
+
+/* ── 다음 프로젝트 연결 블럭 ─────────────────────────────────────── */
+.project-detail__next {
+  border-top: var(--border);
+  padding-top: var(--space-4);
+}
+.project-detail__next-label {
+  display: block;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-2);
+}
+.project-detail__next-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+  transition: color var(--transition-base);
+}
+.project-detail__next-link:hover {
+  color: var(--color-purple-400);
+}
+.project-detail__next-title {
+  font-size: var(--fs-h2, 1.5rem);
+}
+.project-detail__next-sub {
+  color: var(--color-text-tertiary);
+}
+
+/* ── 모바일: 본문 그리드도 1단으로, 라벨 위 간격 확보 ───────────── */
+@media (max-width: 700px) {
+  .project-detail__sections {
+    grid-template-columns: 1fr;
+  }
+  .project-detail__section-label {
+    padding-top: var(--space-2);
+  }
+}
