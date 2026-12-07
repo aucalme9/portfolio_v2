@@ -59,9 +59,3 @@
   border-color: var(--color-purple-400);
   color: var(--color-purple-400);
 }
-.project-video__full {
-  margin-left: auto;
-  color: var(--color-text-secondary);
-  transition: color var(--transition-base);
-}
-.project-video__full:hover { color: var(--color-purple-400); }

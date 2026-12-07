@@ -58,7 +58,7 @@ export const projects = [
       '/assets/projects/outsourcing/result/still-03.jpg',
       '/assets/projects/outsourcing/result/still-04.jpg',
     ],
-    video: {                 // 사이트에는 47초 하이라이트(1080p·60fps), 전체본(5분 57초)은 유튜브 링크로
+    video: {                 // 하이라이트(47초 mp4) / 전체 버전(5분 57초 유튜브)을 버튼으로 전환
       src: '/assets/projects/outsourcing/result/outsourcing-highlight.mp4',
       poster: '/assets/projects/outsourcing/result/still-02.jpg',
       youtubeId: 'qxnLMa3DgAw',   // https://youtu.be/qxnLMa3DgAw
