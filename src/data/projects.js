@@ -183,8 +183,9 @@ export const projects = [
       '/assets/projects/graduation/result/still-04.jpg',
       '/assets/projects/graduation/result/still-05.jpg',
     ],
-    video: {                 // 전시 영상 2편(각 15초, 1080p·60fps) — 01 / 02 버튼으로 전환, 이어서 재생
+    video: {                 // 전시 영상 2편(각 15초, 1080p·60fps) — 썸네일 카드로 전환, 이어서 재생
       src: ['/assets/projects/graduation/result/graduation-1.mp4', '/assets/projects/graduation/result/graduation-2.mp4'],
+      thumbs: ['/assets/projects/graduation/result/still-02.jpg', '/assets/projects/graduation/result/still-04.jpg'],   // 카드 썸네일
       poster: '/assets/projects/graduation/result/still-02.jpg',
     },
     flow: {

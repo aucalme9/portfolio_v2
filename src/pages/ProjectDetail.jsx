@@ -82,7 +82,7 @@ export default function ProjectDetail() {
         <section className="pd-media">
           <figure className="pd-fig">
             <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
-            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
+            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} thumbs={project.video?.thumbs} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
             <figcaption className="pd-fig__cap"><Fig n="A">VIDEO</Fig></figcaption>
           </figure>
           {project.gallery?.length > 0 && (

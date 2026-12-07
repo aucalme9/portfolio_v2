@@ -59,3 +59,82 @@
   border-color: var(--color-purple-400);
   color: var(--color-purple-400);
 }
+
+/* ── 여러 편 영상: 썸네일 카드 (CLIP 01 · 길이 · 진행 막대) ───────────── */
+.pv-clips {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.pv-clip {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  grid-template-rows: 1fr auto;
+  text-align: left;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+.pv-clip:hover { border-color: var(--color-text-tertiary); }
+.pv-clip.is-on { border-color: var(--color-purple-400); background: var(--color-surface-raised); }
+.pv-clip__thumb {
+  position: relative;
+  grid-row: 1 / 3;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+.pv-clip__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.6) brightness(0.7);
+  transition: filter 260ms ease, transform 400ms ease;
+}
+.pv-clip:hover .pv-clip__thumb img,
+.pv-clip.is-on .pv-clip__thumb img { filter: none; transform: scale(1.04); }
+.pv-clip .pv-clip__state {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  padding: 2px 6px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}
+.pv-clip.is-on .pv-clip__state { background: var(--color-purple-500); color: #fff; }
+.pv-clip__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-1) var(--space-2);
+}
+.pv-clip__n {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+.pv-clip.is-on .pv-clip__n { color: var(--color-purple-400); }
+.pv-clip__bar {
+  grid-column: 2;
+  height: 3px;
+  margin: 0 var(--space-2) var(--space-1);
+  background: var(--color-line);
+  overflow: hidden;
+}
+.pv-clip__bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-purple-400);
+  transform-origin: left;
+  transition: transform 250ms linear;
+}
+@media (max-width: 600px) {
+  .pv-clips { grid-template-columns: 1fr; gap: var(--space-1); }   /* 모바일: 위아래로 쌓기 */
+  .pv-clip { grid-template-columns: 8rem 1fr; }
+}
