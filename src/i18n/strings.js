@@ -56,7 +56,7 @@ export const strings = {
   //    실제로 공부 중인 것만 넣어 주세요. 예: 'Projection Mapping', 'Media Server', 'Python for TouchDesigner'
   //    비워두면([]) 섹션이 숨겨지고, 뒤 섹션(WORKFLOW) 번호가 자동으로 당겨집니다.
   evolution: {
-    exploring: [],
+    exploring: ['Houdini', 'Unreal Engine'],
   },
 
   // ── About 페이지 [내용수정] ─────────────────────────────────────────
@@ -90,7 +90,6 @@ export const strings = {
       { label: { ko: '3D / VISUAL', en: '3D / VISUAL' }, items: ['Blender', '3D Modeling', 'Visual Development'] },
       { label: { ko: 'REAL-TIME', en: 'REAL-TIME' }, items: ['TouchDesigner', 'Generative Visual', 'Audio Reactive'] },
       { label: { ko: 'TECHNICAL', en: 'TECHNICAL' }, items: ['AutoCAD', 'AutoLISP Automation', 'Kinect Interaction'] },
-      { label: { ko: 'EXPLORING', en: 'EXPLORING' }, items: ['Houdini', 'Unreal Engine'] },
     ],
     // WORKFLOW — 작업 흐름 단계 + 한 줄 설명 [내용수정]
     workflow: [
@@ -114,7 +113,7 @@ export const strings = {
       en: 'For collaboration or hiring inquiries, please reach out via the channels below.',
     },
     // 실제 이메일 주소로 교체 [내용수정] — 화면 표시 + 메일 링크(mailto)에 함께 쓰입니다.
-    email: 'placeholder@example.com',
+    email: 'acmnull@gmail.com',
     // SOCIAL / PORTFOLIO·VIDEO 링크 [내용수정][연락처 추가]
     //  label = 화면 표시 텍스트, href = 실제 주소. 줄을 추가/삭제하면 목록이 늘거나 줄어듭니다.
     linksLabel: { ko: 'ELSEWHERE', en: 'ELSEWHERE' },
@@ -130,10 +129,10 @@ export const strings = {
   project: {
     overview: { ko: '핵심 내용', en: 'Overview' },
     keyWork: { ko: '주요 작업', en: 'Key Work' },
-    concept: { ko: 'Concept', en: 'Concept' },
-    process: { ko: 'Process', en: 'Process' },
-    result: { ko: 'Result', en: 'Result' },
-    role: { ko: 'Role', en: 'Role' },
+    concept: { ko: '콘셉트', en: 'Concept' },
+    process: { ko: '진행 방식', en: 'Process' },
+    result: { ko: '결과물', en: 'Deliverables' },
+    role: { ko: '역할', en: 'Role' },
     tools: { ko: 'Tools', en: 'Tools' },
     // 상세 하단 "다음 프로젝트" 연결 블록
     nextProject: { ko: 'NEXT PROJECT', en: 'NEXT PROJECT' },

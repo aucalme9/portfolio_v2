@@ -37,26 +37,41 @@ export const projects = [
     id: 'outsourcing-project',
     slug: 'outsourcing-project',   // URL: /projects/outsourcing-project
     index: '01',                   // 화면에 보이는 번호 (P.01)
-    year: '',                      // 제작 연도 (비우면 숨김)
-    categoryLabel: t('Client Work / Commercial Visual', 'Client Work / Commercial Visual'),
-    tools: ['TouchDesigner', 'Blender', 'Video Editing'],
-    role: t('', ''),
+    year: '2024',                  // 제작 연도 (비우면 숨김)
+    categoryLabel: t('Client Work / Audio Reactive Visual', 'Client Work / Audio Reactive Visual'),
+    tools: ['TouchDesigner', 'Blender', 'Polycam', 'RealityScan', 'Video Editing'],
+    role: t(
+      '비주얼 전담 — 오디오는 클라이언트가 작곡',
+      'Sole visual artist — the audio was composed by the client',
+    ),
     title: t('OUTSOURCING PROJECT', 'OUTSOURCING PROJECT'),
-    subtitle: t('외부 의뢰 영상 및 비주얼 제작', 'Commissioned video and visual production'),
+    subtitle: t(
+      '음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼',
+      'Audio-reactive visuals for the track 〈PERSONA〉',
+    ),
     nextProject: 'award-project',
     cover: '/assets/projects/outsourcing/cover/cover.jpg',
     gallery: [],
     video: { youtubeId: '' },
     fields: {
       overview: t(
-        '외부 의뢰를 받아 수행한 영상 및 비주얼 제작 프로젝트.',
-        'A video and visual production project commissioned by an external client.',
+        '클라이언트 음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼. 음원 자체의 변화 폭이 크지 않아, 작은 변화에도 비주얼이 크게 반응하도록 설계했습니다.',
+        'Audio-reactive visuals for the client’s track 〈PERSONA〉. The track itself has little dynamic variation, so the visuals were designed to react strongly to even small changes.',
+      ),
+      concept: t(
+        '제목 〈PERSONA〉에 맞춰 형체 없는 상태에서 사람의 실루엣으로 변해 가는 흐름을 요청받았고, 직관적으로 읽히는 3D 소스로 이를 표현했습니다. 의도적으로 화질을 낮춰 깨진 듯한 질감의 렌더를 만들었습니다.',
+        'Following the title 〈PERSONA〉, the brief asked for a shift from formlessness into a human silhouette, which I expressed with intuitive, readable 3D sources. The render was deliberately degraded to give it a broken, glitched texture.',
+      ),
+      result: t(
+        '음원 길이와 같은 영상 · FHD / QHD 두 가지 해상도 · 인스타그램·스포티파이 썸네일용 1:1 · 유튜브용 16:9 납품.',
+        'Delivered at the full length of the track · in FHD and QHD · as 1:1 for Instagram / Spotify thumbnails and 16:9 for YouTube.',
       ),
       keyWork: [
-        t('클라이언트 요구사항 분석', 'Analyzing client requirements'),
-        t('프로젝트 콘셉트 및 시각 방향 설정', 'Setting the project concept and visual direction'),
-        t('의뢰 목적에 맞는 영상 콘텐츠 제작', 'Producing video content that fits the brief'),
-        t('결과물 납품', 'Final delivery'),
+        t('클라이언트가 정한 시퀀스마다 서로 다른 비주얼 구성', 'A different visual for each sequence defined by the client'),
+        t('작은 오디오 변화에도 크게 반응하도록 반응 값 증폭', 'Amplified response so small changes in the audio drive large visual reactions'),
+        t('무형에서 사람 실루엣으로 변하는 전개', 'A progression from formlessness into a human silhouette'),
+        t('의도적으로 해상도를 낮춘 깨진 질감의 렌더', 'A deliberately low-resolution, broken-texture render'),
+        t('3D 소스: Polycam · RealityScan 스캔 및 직접 촬영 소스', '3D sources: Polycam / RealityScan scans and self-captured material'),
       ],
     },
   },
@@ -66,12 +81,15 @@ export const projects = [
     id: 'award-project',
     slug: 'award-project',
     index: '02',
-    year: '',
+    year: '2024',
     categoryLabel: t('Competition / Award', 'Competition / Award'),
-    tools: ['[Tools TBD]'], // [내용수정] 실제 사용 도구에 따라 기재
-    role: t('', ''),
+    tools: ['TouchDesigner', 'Polycam'],
+    role: t('', ''),          // [내용수정] 개인/팀 여부와 역할 — 비우면 숨김
     title: t('AWARD PROJECT', 'AWARD PROJECT'),
-    subtitle: t('공모전 출품 및 수상 프로젝트', 'Competition entry and award-winning project'),
+    subtitle: t(
+      'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 수상작',
+      'Awarded at the 3rd DREAM BIG ART GALLERY Media Art Award',
+    ),
     nextProject: 'graduation-exhibition',
     cover: '/assets/projects/award/result/still-03.jpg',
     gallery: [
@@ -87,11 +105,15 @@ export const projects = [
       poster: '/assets/projects/award/result/still-03.jpg',
     },
     fields: {
-      overview: t('공모전 출품 및 수상 프로젝트.', 'A project entered in a competition and awarded.'),
+      // [내용수정] 작품 내용·주요 작업은 추후 작성 예정 — 받으면 교체
+      overview: t(
+        'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 수상작. TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
+        'An award-winning work at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data.',
+      ),
       keyWork: [
-        t('공모전 주제 분석 및 아이디어 구체화', 'Analyzing the competition brief and developing the idea'),
-        t('시각적 콘셉트 및 결과물 제작', 'Creating the visual concept and final work'),
-        t('출품 및 수상', 'Submission and award'),
+        t('Polycam 3D 스캔 데이터를 포인트 클라우드로 변환', 'Converting Polycam 3D scan data into a point cloud'),
+        t('TouchDesigner 기반 비주얼 제작', 'Building the visuals in TouchDesigner'),
+        t('제3회 DREAM BIG ART GALLERY 미디어아트 어워드 출품 및 수상', 'Submitted to and awarded at the 3rd DREAM BIG ART GALLERY Media Art Award'),
       ],
     },
   },
@@ -101,26 +123,36 @@ export const projects = [
     id: 'graduation-exhibition',
     slug: 'graduation-exhibition',
     index: '03',
-    year: '',
-    categoryLabel: t('Exhibition Visual / Motion Graphics', 'Exhibition Visual / Motion Graphics'),
-    tools: ['Blender', 'TouchDesigner', 'Video Editing'],
-    role: t('', ''),
+    year: '2025',
+    categoryLabel: t('Exhibition Visual / Interactive Installation', 'Exhibition Visual / Interactive Installation'),
+    tools: ['TouchDesigner', 'Kinect', 'Blender', 'Video Editing'],
+    role: t(
+      '전시 프로그램 중 영상 파트 전담',
+      'Sole lead of the video part of the exhibition programme',
+    ),
     title: t('GRADUATION EXHIBITION', 'GRADUATION EXHIBITION'),
-    subtitle: t('졸업전시 영상 및 공간 기반 비주얼 콘텐츠', 'Video and spatial visual content for a graduation exhibition'),
+    subtitle: t(
+      '2025 협성대학교 실내디자인학과 졸업전시회 — 전시 영상',
+      '2025 Hyupsung University Interior Design graduation exhibition — exhibition video',
+    ),
     nextProject: 'outsourcing-project', // 마지막 → 첫 프로젝트로 순환
     cover: '/assets/projects/graduation/cover/cover.jpg',
     gallery: [],
     video: { youtubeId: '' },
     fields: {
       overview: t(
-        '졸업전시를 위한 영상 및 공간 기반 비주얼 콘텐츠 제작.',
-        'Producing video and space-based visual content for a graduation exhibition.',
+        '2025 협성대학교 실내디자인학과 졸업전시회의 전시 디자인 요소 중 영상 파트. 관람객이 자유롭게 오가는 공간에 맞춰 영상을 기획하고 설치·운영까지 전담했습니다.',
+        'The video part of the exhibition design for the 2025 Hyupsung University Interior Design graduation show. I planned the video for a space where visitors move freely, and handled installation and operation myself.',
+      ),
+      process: t(
+        '프로젝터 1대 · Kinect 센서 1대 · 노트북 1대로 구성. 사람들이 자유롭게 지나다니는 동선 위에 설치되기 때문에, 관람객이 화면을 가리지 않도록 초단초점 프로젝터를 선택했습니다.',
+        'Set up with one projector, one Kinect sensor and one laptop. Because it sat on a route people walk through freely, I chose an ultra-short-throw projector so visitors would not block the image.',
       ),
       keyWork: [
         t('졸업전시 영상 기획 및 제작', 'Planning and producing the exhibition video'),
-        t('전시 환경에 적합한 영상 구성', 'Composing the video to suit the exhibition environment'),
-        t('공간과 영상의 시각적 관계 고려', 'Considering the visual relationship between space and image'),
-        t('최종 전시 콘텐츠 구현', 'Delivering the final exhibition content'),
+        t('Kinect 센서를 활용한 관람객 인식', 'Sensing visitors with a Kinect sensor'),
+        t('통행이 자유로운 동선을 고려한 초단초점 프로젝션 설계', 'Ultra-short-throw projection designed around free-flowing foot traffic'),
+        t('현장 설치 및 전시 기간 운영', 'On-site installation and operation during the exhibition'),
       ],
     },
   },
