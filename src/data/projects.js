@@ -84,11 +84,11 @@ export const projects = [
     year: '2024',
     categoryLabel: t('Competition / Award', 'Competition / Award'),
     tools: ['TouchDesigner', 'Polycam'],
-    role: t('', ''),          // [내용수정] 개인/팀 여부와 역할 — 비우면 숨김
+    role: t('개인 작업 — 기획부터 제작까지 단독 진행', 'Solo work — from concept to production')
     title: t('AWARD PROJECT', 'AWARD PROJECT'),
     subtitle: t(
-      'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 수상작',
-      'Awarded at the 3rd DREAM BIG ART GALLERY Media Art Award',
+      'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작',
+      'Creativity Award, 3rd DREAM BIG ART GALLERY Media Art Award',
     ),
     nextProject: 'graduation-exhibition',
     cover: '/assets/projects/award/result/still-03.jpg',
@@ -107,8 +107,8 @@ export const projects = [
     fields: {
       // [내용수정] 주요 작업은 추후 작성 예정 — 받으면 교체
       overview: t(
-        'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 수상작. TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
-        'An award-winning work at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data.',
+        'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작(개인). TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
+        'Winner of the Creativity Award (solo) at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data.',
       ),
       // 작품 설명 (공모전 출품 원문)
       statement: t(
@@ -118,7 +118,7 @@ export const projects = [
       keyWork: [
         t('Polycam 3D 스캔 데이터를 포인트 클라우드로 변환', 'Converting Polycam 3D scan data into a point cloud'),
         t('TouchDesigner 기반 비주얼 제작', 'Building the visuals in TouchDesigner'),
-        t('제3회 DREAM BIG ART GALLERY 미디어아트 어워드 출품 및 수상', 'Submitted to and awarded at the 3rd DREAM BIG ART GALLERY Media Art Award'),
+        t('제3회 DREAM BIG ART GALLERY 미디어아트 어워드 출품 · 창의상 수상', 'Submitted to the 3rd DREAM BIG ART GALLERY Media Art Award — Creativity Award'),
       ],
     },
   },
