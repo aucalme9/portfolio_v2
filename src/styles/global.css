@@ -13,6 +13,9 @@ html, body {
   font-size: var(--fs-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* [가독성] 한글은 단어(어절) 단위로 줄바꿈 — 단어 중간에서 끊기지 않게 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 

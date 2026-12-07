@@ -98,4 +98,26 @@
   .site-header__theme-icon {
     font-size: 1rem;
   }
+  /* 모바일: 2줄 상단바 — 윗줄 이름 · 버튼 / 아랫줄 메뉴 */
+  .site-header__inner {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .site-header__logo { order: 1; }
+  .site-header__actions { order: 2; }
+  .site-header__nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .site-header__nav ul {
+    justify-content: space-between;
+  }
+  .site-header__link,
+  .site-header__lang,
+  .site-header__logo {
+    white-space: nowrap;
+  }
 }

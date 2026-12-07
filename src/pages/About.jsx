@@ -15,6 +15,19 @@ const BLOCKS = {
   workflow:  { order: 6, minHeight: 0, padTop: 3, padBottom: 9 },
 }
 
+// 본문 표기 → 화면: '\n' 은 줄바꿈, **강조** 는 진한 글자 (strings.js 의 about.body / background / approach)
+function RichText({ text }) {
+  return text.split('\n').map((line, i) => (
+    <span key={i} className="about__line">
+      {line.split(/(\*\*[^*]+\*\*)/).map((part, j) =>
+        part.startsWith('**') && part.endsWith('**')
+          ? <strong key={j} className="about__em">{part.slice(2, -2)}</strong>
+          : part,
+      )}
+    </span>
+  ))
+}
+
 export default function About() {
   const { lang } = useLanguage()
   const t = strings.about
@@ -28,7 +41,7 @@ export default function About() {
           <h1 className="sys-label about__label">
             <span className="about__n">01</span>{t.profileLabel[lang]}
           </h1>
-          <p className="about__body about__body--lead">{t.body[lang]}</p>
+          <p className="about__body about__body--lead"><RichText text={t.body[lang]} /></p>
           {/* SNS 링크 — 항목·주소는 strings.js → contact.links (Contact 페이지와 같은 목록) */}
           <ul className="about__links sys-label">
             {strings.contact.links.map((l) => (
@@ -48,7 +61,7 @@ export default function About() {
           <h2 className="sys-label about__label">
             <span className="about__n">02</span>{t.backgroundLabel[lang]}
           </h2>
-          <p className="about__body">{t.background[lang]}</p>
+          <p className="about__body"><RichText text={t.background[lang]} /></p>
         </div>
       </section>
 
@@ -58,7 +71,7 @@ export default function About() {
           <h2 className="sys-label about__label">
             <span className="about__n">03</span>{t.approachLabel[lang]}
           </h2>
-          <p className="about__body">{t.approach[lang]}</p>
+          <p className="about__body"><RichText text={t.approach[lang]} /></p>
         </div>
       </section>
 

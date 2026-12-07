@@ -20,13 +20,26 @@
 
 /* [크기조정] 소개 본문 줄폭 */
 .about__body {
-  max-width: 62ch;
+  max-width: 66ch;
   color: var(--color-text-secondary);
+  line-height: 1.8;              /* [가독성] 줄 간격 */
+}
+/* 문장 단위 줄바꿈 (strings.js 의 \n) — 줄 사이를 살짝 띄움 */
+.about__line {
+  display: block;
+}
+.about__line + .about__line {
+  margin-top: 0.35em;
+}
+/* **강조** — 보라 대신 한 단계 진한 글자색 + 약간 굵게 */
+.about__em {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 /* PROFILE statement — 조금 크게 */
 .about__body--lead {
   font-size: 1.125rem;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 }
 
 /* PROFILE 아래 SNS 링크 줄 */

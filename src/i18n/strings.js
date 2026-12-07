@@ -68,9 +68,11 @@ export const strings = {
   about: {
     label: { ko: 'ABOUT', en: 'ABOUT' },
     // 자기소개 본문 [내용수정]
+    //  About 본문 3개(body / background / approach) 공통 표기법:
+    //    \n = 줄바꿈,  **강조할 말** = 진한 글자로 강조 (문단당 1~2곳 권장)
     body: {
-      ko: '공간에서 출발해 실시간으로 반응하는 영상을 만듭니다. 소리와 움직임이 시각적 경험으로 바뀌는 과정을 설계하고, 그 경험이 실제 공간에서 안정적으로 작동하도록 만드는 일에 관심을 두고 있습니다.',
-      en: 'Starting from space, I make visuals that respond in real time. I design the process by which sound and movement turn into a visual experience, and I care about making that experience run reliably in a real space.',
+      ko: '공간에서 출발해 **실시간으로 반응하는 영상**을 만듭니다.\n소리와 움직임이 시각적 경험으로 바뀌는 과정을 설계하고,\n그 경험이 **실제 공간에서 안정적으로 작동하도록** 만드는 일에 관심을 두고 있습니다.',
+      en: 'Starting from space, I make **visuals that respond in real time**.\nI design the process by which sound and movement turn into a visual experience,\nand I care about making that experience **run reliably in a real space**.',
     },
     // 6블록 구조 섹션 제목 [내용수정]
     profileLabel: { ko: 'PROFILE', en: 'PROFILE' },
@@ -81,12 +83,12 @@ export const strings = {
     workflowLabel: { ko: 'WORKFLOW', en: 'WORKFLOW' },
     // BACKGROUND / APPROACH 본문 [내용수정]
     background: {
-      ko: '실내디자인을 전공하며 공간과 동선, 도면으로 생각하는 법을 익혔습니다. 이후 실시간 그래픽과 3D 툴을 스스로 익혀 인터랙티브 설치와 오디오 리액티브 작업으로 영역을 넓혀 왔습니다. 현재는 도면 기반 실무를 하며 반복 작업을 자동화하는 도구를 만들고 있습니다.',
-      en: 'Studying interior design taught me to think in space, circulation and drawings. I then taught myself real-time graphics and 3D tools, expanding into interactive installations and audio-reactive work. I currently work in drawing-based practice, building tools that automate repetitive tasks.',
+      ko: '실내디자인을 전공하며 공간과 동선, 도면으로 생각하는 법을 익혔습니다.\n이후 실시간 그래픽과 3D 툴을 스스로 익혀 **인터랙티브 설치와 오디오 리액티브 작업**으로 영역을 넓혀 왔습니다.\n현재는 도면 기반 실무를 하며 **반복 작업을 자동화하는 도구**를 만들고 있습니다.',
+      en: 'Studying interior design taught me to think in space, circulation and drawings.\nI then taught myself real-time graphics and 3D tools, expanding into **interactive installations and audio-reactive work**.\nI currently work in drawing-based practice, building **tools that automate repetitive tasks**.',
     },
     approach: {
-      ko: '좋은 결과물은 화면 안이 아니라 현장에서 완성된다고 생각합니다. 공간의 조건과 관객의 움직임, 장비의 한계를 먼저 살피고, 그 안에서 가장 안정적으로 작동하는 방식을 찾습니다. 테스트에서 무너지는 지점을 발견하면 방향을 바꾸는 것을 주저하지 않습니다. 반복되는 과정은 기준과 도구로 정리해 누구나 같은 품질을 낼 수 있게 만듭니다.',
-      en: 'I believe good work is completed on site, not on the screen. I first look at the conditions of the space, the movement of the audience and the limits of the equipment, and find the approach that runs most reliably within them. When testing reveals where things break, I do not hesitate to change direction. Repeated processes are organized into standards and tools so that anyone can deliver the same quality.',
+      ko: '좋은 결과물은 화면 안이 아니라 **현장에서 완성된다**고 생각합니다.\n공간의 조건과 관객의 움직임, 장비의 한계를 먼저 살피고, 그 안에서 가장 안정적으로 작동하는 방식을 찾습니다.\n테스트에서 무너지는 지점을 발견하면 방향을 바꾸는 것을 주저하지 않습니다.\n반복되는 과정은 **기준과 도구로 정리**해 누구나 같은 품질을 낼 수 있게 만듭니다.',
+      en: 'I believe good work is **completed on site**, not on the screen.\nI first look at the conditions of the space, the movement of the audience and the limits of the equipment, and find the approach that runs most reliably within them.\nWhen testing reveals where things break, I do not hesitate to change direction.\nRepeated processes are **organized into standards and tools** so that anyone can deliver the same quality.',
     },
     // SKILLS — 역할별 그룹 (숙련도 % 표기 없음) [내용수정]
     skillGroups: [
