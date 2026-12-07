@@ -22,11 +22,6 @@ export const strings = {
     contact: { ko: 'Contact', en: 'Contact' },
   },
 
-  // ── 홈 하단 작업 목록 라벨 [내용수정] ─────────────────────────────────
-  home: {
-    worksLabel: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION' },
-  },
-
   // ── 상단바 라이트/다크 모드 버튼 [내용수정] ─────────────────────────
   theme: {
     light: { ko: 'LIGHT', en: 'LIGHT' },
@@ -66,7 +61,6 @@ export const strings = {
 
   // ── About 페이지 [내용수정] ─────────────────────────────────────────
   about: {
-    label: { ko: 'ABOUT', en: 'ABOUT' },
     // 자기소개 본문 [내용수정]
     //  About 본문 3개(body / background / approach) 공통 표기법:
     //    \n = 줄바꿈,  **강조할 말** = 진한 글자로 강조 (문단당 1~2곳 권장)

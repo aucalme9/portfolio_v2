@@ -2,12 +2,10 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { projects } from '../data/projects'
 import PageTitle from '../components/PageTitle'
 import WorkIndex from '../components/WorkIndex'
-import { blockStyle } from '../utils/layout'
 
 // Projects — 큰 제목 + 작업 인덱스. 작업 내용은 src/data/projects.js
-const BLOCKS = {
-  list: { order: 1, minHeight: 0, padTop: 0, padBottom: 7 },
-}
+// [여백조정] 목록 위·아래 여백(rem)
+const LIST_PAD = { paddingTop: '0rem', paddingBottom: '7rem' }
 
 export default function ProjectsList() {
   const { lang } = useLanguage()
@@ -15,7 +13,7 @@ export default function ProjectsList() {
 
   return (
     <div className="page-blocks">
-      <section style={blockStyle(BLOCKS.list)}>
+      <section style={LIST_PAD}>
         <div className="container">
           <PageTitle
             word="works"

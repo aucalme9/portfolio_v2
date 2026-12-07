@@ -21,7 +21,7 @@
 //   public/assets/projects/<폴더>/{cover|process|result}/파일명
 //     폴더: outsourcing (외주) / award (수상) / graduation (졸업전시)
 //   경로는 '/assets/projects/award/result/still-01.jpg' 처럼 public 다음부터 적습니다.
-//     - cover          : 카드 썸네일용 대표 이미지 1장
+//     - cover          : 썸네일 · 영상 재생 전 이미지로 쓰는 대표 이미지 1장 (스틸컷 중 하나를 그대로 지정해도 됨)
 //     - gallery[]      : 상세 페이지 스틸컷 (여러 장, 순서대로 표시)
 //     - video.youtubeId: 유튜브 '보기' URL 의  v=  뒤 11자리 값만
 //     - video.src      : 유튜브 대신 사이트에 직접 올린 mp4 (100MB 이하). poster = 재생 전 이미지
@@ -73,7 +73,7 @@ export const projects = [
     title: t('AWARD PROJECT', 'AWARD PROJECT'),
     subtitle: t('공모전 출품 및 수상 프로젝트', 'Competition entry and award-winning project'),
     nextProject: 'graduation-exhibition',
-    cover: '/assets/projects/award/cover/cover.jpg',
+    cover: '/assets/projects/award/result/still-03.jpg',
     gallery: [
       '/assets/projects/award/result/still-01.jpg',
       '/assets/projects/award/result/still-02.jpg',
@@ -84,7 +84,7 @@ export const projects = [
     video: {                 // 사이트에 올린 영상 파일 (1280×720 · 60fps · 1분). 유튜브 고화질 링크가 생기면 youtubeId 에 추가
       youtubeId: '',
       src: '/assets/projects/award/result/award.mp4',
-      poster: '/assets/projects/award/cover/cover.jpg',
+      poster: '/assets/projects/award/result/still-03.jpg',
     },
     fields: {
       overview: t('공모전 출품 및 수상 프로젝트.', 'A project entered in a competition and awarded.'),
@@ -129,16 +129,4 @@ export const projects = [
 // slug(URL) 로 프로젝트 하나를 찾아 반환 — 상세 페이지에서 사용. (수정 불필요)
 export function getProjectBySlug(slug) {
   return projects.find((p) => p.slug === slug)
-}
-
-// 카드용 메타 한 줄: YEAR · CATEGORY · ROLE (빈 값은 건너뜀) (수정 불필요)
-export function metaLine(project, lang, { tools = false } = {}) {
-  return [
-    project.year,
-    project.categoryLabel?.[lang],
-    tools ? project.tools.join(', ') : '',
-    project.role?.[lang],
-  ]
-    .filter(Boolean)
-    .join(' · ')
 }

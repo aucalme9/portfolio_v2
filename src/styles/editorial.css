@@ -96,24 +96,6 @@ main, .site-footer { position: relative; z-index: 1; }
 .measure--v::after { bottom: 0; }
 .measure--v .measure__label { transform: translateX(10px); }
 
-.measure--h {
-  height: 9px;
-  border-top: 1px solid currentColor;
-  transform: translateY(4px);
-}
-.measure--h::before,
-.measure--h::after {
-  content: '';
-  position: absolute;
-  top: -5px;
-  width: 1px;
-  height: 9px;
-  background: currentColor;
-}
-.measure--h::before { left: 0; }
-.measure--h::after { right: 0; }
-.measure--h .measure__label { transform: translateY(-16px); }
-
 .measure__label {
   font-family: var(--font-body);
   font-size: 0.8125rem;

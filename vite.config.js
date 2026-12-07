@@ -7,4 +7,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/portfolio_v2/',
+  // 빌드 결과물에서 라이브러리 라이선스 주석 제거 (용량 절감, 동작 영향 없음)
+  esbuild: { legalComments: 'none' },
 })
