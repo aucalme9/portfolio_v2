@@ -1,0 +1,193 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   에디토리얼 / 도면 그래픽 공용 스타일 (점선 그리드 · 십자 · 치수선 · FIG · 종이 질감 · 큰 제목)
+   컴포넌트는 src/components/Marks.jsx, PageTitle.jsx
+   색은 전부 tokens.css 변수 → 라이트/다크 모드에 자동 대응
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 종이 질감 (아주 옅은 노이즈) ─────────────────────────────────────────
+   [강도조정] opacity 값. 0 으로 하면 질감 없음 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--paper-opacity, 0.05);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='light'] body::after { --paper-opacity: 0.07; }
+
+/* ── 점선 그리드 가이드 (화면 뒤 고정) ───────────────────────────────────── */
+.guides {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.guides__inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);   /* [레이아웃조정] 세로 점선 칸 수 */
+}
+.guides__inner span {
+  border-left: 1px dotted var(--color-line);
+}
+.guides__inner span:last-child {
+  border-right: 1px dotted var(--color-line);
+}
+main, .site-footer { position: relative; z-index: 1; }
+
+/* ── 12칸 그리드 (페이지 레이아웃 공용) ─────────────────────────────────── */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-3);
+}
+@media (max-width: 800px) {
+  .grid12 { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-2); }
+}
+
+/* ── 십자(+) 기준점 ───────────────────────────────────────────────────── */
+.cross {
+  position: relative;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.cross::before,
+.cross::after {
+  content: '';
+  position: absolute;
+  background: var(--color-text-tertiary);
+}
+.cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.cross::after { top: 6px; left: 0; height: 1px; width: 13px; }
+.cross--tl, .cross--tr, .cross--bl, .cross--br { position: absolute; }
+.cross--tl { top: -7px; left: -7px; }
+.cross--tr { top: -7px; right: -7px; }
+.cross--bl { bottom: -7px; left: -7px; }
+.cross--br { bottom: -7px; right: -7px; }
+
+/* ── 치수선 (A / B / C …) ─────────────────────────────────────────────── */
+.measure {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--color-text-tertiary);
+}
+.measure--v {
+  width: 9px;
+  border-left: 1px solid currentColor;
+  transform: translateX(4px);
+}
+.measure--v::before,
+.measure--v::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  width: 9px;
+  height: 1px;
+  background: currentColor;
+}
+.measure--v::before { top: 0; }
+.measure--v::after { bottom: 0; }
+.measure--v .measure__label { transform: translateX(10px); }
+
+.measure--h {
+  height: 9px;
+  border-top: 1px solid currentColor;
+  transform: translateY(4px);
+}
+.measure--h::before,
+.measure--h::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 9px;
+  background: currentColor;
+}
+.measure--h::before { left: 0; }
+.measure--h::after { right: 0; }
+.measure--h .measure__label { transform: translateY(-16px); }
+
+.measure__label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  padding: 0 2px;
+}
+
+/* ── FIG 캡션 ─────────────────────────────────────────────────────────── */
+.fig {
+  display: inline-flex;
+  gap: 0.6em;
+  color: var(--color-text-tertiary);
+}
+.fig__n { color: var(--color-purple-400); }
+
+/* ── 보라 삼각 표식 (레퍼런스의 검은 삼각형) ──────────────────────────── */
+.tri {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: var(--color-purple-500);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  flex: none;
+}
+
+/* ── 페이지 큰 제목 (잘린 대형 소문자 + 개수 + 치수선) ─────────────────
+   [크기조정] 글자 크기 --ptitle-size */
+.ptitle {
+  position: relative;
+  padding-top: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px dotted var(--color-line-strong);
+}
+.ptitle__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.ptitle__clip {
+  overflow: hidden;
+  height: calc(var(--ptitle-size) * 0.66);   /* 글자 아랫부분을 선에 걸쳐 잘라냄 (작을수록 많이 잘림) */
+}
+.ptitle__word {
+  --ptitle-size: clamp(4.5rem, 15vw, 13rem);
+  font-family: var(--font-display);
+  font-size: var(--ptitle-size);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  margin: 0;
+  text-transform: lowercase;
+}
+.ptitle__clip { --ptitle-size: clamp(4.5rem, 15vw, 13rem); }
+.ptitle__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: var(--space-2);
+}
+.ptitle__count {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  color: var(--color-purple-400);
+}
+.ptitle .measure--v {
+  top: var(--space-5);
+  height: calc(var(--ptitle-size, 13rem) * 0.66);
+  right: 16px;
+}
+.ptitle__note {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  color: var(--color-text-tertiary);
+}

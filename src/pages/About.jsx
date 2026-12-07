@@ -1,131 +1,110 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
-import { blockStyle } from '../utils/layout'
+import PageTitle from '../components/PageTitle'
+import { Cross } from '../components/Marks'
 import './About.css'
 
-// 섹션(블럭) 레이아웃 설정 — About  (항목별 설명은 src/utils/layout.js 참고)
-//  블록 구조: PROFILE / BACKGROUND / APPROACH / SKILLS / (CURRENTLY LEARNING — 항목 있을 때만) / WORKFLOW
-//  order 숫자로 재배치 / padTop·padBottom 으로 블럭 상하 여백(rem) 조절.
-const BLOCKS = {
-  profile:  { order: 1, minHeight: 0, padTop: 4, padBottom: 4 },
-  background:{ order: 2, minHeight: 0, padTop: 3, padBottom: 4 },
-  approach:  { order: 3, minHeight: 0, padTop: 3, padBottom: 4 },
-  skills:    { order: 4, minHeight: 0, padTop: 3, padBottom: 4 },
-  learning:  { order: 5, minHeight: 0, padTop: 3, padBottom: 4 },
-  workflow:  { order: 6, minHeight: 0, padTop: 3, padBottom: 9 },
-}
+// About — 큰 제목 + 번호 붙은 섹션들 (왼쪽 여백에 번호·라벨, 오른쪽 좁은 단에 내용)
+//  섹션: PROFILE / BACKGROUND / APPROACH / SKILLS / (CURRENTLY LEARNING — 항목 있을 때만) / WORKFLOW
+//  [내용수정] 전부 src/i18n/strings.js → about.* / evolution.exploring / contact.links
+//  [레이아웃조정] src/pages/About.css (.ab-*)
 
 // 본문 표기 → 화면: '\n' 은 줄바꿈, **강조** 는 진한 글자 (strings.js 의 about.body / background / approach)
 function RichText({ text }) {
   return text.split('\n').map((line, i) => (
-    <span key={i} className="about__line">
+    <span key={i} className="ab-line">
       {line.split(/(\*\*[^*]+\*\*)/).map((part, j) =>
         part.startsWith('**') && part.endsWith('**')
-          ? <strong key={j} className="about__em">{part.slice(2, -2)}</strong>
+          ? <strong key={j} className="ab-em">{part.slice(2, -2)}</strong>
           : part,
       )}
     </span>
   ))
 }
 
+// 섹션 한 줄 = 왼쪽(번호·라벨) + 오른쪽(내용)
+function Sec({ n, label, wide, children }) {
+  return (
+    <section className="ab-sec grid12">
+      <Cross pos="tl" />
+      <h2 className="ab-sec__head">
+        <span className="ab-sec__n">{n}</span>
+        <span className="sys-label ab-sec__label">{label}</span>
+      </h2>
+      <div className={`ab-sec__body ${wide ? 'ab-sec__body--wide' : ''}`}>{children}</div>
+    </section>
+  )
+}
+
 export default function About() {
   const { lang } = useLanguage()
   const t = strings.about
-  const hasLearning = strings.evolution.exploring.length > 0
+  const learning = strings.evolution.exploring
+  let n = 0
+  const num = () => String(++n).padStart(2, '0')
 
   return (
-    <div className="page-blocks">
-      {/* 01 · PROFILE — 소개 statement (strings.js → about.body) */}
-      <section className="about about--profile" style={blockStyle(BLOCKS.profile)}>
-        <div className="container">
-          <h1 className="sys-label about__label">
-            <span className="about__n">01</span>{t.profileLabel[lang]}
-          </h1>
-          <p className="about__body about__body--lead"><RichText text={t.body[lang]} /></p>
+    <div className="ab">
+      <div className="container">
+        <PageTitle word="about" label={strings.profile.name} note={[strings.hero.eyebrow[lang], 'PROFILE — WORKFLOW']} />
+
+        <Sec n={num()} label={t.profileLabel[lang]}>
+          <p className="ab-text ab-text--lead"><RichText text={t.body[lang]} /></p>
           {/* SNS 링크 — 항목·주소는 strings.js → contact.links (Contact 페이지와 같은 목록) */}
-          <ul className="about__links sys-label">
+          <ul className="ab-links sys-label">
             {strings.contact.links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label} <span className="about__link-handle">{l.handle}</span> ↗
+                  {l.label} <span className="ab-links__handle">{l.handle}</span> ↗
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </Sec>
 
-      {/* 02 · BACKGROUND — Interior Design 기반 경로 (strings.js → about.background) */}
-      <section className="about about--sec" style={blockStyle(BLOCKS.background)}>
-        <div className="container">
-          <h2 className="sys-label about__label">
-            <span className="about__n">02</span>{t.backgroundLabel[lang]}
-          </h2>
-          <p className="about__body"><RichText text={t.background[lang]} /></p>
-        </div>
-      </section>
+        <Sec n={num()} label={t.backgroundLabel[lang]}>
+          <p className="ab-text"><RichText text={t.background[lang]} /></p>
+        </Sec>
 
-      {/* 03 · APPROACH — 공간적 사고 → 디지털·인터랙티브·실시간 (strings.js → about.approach) */}
-      <section className="about about--sec" style={blockStyle(BLOCKS.approach)}>
-        <div className="container">
-          <h2 className="sys-label about__label">
-            <span className="about__n">03</span>{t.approachLabel[lang]}
-          </h2>
-          <p className="about__body"><RichText text={t.approach[lang]} /></p>
-        </div>
-      </section>
+        <Sec n={num()} label={t.approachLabel[lang]}>
+          <p className="ab-text"><RichText text={t.approach[lang]} /></p>
+        </Sec>
 
-      {/* 04 · SKILLS — 역할별 그룹 (숙련도 % 표기 없음). 항목은 strings.js → about.skillGroups */}
-      <section className="about about--sec" style={blockStyle(BLOCKS.skills)}>
-        <div className="container">
-          <h2 className="sys-label about__label">
-            <span className="about__n">04</span>{t.skillsLabel[lang]}
-          </h2>
-          <div className="about__skills">
+        <Sec n={num()} label={t.skillsLabel[lang]} wide>
+          <div className="ab-skills">
             {t.skillGroups.map((g) => (
-              <div key={g.label.en} className="about__skill-group">
-                <h3 className="sys-label about__skills-label">{g.label[lang]}</h3>
-                <ul className="about__skills-list">
+              <div key={g.label.en} className="ab-skills__group">
+                <h3 className="sys-label ab-skills__label">{g.label[lang]}</h3>
+                <ul className="ab-skills__list">
                   {g.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </Sec>
 
-      {/* 05 · CURRENTLY LEARNING — 공부 중인 항목 (strings.js → evolution.exploring)
-          목록이 비어 있으면 섹션이 숨겨지고 WORKFLOW 번호가 05 로 당겨집니다. */}
-      {hasLearning && (
-        <section className="about about--sec" style={blockStyle(BLOCKS.learning)}>
-          <div className="container">
-            <h2 className="sys-label about__label">
-              <span className="about__n">05</span>{t.currentlyLearningLabel[lang]}
-            </h2>
-            <ul className="about__skills-list about__skills-list--muted about__learning-list">
-              {strings.evolution.exploring.map((x) => <li key={x}>{x}</li>)}
+        {/* CURRENTLY LEARNING — strings.js 의 evolution.exploring 이 비어 있으면 숨김 */}
+        {learning.length > 0 && (
+          <Sec n={num()} label={t.currentlyLearningLabel[lang]}>
+            <ul className="ab-skills__list">
+              {learning.map((x) => <li key={x}>{x}</li>)}
             </ul>
-          </div>
-        </section>
-      )}
+          </Sec>
+        )}
 
-      {/* WORKFLOW — 작업 흐름 단계 + 한 줄 설명 (strings.js → about.workflow) */}
-      <section className="about about--sec" style={blockStyle(BLOCKS.workflow)}>
-        <div className="container">
-          <h2 className="sys-label about__label">
-            <span className="about__n">{hasLearning ? '06' : '05'}</span>{t.workflowLabel[lang]}
-          </h2>
-          <ol className="about__workflow">
+        <Sec n={num()} label={t.workflowLabel[lang]} wide>
+          <ol className="ab-flow">
             {t.workflow.map((w, i) => (
-              <li key={w.step} className="about__workflow-step">
-                <span className="sys-label about__workflow-n">{String(i + 1).padStart(2, '0')}</span>
-                <span className="sys-label about__workflow-name">{w.step}</span>
-                <span className="about__workflow-desc">{w.desc[lang]}</span>
+              <li key={w.step} className="ab-flow__step">
+                <span className="sys-label ab-flow__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="sys-label ab-flow__name">{w.step}</span>
+                <span className="ab-flow__lead" aria-hidden="true" />
+                <span className="ab-flow__desc">{w.desc[lang]}</span>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+        </Sec>
+      </div>
     </div>
   )
 }

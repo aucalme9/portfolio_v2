@@ -1,126 +1,105 @@
-/* About 페이지 — 구조는 src/pages/About.jsx / 문구는 src/i18n/strings.js (about.*)
-   6블록(profile / background / approach / skills / learning / workflow)의
-   여백·높이·순서는 About.jsx 의 BLOCKS. */
+/* About — 구조는 src/pages/About.jsx / 큰 제목은 editorial.css (.ptitle) */
 
-.about--sec {
-  border-top: var(--border);   /* 각 하위 블럭 위 구분선 */
+.ab { padding-bottom: var(--space-7); }
+
+/* 섹션: 왼쪽 3칸 = 번호·라벨 / 오른쪽 = 내용 */
+.ab-sec {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px dotted var(--color-line-strong);
+  align-items: start;
 }
-
-.about__label {
+.ab-sec__head {
+  grid-column: 1 / 4;
   display: flex;
-  gap: var(--space-2);
-  align-items: baseline;
-  color: var(--color-purple-400);
-  margin-bottom: var(--space-3);
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
 }
-.about__n {
-  color: var(--color-text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
-/* [크기조정] 소개 본문 줄폭 */
-.about__body {
-  max-width: 66ch;
-  color: var(--color-text-secondary);
-  line-height: 1.8;              /* [가독성] 줄 간격 */
-}
-/* 문장 단위 줄바꿈 (strings.js 의 \n) — 줄 사이를 살짝 띄움 */
-.about__line {
-  display: block;
-}
-.about__line + .about__line {
-  margin-top: 0.35em;
-}
-/* **강조** — 보라 대신 한 단계 진한 글자색 + 약간 굵게 */
-.about__em {
+.ab-sec__n {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
   color: var(--color-text-primary);
-  font-weight: 600;
 }
-/* PROFILE statement — 조금 크게 */
-.about__body--lead {
-  font-size: 1.125rem;
-  color: var(--color-text-secondary);
-}
+.ab-sec__label { color: var(--color-purple-400); }
+.ab-sec__body { grid-column: 5 / 11; }
+.ab-sec__body--wide { grid-column: 5 / 13; }
 
-/* PROFILE 아래 SNS 링크 줄 */
-.about__links {
+/* 본문 — 문장 단위 줄바꿈 + 최소 강조 */
+.ab-text {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  max-width: 64ch;
+}
+.ab-text--lead { font-size: 1.125rem; }
+.ab-line { display: block; }
+.ab-line + .ab-line { margin-top: 0.35em; }
+.ab-em { color: var(--color-text-primary); font-weight: 600; }
+
+/* PROFILE 아래 SNS 링크 */
+.ab-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-3);
   margin-top: var(--space-3);
 }
-.about__links a {
+.ab-links a {
   display: inline-block;
   padding: 6px 10px;
   border: 1px solid var(--color-purple-muted);
   color: var(--color-purple-400);
   transition: border-color var(--transition-base), color var(--transition-base);
 }
-.about__links a:hover {
-  border-color: var(--color-purple-400);
+.ab-links a:hover { border-color: var(--color-purple-400); color: var(--color-text-primary); }
+.ab-links__handle { color: var(--color-text-secondary); text-transform: none; }
+
+/* SKILLS — 3칸 표 */
+.ab-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+}
+.ab-skills__label {
+  display: block;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-1);
+}
+.ab-skills__list { list-style: none; margin: 0; padding: 0; }
+.ab-skills__list li {
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--color-line);
   color: var(--color-text-primary);
 }
-.about__link-handle {
-  color: var(--color-text-secondary);
-  text-transform: none;
-}
 
-/* [열 개수/간격] SKILLS 역할별 그룹 그리드 */
-.about__skills {
+/* WORKFLOW — 번호 · 단계 · 점선 리더 · 설명 (도면 범례처럼) */
+.ab-flow { list-style: none; margin: 0; padding: 0; }
+.ab-flow__step {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-5) var(--space-4);
-}
-
-.about__skills-label {
-  color: var(--color-purple-400);
-  display: block;
-  margin-bottom: var(--space-2);
-}
-
-.about__skills-list li {
-  padding: var(--space-1) 0;
-  border-bottom: var(--border);
-}
-
-.about__skills-list--muted li {
-  color: var(--color-text-tertiary);
-}
-.about__learning-list {
-  max-width: 62ch;
-}
-
-/* WORKFLOW — 단계 목록 (번호 · 단계 이름 · 한 줄 설명)
-   [크기조정] 단계 이름 칸 폭: grid-template-columns 의 13rem */
-.about__workflow {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: var(--border);
-}
-.about__workflow-step {
-  display: grid;
-  grid-template-columns: 2.5rem 13rem 1fr;
+  grid-template-columns: 2.5rem 11rem 3rem 1fr;
   gap: var(--space-2);
   align-items: baseline;
-  padding: var(--space-2) 0;
-  border-bottom: var(--border);
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--color-line);
 }
-.about__workflow-n { color: var(--color-text-tertiary); }
-.about__workflow-name { color: var(--color-purple-400); }
-.about__workflow-desc { color: var(--color-text-secondary); }
+.ab-flow__n { color: var(--color-text-tertiary); }
+.ab-flow__name { color: var(--color-purple-400); }
+.ab-flow__lead { border-bottom: 1px dotted var(--color-line-strong); transform: translateY(-4px); }
+.ab-flow__desc { color: var(--color-text-secondary); }
 
-/* [반응형] 720px 이하 → 스킬 그리드 1단 */
-@media (max-width: 720px) {
-  .about__skills {
-    grid-template-columns: 1fr;
-  }
-  /* 설명을 단계 이름 아래로 */
-  .about__workflow-step {
-    grid-template-columns: 2.5rem 1fr;
-    row-gap: 4px;
-  }
-  .about__workflow-desc {
-    grid-column: 2;
-  }
+/* ── 반응형 ─────────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .ab-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .ab-sec__head { grid-column: 1 / 7; flex-direction: row; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .ab-sec__n { font-size: 2.25rem; }
+  .ab-sec__body,
+  .ab-sec__body--wide { grid-column: 1 / 7; }
+  .ab-skills { grid-template-columns: 1fr; }
+  .ab-flow__step { grid-template-columns: 2.5rem 1fr; row-gap: 4px; }
+  .ab-flow__lead { display: none; }
+  .ab-flow__desc { grid-column: 2; }
 }

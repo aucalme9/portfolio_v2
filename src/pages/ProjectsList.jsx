@@ -1,31 +1,29 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { strings } from '../i18n/strings'
 import { projects } from '../data/projects'
-import ProjectCard from '../components/ProjectCard'
+import PageTitle from '../components/PageTitle'
+import WorkIndex from '../components/WorkIndex'
 import { blockStyle } from '../utils/layout'
-import './ProjectsList.css'
 
-// Projects — 작업 카드 목록 (단순 그리드). 카드 내용은 src/data/projects.js
+// Projects — 큰 제목 + 작업 인덱스. 작업 내용은 src/data/projects.js
 const BLOCKS = {
-  list: { order: 1, minHeight: 0, padTop: 5, padBottom: 7 },
+  list: { order: 1, minHeight: 0, padTop: 0, padBottom: 7 },
 }
 
 export default function ProjectsList() {
   const { lang } = useLanguage()
+  const n = String(projects.length).padStart(2, '0')
 
   return (
     <div className="page-blocks">
-      <section className="projects-list" style={blockStyle(BLOCKS.list)}>
+      <section style={blockStyle(BLOCKS.list)}>
         <div className="container">
-          <h1 className="sys-label projects-list__label">
-            {strings.nav.projects[lang]}
-            <span className="projects-list__count">{String(projects.length).padStart(2, '0')}</span>
-          </h1>
-          <div className="projects-list__grid">
-            {projects.map((p) => (
-              <ProjectCard key={p.id} project={p} />
-            ))}
-          </div>
+          <PageTitle
+            word="works"
+            count={`(${n})`}
+            label="INDEX"
+            note={[lang === 'ko' ? '외주 · 수상 · 졸업전시' : 'CLIENT · AWARD · GRADUATION', `01 — ${n}`]}
+          />
+          <WorkIndex projects={projects} />
         </div>
       </section>
     </div>

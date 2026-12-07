@@ -143,11 +143,12 @@ export const strings = {
     tools: { ko: 'Tools', en: 'Tools' },
     // 상세 하단 "다음 프로젝트" 연결 블록
     nextProject: { ko: 'NEXT PROJECT', en: 'NEXT PROJECT' },
+    view: { ko: 'VIEW PROJECT', en: 'VIEW PROJECT' },
     back: { ko: '← Projects', en: '← Projects' },
   },
 
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
-    rights: { ko: '개인 포트폴리오 사이트', en: 'Personal Portfolio Site' },
+    rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION' },
   },
 }

@@ -1,56 +1,63 @@
-/* Contact 페이지 — 구조는 src/pages/Contact.jsx / 문구·이메일은 src/i18n/strings.js (contact.*)
-   여백·높이·순서는 Contact.jsx 의 BLOCKS.main. */
-.contact {
-  min-height: 40vh;   /* 화면 높이의 최소 40% (BLOCKS.main.minHeight 와 별개 하한) */
+/* Contact — 구조는 src/pages/Contact.jsx */
+
+.ct { padding-bottom: var(--space-7); }
+
+.ct-main,
+.ct-links {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px dotted var(--color-line-strong);
+  align-items: start;
 }
 
-.contact__label {
-  display: block;
-  color: var(--color-purple-400);
-  margin-bottom: var(--space-3);
-}
-
-.contact__body {
+.ct-body {
+  grid-column: 1 / 5;
   color: var(--color-text-secondary);
-  margin-bottom: var(--space-3);
-  max-width: 50ch;
+  line-height: 1.8;
 }
-
-/* [크기조정] 이메일 텍스트 크기 / 밑줄 색 */
-.contact__email {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  border-bottom: 1px solid var(--color-purple-500);
-  padding-bottom: 2px;
-}
-
-.contact__email:hover {
-  color: var(--color-purple-400);
-}
-
-/* SOCIAL / PORTFOLIO·VIDEO 링크 목록 */
-.contact__links-label {
-  display: block;
-  color: var(--color-text-tertiary);
-  margin-top: var(--space-6);
-  margin-bottom: var(--space-3);
-}
-.contact__links {
+.ct-mail {
+  grid-column: 6 / 13;
   display: flex;
   flex-direction: column;
-  border-top: var(--border);
+  gap: var(--space-2);
 }
-.contact__link {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: var(--border);
+/* [크기조정] 이메일 글자 크기 */
+.ct-mail__addr {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 3.1vw, 2.875rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
   color: var(--color-text-primary);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-purple-500);
+  align-self: flex-start;
   transition: color var(--transition-base);
 }
-.contact__link:hover { color: var(--color-purple-400); }
-.contact__link-href { color: var(--color-text-tertiary); text-transform: none; }
-.contact__link-handle { color: var(--color-text-secondary); }
+.ct-mail__addr:hover { color: var(--color-purple-400); }
 
+.ct-links__label { grid-column: 1 / 5; margin: 0; }
+.ct-links__list { grid-column: 6 / 13; list-style: none; margin: 0; padding: 0; }
+.ct-link {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  grid-template-areas: 'name handle arrow' 'name href arrow';
+  column-gap: var(--space-2);
+  row-gap: 2px;
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  border-bottom: 1px dotted var(--color-line-strong);
+  color: var(--color-text-primary);
+}
+.ct-link__name { grid-area: name; font-family: var(--font-display); font-size: 1.25rem; }
+.ct-link__handle { grid-area: handle; color: var(--color-text-secondary); }
+.ct-link__href { grid-area: href; color: var(--color-text-tertiary); text-transform: none; }
+.ct-link__arrow { grid-area: arrow; font-size: 1.25rem; color: var(--color-purple-400); transition: transform var(--transition-base); }
+.ct-link:hover .ct-link__name { color: var(--color-purple-400); }
+.ct-link:hover .ct-link__arrow { transform: translate(3px, -3px); }
+
+@media (max-width: 800px) {
+  .ct-body, .ct-mail, .ct-links__label, .ct-links__list { grid-column: 1 / 7; }
+  .ct-mail, .ct-links__list { margin-top: var(--space-3); }
+  .ct-link { grid-template-columns: 1fr auto; grid-template-areas: 'name arrow' 'handle arrow' 'href arrow'; }
+}

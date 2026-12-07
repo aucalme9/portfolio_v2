@@ -1,44 +1,48 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
-import { blockStyle } from '../utils/layout'
+import PageTitle from '../components/PageTitle'
+import { Cross, Fig } from '../components/Marks'
 import './Contact.css'
 
-// 섹션(블럭) 레이아웃 설정 — Contact  (항목별 설명은 src/utils/layout.js 참고)
-//  블럭 1개. CSS 의 min-height: 40vh 가 별도 하한으로 함께 적용됨.
-const BLOCKS = {
-  main: { order: 1, minHeight: 0, padTop: 4, padBottom: 9 },
-}
-
+// Contact — 큰 제목 + 큰 이메일 + 링크 목록
+//  [내용수정] strings.js → contact.body / contact.email / contact.links
+//  [레이아웃조정] src/pages/Contact.css (.ct-*)
 export default function Contact() {
   const { lang } = useLanguage()
+  const c = strings.contact
 
   return (
-    <div className="page-blocks">
-      {/* 블럭: 연락처 (순서·상하여백·높이는 BLOCKS.main) */}
-      <section className="contact" style={blockStyle(BLOCKS.main)}>
-        <div className="container">
-          {/* [내용수정] 제목·안내 문단은 strings.js → contact.label / contact.body */}
-          <h1 className="sys-label contact__label">{strings.contact.label[lang]}</h1>
-          <p className="contact__body">{strings.contact.body[lang]}</p>
-          {/* [내용수정] 이메일 주소는 strings.js → contact.email (화면 표시 + mailto 링크에 함께 사용) */}
-          <a className="contact__email" href={`mailto:${strings.contact.email}`}>
-            {strings.contact.email}
-          </a>
+    <div className="ct">
+      <div className="container">
+        <PageTitle word="contact" label={strings.profile.name} note={[c.label[lang], 'MAIL / ELSEWHERE']} />
 
-          {/* SOCIAL / PORTFOLIO·VIDEO 링크 — 항목·주소는 strings.js → contact.links[] */}
-          <h2 className="sys-label contact__links-label">{strings.contact.linksLabel[lang]}</h2>
-          <ul className="contact__links">
-            {strings.contact.links.map((l) => (
-              <li key={l.label}>
-                <a className="contact__link" href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label} {l.handle && <span className="contact__link-handle">{l.handle}</span>}
-                  <span className="sys-label contact__link-href">{l.href}</span>
+        <section className="ct-main grid12">
+          <Cross pos="tl" />
+          <p className="ct-body">{c.body[lang]}</p>
+          <div className="ct-mail">
+            <Fig n="01">MAIL</Fig>
+            {/* 이메일 주소는 화면 표시 + mailto 링크에 함께 사용 */}
+            <a className="ct-mail__addr" href={`mailto:${c.email}`}>{c.email}</a>
+          </div>
+        </section>
+
+        <section className="ct-links grid12">
+          <Cross pos="tl" />
+          <h2 className="sys-label ct-links__label"><Fig n="02">{c.linksLabel[lang]}</Fig></h2>
+          <ul className="ct-links__list">
+            {c.links.map((l) => (
+              <li key={l.href}>
+                <a className="ct-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                  <span className="ct-link__name">{l.label}</span>
+                  <span className="ct-link__handle">{l.handle}</span>
+                  <span className="sys-label ct-link__href">{l.href.replace(/^https?:\/\//, '')}</span>
+                  <span className="ct-link__arrow" aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   )
 }

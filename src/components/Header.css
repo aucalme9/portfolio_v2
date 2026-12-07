@@ -6,7 +6,7 @@
   top: 0;
   z-index: 40;
   background: rgba(var(--color-bg-rgb), 0.92);
-  border-bottom: var(--border);
+  border-bottom: 1px dotted var(--color-line-strong);
 }
 
 /* [좌우여백] 상단바 안쪽 정렬 폭도 .container 를 함께 써서 본문과 좌우가 맞음

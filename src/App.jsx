@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { Guides } from './components/Marks'
 import Home from './pages/Home'
 import ProjectsList from './pages/ProjectsList'
 import ProjectDetail from './pages/ProjectDetail'
@@ -11,6 +12,8 @@ export default function App() {
   return (
     <>
       {/* 모든 페이지 공통 상단바 (내용은 src/components/Header.jsx) */}
+      {/* 화면 뒤 점선 그리드 (스타일: src/styles/editorial.css → .guides) */}
+      <Guides />
       <Header />
 
       <main>
