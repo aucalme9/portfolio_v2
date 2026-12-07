@@ -31,6 +31,9 @@
 // 한 줄 텍스트 (ko/en) 줄임 헬퍼
 const t = (ko, en) => ({ ko, en })
 
+// 유튜브 영상 ID → 유튜브 대표 썸네일 주소 (직접 만든 대표 이미지가 생기면 cover 에 그 경로를 넣으면 됨)
+const yt = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+
 export const projects = [
   // ── 01 — OUTSOURCING PROJECT (아래 블록이 다른 프로젝트의 작성 템플릿) ──
   {
@@ -50,9 +53,9 @@ export const projects = [
       'Audio-reactive visuals for the track 〈PERSONA〉',
     ),
     nextProject: 'award-project',
-    cover: '/assets/projects/outsourcing/cover/cover.jpg',
+    cover: yt('qxnLMa3DgAw'),   // 유튜브 썸네일 사용 중
     gallery: [],
-    video: { youtubeId: '' },
+    video: { youtubeId: 'qxnLMa3DgAw' },   // https://youtu.be/qxnLMa3DgAw
     fields: {
       overview: t(
         '클라이언트 음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼. 음원 자체의 변화 폭이 크지 않아, 작은 변화에도 비주얼이 크게 반응하도록 설계했습니다.',
@@ -141,9 +144,9 @@ export const projects = [
       '2025 Hyupsung University Interior Design graduation exhibition — exhibition video',
     ),
     nextProject: 'outsourcing-project', // 마지막 → 첫 프로젝트로 순환
-    cover: '/assets/projects/graduation/cover/cover.jpg',
+    cover: yt('4IQkcImjNCw'),   // 유튜브 썸네일 사용 중
     gallery: [],
-    video: { youtubeId: '' },
+    video: { youtubeId: '4IQkcImjNCw' },   // https://youtu.be/4IQkcImjNCw
     fields: {
       overview: t(
         '2025 협성대학교 실내디자인학과 졸업전시회의 전시 디자인 요소 중 영상 파트. 관람객이 자유롭게 오가는 공간에 맞춰 영상을 기획하고 설치·운영까지 전담했습니다.',
