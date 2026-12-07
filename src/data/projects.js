@@ -84,7 +84,7 @@ export const projects = [
     year: '2024',
     categoryLabel: t('Competition / Award', 'Competition / Award'),
     tools: ['TouchDesigner', 'Polycam'],
-    role: t('개인 작업 — 기획부터 제작까지 단독 진행', 'Solo work — from concept to production')
+    role: t('개인 작업 — 기획부터 제작까지 단독 진행', 'Solo work — from concept to production'),
     title: t('AWARD PROJECT', 'AWARD PROJECT'),
     subtitle: t(
       'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작',
