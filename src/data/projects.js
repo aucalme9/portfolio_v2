@@ -58,8 +58,8 @@ export const projects = [
     video: { youtubeId: 'qxnLMa3DgAw' },   // https://youtu.be/qxnLMa3DgAw
     fields: {
       overview: t(
-        '클라이언트 음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼. 음원 자체의 변화 폭이 크지 않아, 작은 변화에도 비주얼이 크게 반응하도록 설계했습니다.',
-        'Audio-reactive visuals for the client’s track 〈PERSONA〉. The track itself has little dynamic variation, so the visuals were designed to react strongly to even small changes.',
+        '클라이언트 음원 〈PERSONA〉를 위한 오디오 리액티브 비주얼. 음원 자체의 변화 폭이 크지 않아 스템 파일을 따로 받아, 여러 요소가 각각 반응하도록 설계해 더 다양한 움직임과 풍부한 볼거리를 만들었습니다.',
+        'Audio-reactive visuals for the client’s track 〈PERSONA〉. Because the track itself has little dynamic variation, I worked from separate stem files so that multiple elements could each respond, producing more varied motion and a richer visual experience.',
       ),
       concept: t(
         '제목 〈PERSONA〉에 맞춰 형체 없는 상태에서 사람의 실루엣으로 변해 가는 흐름을 요청받았고, 직관적으로 읽히는 3D 소스로 이를 표현했습니다. 의도적으로 화질을 낮춰 깨진 듯한 질감의 렌더를 만들었습니다.',
@@ -71,7 +71,7 @@ export const projects = [
       ),
       keyWork: [
         t('클라이언트가 정한 시퀀스마다 서로 다른 비주얼 구성', 'A different visual for each sequence defined by the client'),
-        t('작은 오디오 변화에도 크게 반응하도록 반응 값 증폭', 'Amplified response so small changes in the audio drive large visual reactions'),
+        t('스템 파일을 따로 받아 여러 요소가 각기 반응하도록 구성 — 다양한 반응과 움직임으로 풍부한 볼거리 연출', 'Separate stem files drive different elements independently — more varied reactions and motion for a richer visual'),
         t('무형에서 사람 실루엣으로 변하는 전개', 'A progression from formlessness into a human silhouette'),
         t('의도적으로 해상도를 낮춘 깨진 질감의 렌더', 'A deliberately low-resolution, broken-texture render'),
         t('3D 소스: Polycam · RealityScan 스캔 및 직접 촬영 소스', '3D sources: Polycam / RealityScan scans and self-captured material'),
@@ -87,7 +87,7 @@ export const projects = [
     year: '2024',
     categoryLabel: t('Competition / Award', 'Competition / Award'),
     tools: ['TouchDesigner', 'Polycam'],
-    role: t('개인 작업 — 기획부터 제작까지 단독 진행', 'Solo work — from concept to production'),
+    role: t('개인 작업 — 처음부터 끝까지 단독 제작', 'Solo work — made entirely by myself from start to finish'),
     title: t('AWARD PROJECT', 'AWARD PROJECT'),
     subtitle: t(
       'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작',
@@ -110,8 +110,8 @@ export const projects = [
     fields: {
       // [내용수정] 주요 작업은 추후 작성 예정 — 받으면 교체
       overview: t(
-        'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작(개인). TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
-        'Winner of the Creativity Award (solo) at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data.',
+        'DREAM BIG ART GALLERY 제3회 미디어아트 어워드 창의상 수상작(개인). 반 고흐의 시선을 빌려, TouchDesigner와 Polycam 3D 스캔 데이터로 제작한 포인트 클라우드 영상입니다.',
+        'Winner of the Creativity Award (solo) at the 3rd DREAM BIG ART GALLERY Media Art Award — a point-cloud film made with TouchDesigner and Polycam 3D scan data, borrowing the gaze of Vincent van Gogh.',
       ),
       // 작품 설명 (공모전 출품 원문)
       statement: t(
@@ -133,7 +133,7 @@ export const projects = [
     index: '03',
     year: '2025',
     categoryLabel: t('Exhibition Visual / Interactive Installation', 'Exhibition Visual / Interactive Installation'),
-    tools: ['TouchDesigner', 'Kinect', 'Blender', 'Video Editing'],
+    tools: ['TouchDesigner', 'Kinect', 'Video Editing'],
     role: t(
       '전시 프로그램 중 영상 파트 전담',
       'Sole lead of the video part of the exhibition programme',
