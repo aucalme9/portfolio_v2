@@ -24,6 +24,10 @@ body {
   overflow-x: hidden;
 }
 
+/* [가독성] 줄 끝에 한두 단어만 남거나 어색하게 끊기지 않도록 */
+p, li, dd, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
 a {
   color: inherit;
   text-decoration: none;

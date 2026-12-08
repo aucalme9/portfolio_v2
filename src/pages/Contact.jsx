@@ -37,7 +37,7 @@ export default function Contact() {
                 <a className="ct-link ct-doc" href={asset(d.href)} target="_blank" rel="noopener noreferrer">
                   <span className="ct-link__name">{d.label}</span>
                   <span className="ct-link__handle">{d.desc[lang]}</span>
-                  <span className="sys-label ct-link__href">PDF — {d.href.split('/').pop()}</span>
+                  <span className="sys-label ct-link__href">{d.href.split('/').pop()}</span>
                   <span className="ct-link__arrow ct-doc__arrow" aria-hidden="true">↓</span>
                 </a>
               </li>
