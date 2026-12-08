@@ -1,0 +1,64 @@
+/* About · Contact 공통 인터랙션 — 구조는 src/components/Interact.jsx
+   Projects 페이지(WorkIndex.css)와 같은 움직임 규칙을 씀 */
+
+/* 커서 옆 이름표 */
+.cur-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  color: var(--color-bg);
+  background: var(--color-text-primary);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.cur-tag.is-on { opacity: 1; }
+@media (hover: none) { .cur-tag { display: none; } }
+
+/* 스크롤 등장 — 아래에서 떠오름 (자식은 --d 로 순서대로 지연) */
+[data-reveal] .rv {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 700ms ease, translate 700ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+[data-reveal].is-in .rv { opacity: 1; translate: 0 0; }
+
+/* 줄 단위 등장 — 문장이 아래에서 밀려 올라옴 */
+[data-reveal] .rv-line { display: block; overflow: hidden; }
+[data-reveal] .rv-line > span {
+  display: inline-block;
+  translate: 0 110%;
+  transition: translate 900ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: calc(120ms + var(--d, 0) * 110ms);
+}
+[data-reveal].is-in .rv-line > span { translate: 0 0; }
+
+/* 큰 번호 hover — Projects 의 번호처럼 사선 해칭으로 바뀌며 밀려남 */
+.hatch-num {
+  display: inline-block;
+  transition: color var(--transition-base), transform 500ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.hatch-host:hover .hatch-num {
+  color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--color-purple-400) 0 1.6px, transparent 1.6px 7px);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-stroke: 1px var(--color-purple-400);
+  transform: translateX(14px) skewX(-8deg);
+}
+
+/* 글자 물결 */
+.lt { display: inline-block; transition: transform 420ms cubic-bezier(0.3, 1.6, 0.4, 1); transition-delay: calc(var(--i) * 18ms); }
+.wave:hover .lt { transform: translateY(-0.16em); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .rv, [data-reveal] .rv-line > span { opacity: 1; translate: none; transition: none; }
+  .lt { transition: none; } .wave:hover .lt { transform: none; }
+}
