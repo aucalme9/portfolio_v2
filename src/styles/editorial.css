@@ -177,3 +177,16 @@ main, .site-footer { position: relative; z-index: 1; }
   padding: var(--space-1) 0;
   color: var(--color-text-tertiary);
 }
+
+/* ── 페이지 큰 제목 — 모바일 (≤800px) ─────────────────────────────────
+   제목 글자가 화면 폭에 다 들어가도록 줄이고, 라벨은 글자 아래로 내림 */
+@media (max-width: 800px) {
+  .ptitle__row { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .ptitle__word,
+  .ptitle__clip { --ptitle-size: clamp(3.5rem, 22vw, 7rem); }
+  .ptitle--live .ptitle__clip { clip-path: inset(-40% -8px 0 -8px); }
+  .ptitle--live .ptitle__aside { padding-left: 0; }
+  .ptitle__aside { flex-direction: row; align-items: baseline; gap: var(--space-2); padding-bottom: 0; }
+  .ptitle .measure--v { display: none; }
+  .ptitle__note { flex-wrap: wrap; }
+}
