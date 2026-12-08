@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { Guides } from './components/Marks'
@@ -27,6 +27,7 @@ export default function App() {
           <Route path="/projects/:slug" element={<ProjectDetail />} />{/* :slug = projects.js 의 slug 값 */}
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />{/* 없는 주소 → 홈 */}
         </Routes>
       </main>
 

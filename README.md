@@ -1,7 +1,6 @@
 # portfolio_v2 — Selected Works
 
-외주 · 수상 · 졸업전시 3개 작업만 담은 축약판 포트폴리오.
-(전체 버전: https://github.com/aucalme9/aucalme9)
+이재훈 (LEE JAEHOON) 포트폴리오 — 외주 · 수상 · 졸업전시.
 
 - 배포 주소: https://aucalme9.github.io/portfolio_v2/
 - `main` 브랜치에 push 하면 GitHub Actions 가 자동으로 빌드·배포합니다 (`.github/workflows/deploy.yml`).
