@@ -33,9 +33,11 @@
   --color-text-tertiary: #6c6c74;  /* 흐린 라벨 */
 
   /* Type */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  /* 영문 제목 Space Grotesk · 영문/한글 본문과 한글 제목 Pretendard · 라벨 IBM Plex Mono
+     (Pretendard 는 사이트에 직접 포함 — src/main.jsx 에서 불러옴) */
+  --font-display: 'Space Grotesk', 'Pretendard Variable', Pretendard, sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Pretendard Variable', Pretendard, monospace;
 
   /* [글자크기] 화면 폭에 따라 자동으로 커지고/작아짐: clamp(최소, 유동, 최대) */
   --fs-body: 1rem;                         /* 본문 */

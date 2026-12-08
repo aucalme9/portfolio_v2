@@ -61,3 +61,18 @@
   .ct-mail, .ct-links__list { margin-top: var(--space-3); }
   .ct-link { grid-template-columns: 1fr auto; grid-template-areas: 'name arrow' 'handle arrow' 'href arrow'; }
 }
+
+/* PDF 문서 줄 — 이름 앞에 PDF 표식, 화살표는 아래(↓) */
+.ct-doc .ct-link__name::before {
+  content: 'PDF';
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+  color: var(--color-bg);
+  background: var(--color-purple-500);
+}
+.ct-doc:hover .ct-doc__arrow { transform: translateY(3px); }

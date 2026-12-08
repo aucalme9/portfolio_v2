@@ -122,6 +122,12 @@ export const strings = {
       { label: 'Instagram', handle: '@acm._.abyss_', href: 'https://www.instagram.com/acm._.abyss_' },
       { label: 'YouTube', handle: '@aucalme9', href: 'https://www.youtube.com/@aucalme9' },
     ],
+    // PDF 문서 바로가기 [내용수정] — 파일은 public/assets/docs/ (같은 이름으로 덮어쓰면 교체)
+    docsLabel: { ko: 'DOCUMENTS', en: 'DOCUMENTS' },
+    docs: [
+      { label: 'Portfolio', desc: { ko: '포트폴리오 PDF · A4 가로 11p', en: 'Portfolio PDF · A4 landscape, 11 pages' }, href: '/assets/docs/LEE_JAEHOON_PORTFOLIO.pdf' },
+      { label: 'Resume', desc: { ko: '이력서 · 자기소개서 PDF · A4 2p', en: 'Resume & cover letter PDF · A4, 2 pages' }, href: '/assets/docs/LEE_JAEHOON_RESUME.pdf' },
+    ],
   },
 
   // ── 프로젝트 상세 페이지의 섹션 제목 [내용수정] ─────────────
