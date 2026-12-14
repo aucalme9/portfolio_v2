@@ -14,10 +14,11 @@ const MappingStage = lazy(() => import('../components/MappingStage'))
 
 // 프로젝트 상세 — 에디토리얼 레이아웃
 //  1) 헤드: 좌하단 큰 제목 + 우측 정렬 메타 블록 (레퍼런스 포스터 방식)
-//  2) 영상: FIG.A — 본문 전체 폭
-//  3) 맵핑 예시: 왼쪽 설명 + 오른쪽 3D 뷰어(화면 절반 이상) — projects.js 의 mapping
-//  4) 설명 + 스틸컷: 글 묶음과 스틸컷을 한 줄씩 좌우 번갈아 엇갈리게 배치
-//  5) 프로세스 노드 그래프 / 다음 프로젝트
+//  잡지처럼 섹션마다 같은 머리(번호 · 제목 · 러닝헤드)와 같은 그리드를 씀
+//  2) 01 VIDEO   — 본문 전체 폭
+//  3) 02 MAPPING — 레일(설명) + 본문(3D 뷰어, 화면 절반 이상)
+//  4) 03 NOTES   — 레일(역할·결과물·Tools) + 본문(리드 → 사진+글 → 와이드 사진 → 주요 작업 → 글+사진)
+//  5) 04 PROCESS — 노드 그래프 전체 폭 / 다음 프로젝트
 //  [내용수정] 전부 src/data/projects.js / 섹션 제목은 strings.js → project.*
 //  [레이아웃조정] src/pages/ProjectDetail.css (.pd-*)
 
@@ -45,49 +46,57 @@ export default function ProjectDetail() {
     { k: L.tools[lang], v: project.tools.join(' / ') },
   ].filter(Boolean)
 
-  // 설명 글 묶음 — 묶음 하나가 스틸컷 한 장과 짝을 이룸 (내용이 있는 것만)
-  //  [순서 변경] 아래 배열 순서 = 화면 순서
-  const sec = (key, label, body, kind = 'text') => ({ key, label, body, kind })
-  const chunks = [
-    [has(f.overview) && sec('overview', L.overview, f.overview, 'lead')],
-    [has(f.statement) && sec('statement', L.statement, f.statement), has(f.concept) && sec('concept', L.concept, f.concept)],
-    [has(f.process) && sec('process', L.process, f.process)],
-    [f.keyWork?.length > 0 && sec('keyWork', L.keyWork, f.keyWork, 'list')],
-    [has(f.result) && sec('result', L.result, f.result), has(project.role) && sec('role', L.role, project.role), sec('tools', L.tools, project.tools.join(' / '), 'tools')],
-  ].map((c) => c.filter(Boolean)).filter((c) => c.length)
-  let n = 0
-  chunks.flat().forEach((x) => { x.n = String(++n).padStart(2, '0') })
-
   // 스틸컷은 gallery 앞에서 3장만 (보여줄 사진·순서는 projects.js 의 gallery 순서로 조정)
+  //  1장 = 세로 4:5 (글 옆) / 2장 = 가로 와이드 (본문 전체) / 3장 = 정사각 (글 옆)
   const STILL_COUNT = 3
   const stills = (project.gallery || []).slice(0, STILL_COUNT)
-  const rows = Array.from({ length: Math.max(chunks.length, stills.length) }, (_, i) => ({ text: chunks[i], still: stills[i] }))
 
-  // FIG 번호: A 영상(또는 대표 이미지) → B 맵핑 → 스틸컷 → 프로세스
+  // 본문 글 묶음 — 내용이 있는 것만 (빈 값은 자동 생략)
+  const textA = [has(f.statement) && { label: L.statement, body: f.statement }, has(f.concept) && { label: L.concept, body: f.concept }].filter(Boolean)
+  const textB = [has(f.process) && { label: L.process, body: f.process }].filter(Boolean)
+  // 사이드 레일(왼쪽) — 잡지의 팩트 박스
+  const side = [
+    has(project.role) && { label: L.role, body: project.role[lang] },
+    has(f.result) && { label: L.result, body: f.result[lang] },
+    { label: L.tools, body: project.tools.join(' / '), mono: true },
+  ].filter(Boolean)
+
+  // 섹션 번호 · FIG 번호 (있는 섹션만 순서대로)
+  const S = strings.projectSections
+  const sections = [
+    'video',
+    project.mapping && 'mapping',
+    'notes',
+    project.flow && 'process',
+  ].filter(Boolean)
+  const no = (k) => String(sections.indexOf(k) + 1).padStart(2, '0')
   const figs = 'ABCDEFGH'
   let fi = 1
   const figMap = project.mapping ? figs[fi++] : null
   const figStill = stills.length ? figs[fi++] : null
   const figFlow = figs[fi++]
 
-  const Text = ({ s }) => (
-    <div className="pd-sec">
-      <h2 className="sys-label pd-sec__label"><span className="pd-sec__n">{s.n}</span>{s.label[lang]}</h2>
-      {s.kind === 'lead' && <p className="pd-lead">{s.body[lang]}</p>}
-      {s.kind === 'text' && <p className="pd-text">{s.body[lang]}</p>}
-      {s.kind === 'tools' && <p className="sys-label pd-tools">{s.body}</p>}
-      {s.kind === 'list' && (
-        <ol className="pd-list">
-          {s.body.map((it, i) => (
-            <li key={i}>
-              <span className="sys-label pd-list__n">{String(i + 1).padStart(2, '0')}</span>
-              <span>{it[lang]}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+  // 섹션 머리 — 굵은 선 + 번호 + 제목 + 오른쪽 러닝헤드(P.번호 — 프로젝트명)
+  const Head = ({ k }) => (
+    <header className="pd-shead">
+      <span className="sys-label pd-shead__n">{no(k)}</span>
+      <h2 className="pd-shead__title">{S[k].en}</h2>
+      <span className="sys-label pd-shead__ko">{S[k].ko}</span>
+      <span className="sys-label pd-shead__run">P.{project.index} — {project.title[lang]}</span>
+    </header>
+  )
+  const Para = ({ x }) => (
+    <div className="pd-para">
+      <h3 className="sys-label pd-para__label">{x.label[lang]}</h3>
+      <p className="pd-text">{x.body[lang]}</p>
     </div>
   )
+  const Still = ({ i }) => stills[i] ? (
+    <figure className={`pd-still pd-still--${i + 1}`}>
+      <img src={asset(stills[i])} alt={`${project.title[lang]} still ${i + 1}`} loading="lazy" />
+      <figcaption className="pd-fig__cap"><Fig n={`${figStill}.${i + 1}`}>STILL</Fig></figcaption>
+    </figure>
+  ) : null
 
   return (
     <article className="pd">
@@ -114,65 +123,90 @@ export default function ProjectDetail() {
           </dl>
         </header>
 
-        {/* ── 2. 영상 (본문 전체 폭) ─────────────────────────────── */}
-        <section className="pd-media">
-          {/* 영상이 없는 프로젝트(ALD 등)는 대표 이미지(cover)를 FIG.A 로 */}
-          {project.video ? (
-            <figure className="pd-fig">
-              <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
+        {/* ════ 섹션들 — 모두 같은 머리(Head) + 같은 그리드
+             [레이아웃] 전체 폭 섹션: 영상 · 프로세스
+                        레일(왼쪽 4칸) + 본문(오른쪽 8칸): 맵핑 예시 · 노트
+             [레이아웃조정] ProjectDetail.css → .pd-s / .pd-rail / .pd-main ════ */}
+
+        {/* ── 영상 (본문 전체 폭) — 영상이 없으면(ALD) 대표 이미지 ── */}
+        <section className="pd-s">
+          <Head k="video" />
+          <figure className="pd-fig">
+            {project.video ? (
               <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} thumbs={project.video?.thumbs} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
-              <figcaption className="pd-fig__cap"><Fig n="A">VIDEO</Fig></figcaption>
-            </figure>
-          ) : project.cover && (
-            <figure className="pd-fig">
-              <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
+            ) : (
               <img className="pd-cover" src={asset(project.cover)} alt={project.title[lang]} />
-              <figcaption className="pd-fig__cap"><Fig n="A">SYSTEM</Fig></figcaption>
-            </figure>
-          )}
+            )}
+            <figcaption className="pd-fig__cap"><Fig n="A">{project.video ? 'VIDEO' : 'SYSTEM'}</Fig></figcaption>
+          </figure>
         </section>
 
-        {/* ── 3. 맵핑 예시 (projects.js 의 mapping 이 있을 때만) ───────
-            [레이아웃조정] src/components/MappingStage.css */}
+        {/* ── 맵핑 예시 (projects.js 의 mapping 이 있을 때만) — src/components/MappingStage.css ── */}
         {project.mapping && (
-          <div className="pd-mapping">
+          <section className="pd-s">
+            <Head k="mapping" />
             <Suspense fallback={<div className="pd-mapping__loading sys-label">LOADING MAPPING EXAMPLE…</div>}>
               <MappingStage key={project.slug} project={project} lang={lang} fig={figMap} />
             </Suspense>
-          </div>
+          </section>
         )}
 
-        {/* ── 4. 설명 + 스틸컷 — 한 줄에 글 묶음 하나 + 스틸컷 한 장, 좌우 번갈아 엇갈림 ──
-            [레이아웃조정] ProjectDetail.css → .pd-row* */}
-        <section className={`pd-detail${stills.length ? '' : ' pd-detail--text'}`}>
-          {!stills.length && <h2 className="pd-detail__title">DETAIL</h2>}
-          {rows.map((r, i) => (
-            <div
-              key={i}
-              className={`pd-row grid12 pd-row--${i % 2 ? 'b' : 'a'}${r.still ? '' : ' pd-row--nostill'}${r.text ? '' : ' pd-row--notext'}`}
-            >
-              {r.still && (
-                <figure className={`pd-still pd-still--${i + 1}`}>
-                  <Cross pos="tl" /><Cross pos="br" />
-                  <img src={asset(r.still)} alt={`${project.title[lang]} still ${i + 1}`} loading="lazy" />
-                  <figcaption className="pd-fig__cap"><Fig n={`${figStill}.${i + 1}`}>STILL</Fig></figcaption>
-                </figure>
+        {/* ── 노트: 왼쪽 레일 = 역할·결과물·Tools / 오른쪽 본문 = 리드 → 사진+글 → 와이드 사진 → 주요 작업 → 글+사진 ── */}
+        <section className="pd-s">
+          <Head k="notes" />
+          <div className="pd-split">
+            <aside className="pd-rail">
+              <dl className="pd-facts">
+                {side.map((x) => (
+                  <div key={x.label.en}>
+                    <dt className="sys-label">{x.label[lang]}</dt>
+                    <dd className={x.mono ? 'sys-label pd-tools' : ''}>{x.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+
+            <div className="pd-main">
+              {has(f.overview) && <p className="pd-lead">{f.overview[lang]}</p>}
+
+              {(stills[0] || textA.length > 0) && (
+                <div className="pd-pair">
+                  <Still i={0} />
+                  {textA.length > 0 && <div className="pd-pair__text">{textA.map((x) => <Para key={x.label.en} x={x} />)}</div>}
+                </div>
               )}
-              {i === 0 && stills.length > 0 && <h2 className="pd-detail__title pd-detail__title--v" aria-hidden="true">DETAIL</h2>}
-              {r.text && (
-                <div className="pd-row__text">
-                  {r.text.map((x) => <Text key={x.key} s={x} />)}
+
+              <Still i={1} />
+
+              {f.keyWork?.length > 0 && (
+                <div className="pd-para">
+                  <h3 className="sys-label pd-para__label">{L.keyWork[lang]}</h3>
+                  <ol className="pd-list">
+                    {f.keyWork.map((it, i) => (
+                      <li key={i}>
+                        <span className="sys-label pd-list__n">{String(i + 1).padStart(2, '0')}</span>
+                        <span>{it[lang]}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {(stills[2] || textB.length > 0) && (
+                <div className="pd-pair pd-pair--rev">
+                  {textB.length > 0 && <div className="pd-pair__text">{textB.map((x) => <Para key={x.label.en} x={x} />)}</div>}
+                  <Still i={2} />
                 </div>
               )}
             </div>
-          ))}
+          </div>
         </section>
 
-        {/* ── 5. 프로세스 노드 그래프 — 내용은 projects.js 의 flow ── */}
+        {/* ── 프로세스 노드 그래프 (전체 폭) — 내용은 projects.js 의 flow ── */}
         {project.flow && (
-          <section className="pd-media">
+          <section className="pd-s">
+            <Head k="process" />
             <figure className="pd-fig">
-              <Cross pos="tl" /><Cross pos="tr" />
               <ProcessGraph key={project.slug} flow={project.flow} lang={lang} />
               <figcaption className="pd-fig__cap"><Fig n={figFlow}>{L.flow[lang]}</Fig></figcaption>
             </figure>

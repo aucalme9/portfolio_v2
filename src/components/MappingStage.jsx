@@ -12,7 +12,7 @@ import { strings } from '../i18n/strings'
 import { useTheme } from '../theme/ThemeContext'
 import { createMappingEngine, hasWebGL } from './mapping/mappingEngine'
 import { createContentSource } from './mapping/contentSource'
-import { Cross, Fig } from './Marks'
+import { Fig } from './Marks'
 import './MappingStage.css'
 
 const ALL_MODES = ['split', 'walls', 'dome'] // 엔진이 지원하는 표면 전체
@@ -145,8 +145,6 @@ export default function MappingStage({ project, lang, fig = 'B' }) {
     <section className="mapx" aria-label={t.label[lang]}>
       {/* ── 왼쪽: 제목 / 설명 / 표면 전환 / 표면 정보 / 픽셀맵 ── */}
       <div className="mapx__text">
-        <span className="sys-label mapx__kicker">{t.label[lang]}</span>
-        <h2 className="mapx__title">{t.title[lang]}</h2>
         <p className="mapx__intro">{t.intro[lang]}</p>
 
         <div className="mapx__info">
@@ -171,7 +169,6 @@ export default function MappingStage({ project, lang, fig = 'B' }) {
 
       {/* ── 오른쪽: 3D 뷰어 ── */}
       <figure className="mapx__fig">
-        <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
         <div className="mapping__stage">
           <div className="mapping__viewport" ref={viewportRef}>
             {!webgl && <div className="mapping__fallback sys-label">{t.noWebgl[lang]}</div>}

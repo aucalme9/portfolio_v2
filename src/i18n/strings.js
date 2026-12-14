@@ -214,6 +214,14 @@ export const strings = {
     },
   },
 
+  // ── 프로젝트 상세 섹션 머리 (번호는 자동) [내용수정] ────────────────────
+  projectSections: {
+    video: { en: 'VIDEO', ko: '영상' },
+    mapping: { en: 'MAPPING', ko: '맵핑 예시' },
+    notes: { en: 'NOTES', ko: '작업 노트' },
+    process: { en: 'PROCESS', ko: '작업 흐름' },
+  },
+
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
     rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시 · 자동화', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION · AUTOMATION' },
