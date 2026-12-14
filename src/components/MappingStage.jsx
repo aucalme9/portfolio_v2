@@ -15,7 +15,9 @@ import { createContentSource } from './mapping/contentSource'
 import { Cross, Fig } from './Marks'
 import './MappingStage.css'
 
-const ALL_MODES = ['split', 'walls', 'dome'] // 기본 탭 순서: 분할 → 3면 벽 → 반구형
+const ALL_MODES = ['split', 'walls', 'dome'] // 엔진이 지원하는 표면 전체
+// [분류값] 기본으로 보여줄 표면 = 분할 → 3면 벽 (반구형 'dome' 은 projects.js 의 mapping.modes 에 넣을 때만)
+const DEFAULT_MODES = ['split', 'walls']
 const PURPLE = '#8a5bff'
 
 // 픽셀맵 카드 — 콘텐츠 원본 위에 '어느 영역이 어느 화면으로 가는지' 구획을 겹쳐 표시
@@ -83,7 +85,7 @@ function PixelMap({ source, regions }) {
 export default function MappingStage({ project, lang, fig = 'B' }) {
   const t = strings.mapping
   const cfg = project.mapping || {}
-  const modes = (cfg.modes || ALL_MODES).filter((m) => ALL_MODES.includes(m))
+  const modes = (cfg.modes || DEFAULT_MODES).filter((m) => ALL_MODES.includes(m))
   const [mode, setMode] = useState(modes[0] || 'split')
   // 처음 환경은 사이트 모드를 따름: 다크 → 'night' / 라이트 → 'day'. 뷰어의 DAY / NIGHT 버튼으로 따로 전환 가능
   const { theme } = useTheme()

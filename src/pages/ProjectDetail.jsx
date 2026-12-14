@@ -58,7 +58,9 @@ export default function ProjectDetail() {
   let n = 0
   chunks.flat().forEach((x) => { x.n = String(++n).padStart(2, '0') })
 
-  const stills = project.gallery || []
+  // 스틸컷은 gallery 앞에서 3장만 (보여줄 사진·순서는 projects.js 의 gallery 순서로 조정)
+  const STILL_COUNT = 3
+  const stills = (project.gallery || []).slice(0, STILL_COUNT)
   const rows = Array.from({ length: Math.max(chunks.length, stills.length) }, (_, i) => ({ text: chunks[i], still: stills[i] }))
 
   // FIG 번호: A 영상(또는 대표 이미지) → B 맵핑 → 스틸컷 → 프로세스
@@ -150,7 +152,7 @@ export default function ProjectDetail() {
               className={`pd-row grid12 pd-row--${i % 2 ? 'b' : 'a'}${r.still ? '' : ' pd-row--nostill'}${r.text ? '' : ' pd-row--notext'}`}
             >
               {r.still && (
-                <figure className="pd-still">
+                <figure className={`pd-still pd-still--${i + 1}`}>
                   <Cross pos="tl" /><Cross pos="br" />
                   <img src={asset(r.still)} alt={`${project.title[lang]} still ${i + 1}`} loading="lazy" />
                   <figcaption className="pd-fig__cap"><Fig n={`${figStill}.${i + 1}`}>STILL</Fig></figcaption>

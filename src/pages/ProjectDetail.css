@@ -130,6 +130,16 @@
 .pd-row--b .pd-row__text { grid-column: 2 / 7; grid-row: 1; padding-top: var(--space-2); }
 .pd-row--b .pd-still { grid-column: 8 / 13; grid-row: 1; margin-top: var(--space-6); }
 
+/* 스틸컷 3장 — 장마다 비율·크기를 다르게 (레퍼런스처럼 세로 큰 사진 / 가로 사진 / 작은 정사각)
+   [레이아웃조정] aspect-ratio = 잘라 보여줄 비율, grid-column = 폭(12칸 기준), object-position = 자를 때 기준점 */
+.pd-still img { object-fit: cover; object-position: center; }
+.pd-row--a .pd-still--1 { grid-column: 1 / 6; }
+.pd-still--1 img { aspect-ratio: 4 / 5; }
+.pd-row--b .pd-still--2 { grid-column: 7 / 13; margin-top: var(--space-6); }
+.pd-still--2 img { aspect-ratio: 16 / 9; }
+.pd-row--a .pd-still--3 { grid-column: 2 / 6; }
+.pd-still--3 img { aspect-ratio: 1 / 1; }
+
 /* 사진만 남는 줄 / 글만 있는 줄 */
 .pd-row--a.pd-row--notext .pd-still { grid-column: 3 / 9; }
 .pd-row--b.pd-row--notext .pd-still { grid-column: 6 / 13; margin-top: 0; }
@@ -244,6 +254,8 @@
   .pd-row--b .pd-still,
   .pd-row--b.pd-row--notext .pd-still { grid-column: 2 / -1; order: 2; margin-top: var(--space-3); }
   .pd-row--b.pd-row--notext .pd-still { margin-top: 0; }
+  .pd-row--a .pd-still--1 { grid-column: 1 / 6; }
+  .pd-row--a .pd-still--3 { grid-column: 1 / 5; }
   .pd-detail__title--v { display: none; }
 }
 
