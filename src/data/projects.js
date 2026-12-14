@@ -225,8 +225,8 @@ export const projects = [
     categoryLabel: t('Automation / CAD Tooling', 'Automation / CAD Tooling'),
     tools: ['AutoLISP', 'AutoCAD LT 2027'],
     role: t(
-      '개인 프로젝트 — 설계 · 개발 · 검증 전담 (2026.11 – 2026.12)',
-      'Personal project — design, development and verification (Nov – Dec 2026)',
+      '로드텍 재직 중 자체 진행 — 기존 리습을 만들고 관리하던 대리의 리습과 직접 만든 리습을 통합해 설계 · 개발 · 검증 (2026.11 – 2026.12), 현재 전반 관리 · 개발 담당',
+      'Self-initiated at Rodtech — merged the routines built and maintained by a senior colleague with my own, then designed, developed and verified the system (Nov – Dec 2026); I now lead its maintenance and development',
     ),
     title: t('ALD — AUTOLINEDATA', 'ALD — AUTOLINEDATA'),
     subtitle: t(
@@ -263,8 +263,8 @@ export const projects = [
         'ALD0 sheet setup → ALD1 line-data cleanup (split, merge, labels, hatches; each damage keeps its original values and membership in XDATA) → ALD2 fitting the original sheet → ALDDA non-overlapping label layout → ALD4 standard quantity table, sheet numbers and inspection name → ALD5 full check and shape repair → ALD6 renumbering removed or repaired damage. Comparing old and new damage (ALD3) produced the most misjudgements, so it was taken out of the automation and left to a person. To catch earlier fixes breaking again as changes piled up, I built a test kit that runs every step unattended and logs time, prompts and answers, and object counts per layer.',
       ),
       result: t(
-        '1km당 작업시간 약 10시간 → 4시간가량. 시험 도면 148건에서 무인 실행 정확도는 평균 70%, 수작업을 병행하면 96%로 목표 90%를 넘겼고, 두 수치의 차이는 반자동을 목표로 잡은 판단이 맞았다는 근거가 되었습니다. 이후 신규 인력을 위한 사용 매뉴얼을 쓰고, 흩어져 있던 리습을 리본 · 툴바가 있는 설치형 플러그인으로 묶었습니다.',
-        'Around 10 hours per 1 km down to about 4. Across 148 test drawings, unattended accuracy averaged 70% and reached 96% with manual checks — above the 90% target — and the gap between the two confirmed that aiming for semi-automation was right. I then wrote a user manual for new staff and bundled the scattered routines into an installable plugin with a ribbon and toolbar.',
+        '1km당 작업시간 약 10시간 → 4시간가량. 시험 도면 148건에서 무인 실행 정확도는 평균 70%, 수작업을 병행하면 96%로 목표 90%를 넘겼고, 두 수치의 차이는 반자동을 목표로 잡은 판단이 맞았다는 근거가 되었습니다. 이후 신규 인력을 위한 사용 매뉴얼을 쓰고, 흩어져 있던 리습을 리본 · 툴바가 있는 설치형 플러그인으로 묶었습니다. 이 성과로 11월에 끝날 예정이던 계약이 시스템의 완성과 보완을 맡는 조건으로 연장됐습니다.',
+        'Around 10 hours per 1 km down to about 4. Across 148 test drawings, unattended accuracy averaged 70% and reached 96% with manual checks — above the 90% target — and the gap between the two confirmed that aiming for semi-automation was right. I then wrote a user manual for new staff and bundled the scattered routines into an installable plugin with a ribbon and toolbar. As a result, my contract — due to end in November — was extended on the condition that I complete and refine the system.',
       ),
       keyWork: [
         t('라인데이터 비율 고정 — 짧은 쪽을 늘려 맞추던 로직을 지우고, 원본만 변형하는 원칙으로 정합 로직을 다시 세움', 'Fixed line-data proportions — dropped the stretch-the-shorter-one logic and rebuilt fitting so only the original deforms'),
