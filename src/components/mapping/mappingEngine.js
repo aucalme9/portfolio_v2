@@ -17,18 +17,13 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 
+// 낮/밤과 상관없는 고정 색 (배경·바닥·격자·구조물 색은 아래 THEMES 에서 낮/밤별로)
 const COLORS = {
-  bg: 0x0a0a0b,
-  floor: 0x0d0d10,
-  grid: 0x29292f,
-  gridStrong: 0x3c3c44,
-  structure: 0x1a1a1e,
   frame: 0x131316,
-  figure: 0x3c3c44,
   purple: 0x6e3aff,
 }
 
-export const CAMERA_PRESETS = {
+const CAMERA_PRESETS = {
   split: { pos: [0, 5.0, 18.5], target: [0, 2.8, 0] },
   dome: { pos: [18, 6.0, 21], target: [0, 5.6, 0] },
   walls: { pos: [0, 7.0, 15.5], target: [0, 1.8, -1.2] },
@@ -223,7 +218,6 @@ function buildWalls(mats) {
     { at: [W / 2 - 1.5, PJ_Y, 0], wall: [[-W / 2, 0, D / 2], [-W / 2, 0, -D / 2], [-W / 2, H, -D / 2], [-W / 2, H, D / 2]] },  // 좌측 벽
     { at: [-W / 2 + 1.5, PJ_Y, 0], wall: [[W / 2, 0, -D / 2], [W / 2, 0, D / 2], [W / 2, H, D / 2], [W / 2, H, -D / 2]] },   // 우측 벽
   ]
-  const beams = []
   projectors.forEach(({ at, wall }) => {
     const pj = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.3, 0.5), mats.structure)
     pj.position.set(...at)
@@ -240,7 +234,6 @@ function buildWalls(mats) {
     const beam = new THREE.Mesh(geo, mats.beam)
     beam.renderOrder = 2
     group.add(beam)
-    beams.push(beam)
   })
 
   // 관람객
@@ -255,7 +248,7 @@ function buildWalls(mats) {
     { label: 'FRONT', ...front },
     { label: 'RIGHT', ...right },
   ]
-  return { group, regions, beams }
+  return { group, regions }
 }
 
 const BUILDERS = { split: buildSplit, dome: buildDome, walls: buildWalls }
@@ -279,7 +272,7 @@ const THEMES = {
   night: {
     bg: 0x0a0a0b, fogNear: 20, fogFar: 48,
     floor: 0x0d0d10, floorRough: 0.55, floorMetal: 0.35,
-    grid: [0x3c3c44, 0x29292f], structure: 0x1a1a1e, figure: 0x3c3c44,
+    grid: 0x3c3c44, structure: 0x1a1a1e, figure: 0x3c3c44,
     ambient: 0.28, hemi: 0.12, sun: 0.25, sunColor: 0xb8c0ff, shadows: false,
     spill: 1, bloom: { strength: 0.85, radius: 0.55, threshold: 0.18 }, screen: 1.25, beam: 0.028, gridOpacity: 1,
     // 실제 프로젝트 영상(밝은 화면이 많음)을 씌웠을 때 — 디테일이 날아가지 않게 번짐을 약하게
@@ -288,32 +281,37 @@ const THEMES = {
   day: {
     bg: 0xd4d6da, fogNear: 34, fogFar: 95,
     floor: 0xa3a5aa, floorRough: 0.92, floorMetal: 0,
-    grid: [0x8a8c92, 0x989aa0], structure: 0x4a4b52, figure: 0x55565e,
+    grid: 0x8a8c92, structure: 0x4a4b52, figure: 0x55565e,
     ambient: 0.75, hemi: 0.9, sun: 2.4, sunColor: 0xfff4e6, shadows: true,
     spill: 0.15, bloom: { strength: 0.18, radius: 0.4, threshold: 0.75 }, screen: 1.0, beam: 0.0, gridOpacity: 0.45,
     bloomMedia: { strength: 0.1, radius: 0.3, threshold: 0.85 }, screenMedia: 0.95,
   },
 }
 
-export function createMappingEngine({ container, source, initialMode = 'split', initialTime = 'night', reducedMotion = false }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false })
+//  modes: 만들 표면 목록 — 쓰지 않는 표면(예: dome)은 아예 만들지 않음
+export function createMappingEngine({ container, source, modes: modeList = Object.keys(BUILDERS), initialMode = modeList[0], initialTime = 'night', reducedMotion = false }) {
+  // antialias 끔: 장면은 후처리(EffectComposer) 버퍼에 그려진 뒤 화면엔 사각형 하나로만 옮겨지므로 화면 MSAA 는 효과가 없음
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false })
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   renderer.setPixelRatio(dpr)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  // 장면이 움직이지 않으므로 그림자는 표면·낮밤이 바뀔 때만 다시 계산 (매 프레임 X)
+  renderer.shadowMap.autoUpdate = false
   container.appendChild(renderer.domElement)
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(COLORS.bg)
-  scene.fog = new THREE.Fog(COLORS.bg, 20, 48)
+  // 배경·안개·바닥·격자·조명 값은 아래 setTime(낮/밤)이 채움
+  scene.background = new THREE.Color()
+  scene.fog = new THREE.Fog(0, 1, 2)
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200)
 
   // 자연광: 전체 밝기 + 하늘/땅 반사 + 해(낮) / 달빛(밤)
-  const ambient = new THREE.AmbientLight(0xffffff, 0.3)
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a90, 0.2)
-  const sun = new THREE.DirectionalLight(0xffffff, 0.6)
+  const ambient = new THREE.AmbientLight(0xffffff)
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a90)
+  const sun = new THREE.DirectionalLight(0xffffff)
   sun.position.set(14, 22, 12)
   sun.shadow.mapSize.set(1024, 1024)
   Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 })
@@ -321,12 +319,12 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   scene.add(ambient, hemi, sun)
 
   // 바닥 + 격자 (격자 색을 바꾸기 위해 재질 2개를 직접 지정)
-  const floorMat = new THREE.MeshStandardMaterial({ color: COLORS.floor, roughness: 0.6 })
+  const floorMat = new THREE.MeshStandardMaterial()
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), floorMat)
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
-  const grid = new THREE.GridHelper(80, 80, COLORS.gridStrong, COLORS.grid)
+  const grid = new THREE.GridHelper(80, 80)
   grid.position.y = 0.002
   grid.material.vertexColors = false
   grid.material.transparent = true
@@ -340,14 +338,15 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   const mats = {
     screen: new THREE.MeshBasicMaterial({ map: applyTex(source.texture), toneMapped: false }),
     frame: new THREE.MeshStandardMaterial({ color: COLORS.frame, roughness: 0.8 }),
-    structure: new THREE.MeshStandardMaterial({ color: COLORS.structure, roughness: 0.85, metalness: 0.1 }),
-    figure: new THREE.MeshStandardMaterial({ color: COLORS.figure, roughness: 0.9 }),
+    structure: new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.1 }),
+    figure: new THREE.MeshStandardMaterial({ roughness: 0.9 }),
     // 프로젝터 빛줄기 — 더해지는(additive) 반투명 면
     beam: new THREE.MeshBasicMaterial({
-      color: 0x9d7dff, transparent: true, opacity: 0.028, side: THREE.DoubleSide,
+      color: 0x9d7dff, transparent: true, side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
     }),
   }
+  let usingMedia = false
   source.onSwap = (tex) => {
     mats.screen.map = applyTex(tex)
     mats.screen.needsUpdate = true
@@ -355,11 +354,10 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     usingMedia = true
     applyScreenLook()
   }
-  let usingMedia = false
   // 화면 밝기·번짐(bloom) — 낮/밤 + 테스트 패턴/실제 영상 조합에 맞춰 적용
   const applyScreenLook = () => {
     const th = THEMES[time]
-    if (!th || !bloom) return
+    if (!th) return
     const b = usingMedia ? th.bloomMedia : th.bloom
     Object.assign(bloom, { strength: b.strength, radius: b.radius, threshold: b.threshold })
     mats.screen.color.setScalar(usingMedia ? th.screenMedia : th.screen)
@@ -367,8 +365,8 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
 
   const modes = {}
   const spills = []
-  Object.entries(BUILDERS).forEach(([k, build]) => {
-    modes[k] = build(mats)
+  modeList.filter((k) => BUILDERS[k]).forEach((k) => {
+    modes[k] = BUILDERS[k](mats)
     const g = modes[k].group
     g.traverse((o) => {
       if (o.isMesh && o.material !== mats.beam) { o.castShadow = true; o.receiveShadow = o.material !== mats.screen }
@@ -388,7 +386,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   const composer = new EffectComposer(renderer)
   composer.setPixelRatio(Math.min(dpr, 1.5))
   composer.addPass(new RenderPass(scene, camera))
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.8, 0.5, 0.2)
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256))
   composer.addPass(bloom)
   composer.addPass(new OutputPass())
 
@@ -405,7 +403,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     floorMat.color.setHex(th.floor)
     floorMat.roughness = th.floorRough
     floorMat.metalness = th.floorMetal
-    grid.material.color.setHex(th.grid[0])
+    grid.material.color.setHex(th.grid)
     grid.material.opacity = th.gridOpacity
     mats.structure.color.setHex(th.structure)
     mats.figure.color.setHex(th.figure)
@@ -418,6 +416,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     applyScreenLook()
     mats.beam.opacity = th.beam
     mats.beam.visible = th.beam > 0
+    renderer.shadowMap.needsUpdate = true
   }
   setTime(initialTime)
 
@@ -465,6 +464,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     if (mode) modes[mode].group.visible = false
     modes[m].group.visible = true
     mode = m
+    renderer.shadowMap.needsUpdate = true
     controls.autoRotate = !reducedMotion
     flyTo(CAMERA_PRESETS[m], instant)
   }
@@ -492,16 +492,22 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   ro.observe(container)
   resize()
 
-  // 화면에 보일 때만 렌더 (스크롤 아래로 내려가면 정지)
+  // 화면에 보이고 탭이 열려 있을 때만 렌더 — 안 보이면 루프 자체를 멈춤 (영상 재생도 같이 멈춤)
   let visible = true
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
+  let raf = 0
+  const sync = () => {
+    const on = visible && !document.hidden
+    source.setActive?.('engine', on)
+    if (on && !raf) raf = requestAnimationFrame(loop)
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0 }
+  }
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync() })
   io.observe(container)
+  document.addEventListener('visibilitychange', sync)
 
   const clock = new THREE.Clock()
-  let raf = 0
   const loop = () => {
     raf = requestAnimationFrame(loop)
-    if (!visible || document.hidden) return
     const t = clock.getElapsedTime()
     source.update(reducedMotion ? t * 0.25 : t)
     if (tween) {
@@ -516,7 +522,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   }
 
   setMode(initialMode, true)
-  loop()
+  sync()
 
   return {
     setMode,
@@ -526,8 +532,11 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     getRegions: (m) => modes[m]?.regions || [],
     dispose: () => {
       cancelAnimationFrame(raf)
+      raf = 0
       ro.disconnect()
       io.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      source.setActive?.('engine', false)
       controls.dispose()
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose()
@@ -535,8 +544,12 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
       Object.values(mats).forEach((m) => m.dispose())
       floorMat.dispose()
       grid.material.dispose()
+      mats.screen.map?.dispose()
+      sun.shadow.dispose()
+      bloom.dispose()
       composer.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()   // GPU 메모리를 바로 돌려줌 (프로젝트를 옮겨 다녀도 쌓이지 않게)
       renderer.domElement.remove()
     },
   }
@@ -546,7 +559,9 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
 export function hasWebGL() {
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+    const gl = c.getContext('webgl2') || c.getContext('webgl')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()   // 확인용 컨텍스트는 바로 반납
+    return !!gl
   } catch {
     return false
   }

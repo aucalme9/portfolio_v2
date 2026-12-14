@@ -9,6 +9,7 @@
 //  [레이아웃조정] src/components/ProcessGraph.css (.pg-*) — 노드 크기는 아래 NODE
 // ═══════════════════════════════════════════════════════════════════════════
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { pad2 } from '../utils/format'
 import './ProcessGraph.css'
 
 const NODE = { w: 172, h: 74 }   // 노드 박스 크기(px) — CSS .pg-node 와 같게
@@ -28,17 +29,16 @@ function layout(nodes, width) {
 export default function ProcessGraph({ flow, lang }) {
   const fieldRef = useRef(null)
   const [width, setWidth] = useState(MIN_W)
-  const [pos, setPos] = useState({})
+  const [dragged, setDragged] = useState(null)   // 사용자가 노드를 옮긴 뒤의 배치 (있으면 폭이 바뀌어도 그대로)
   const [hover, setHover] = useState(null)
   const drag = useRef(null)
-  const moved = useRef(false)          // 사용자가 노드를 옮겼으면 폭이 바뀌어도 배치를 다시 계산하지 않음
 
+  const auto = useMemo(() => layout(flow.nodes, width), [flow.nodes, width])
+  const pos = dragged ?? auto
+
+  const colOf = useMemo(() => Object.fromEntries(flow.nodes.map((n) => [n.id, n.col])), [flow.nodes])
   const rows = Math.max(...flow.nodes.map((n) => n.row)) + 1
-  const hasBack = flow.edges.some(([a, b]) => {
-    const A = flow.nodes.find((n) => n.id === a)
-    const B = flow.nodes.find((n) => n.id === b)
-    return A && B && B.col <= A.col
-  })
+  const hasBack = flow.edges.some(([a, b]) => a in colOf && b in colOf && colOf[b] <= colOf[a])
   const height = PAD * 2 + (rows - 1) * ROW_H + NODE.h + (hasBack ? 44 : 0)
 
   // 폭 변화에 맞춰 배치
@@ -47,9 +47,11 @@ export default function ProcessGraph({ flow, lang }) {
     if (!el) return
     const ro = new ResizeObserver(([e]) => setWidth(Math.max(MIN_W, Math.round(e.contentRect.width))))
     ro.observe(el)
-    return () => ro.disconnect()
+    // 화면 밖이면 선 위 신호 애니메이션을 멈춤 (리렌더 없이 class 만)
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-paused', !e.isIntersecting))
+    io.observe(el)
+    return () => { ro.disconnect(); io.disconnect() }
   }, [])
-  useEffect(() => { if (!moved.current) setPos(layout(flow.nodes, width)) }, [flow, width])
 
   // 드래그
   const onDown = (e, id) => {
@@ -63,13 +65,11 @@ export default function ProcessGraph({ flow, lang }) {
     const { id, ox, oy } = drag.current
     const x = Math.max(0, Math.min(r.width - NODE.w, e.clientX - r.left - ox))
     const y = Math.max(0, Math.min(height - NODE.h, e.clientY - r.top - oy))
-    moved.current = true
-    setPos((p) => ({ ...p, [id]: { x, y } }))
+    setDragged((p) => ({ ...(p ?? pos), [id]: { x, y } }))
   }
   const onUp = () => { drag.current = null }
 
   // 연결선 경로 (정방향: S 곡선 / 역방향: 아래로 돌아가는 곡선)
-  const colOf = useMemo(() => Object.fromEntries(flow.nodes.map((n) => [n.id, n.col])), [flow.nodes])
   const paths = useMemo(() => flow.edges.map(([a, b]) => {
     const A = pos[a], B = pos[b]
     if (!A || !B) return null
@@ -120,7 +120,7 @@ export default function ProcessGraph({ flow, lang }) {
             >
               <div className="pg-node__head sys-label">
                 <span>{n.label}</span>
-                <span className="pg-node__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="pg-node__n">{pad2(i + 1)}</span>
               </div>
               <p className="pg-node__sub">{n.sub[lang]}</p>
               <span className="pg-node__port pg-node__port--in" />

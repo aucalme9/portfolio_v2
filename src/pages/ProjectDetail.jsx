@@ -5,7 +5,9 @@ import { strings } from '../i18n/strings'
 import { getProjectBySlug } from '../data/projects'
 import ProjectVideo from '../components/ProjectVideo'
 import ProcessGraph from '../components/ProcessGraph'
+import WhenNear from '../components/WhenNear'
 import { asset } from '../utils/asset'
+import { pad2 } from '../utils/format'
 import { Cross, Fig, Measure } from '../components/Marks'
 import './ProjectDetail.css'
 
@@ -69,15 +71,18 @@ export default function ProjectDetail() {
     'notes',
     project.flow && 'process',
   ].filter(Boolean)
-  const no = (k) => String(sections.indexOf(k) + 1).padStart(2, '0')
+  const no = (k) => pad2(sections.indexOf(k) + 1)
   const figs = 'ABCDEFGH'
   let fi = 1
   const figMap = project.mapping ? figs[fi++] : null
   const figStill = stills.length ? figs[fi++] : null
   const figFlow = figs[fi++]
 
+  const mapLoading = <div className="pd-mapping__loading sys-label">{L.mappingLoading[lang]}</div>
+
+  // 반복되는 조각 — 컴포넌트가 아닌 함수로 그려서 언어 전환 등 리렌더 때 다시 만들어지지 않게 함
   // 섹션 머리 — 굵은 선 + 번호 + 제목 + 오른쪽 러닝헤드(P.번호 — 프로젝트명)
-  const Head = ({ k }) => (
+  const head = (k) => (
     <header className="pd-shead">
       <span className="sys-label pd-shead__n">{no(k)}</span>
       <h2 className="pd-shead__title">{S[k].en}</h2>
@@ -85,13 +90,13 @@ export default function ProjectDetail() {
       <span className="sys-label pd-shead__run">P.{project.index} — {project.title[lang]}</span>
     </header>
   )
-  const Para = ({ x }) => (
-    <div className="pd-para">
+  const para = (x) => (
+    <div key={x.label.en} className="pd-para">
       <h3 className="sys-label pd-para__label">{x.label[lang]}</h3>
       <p className="pd-text">{x.body[lang]}</p>
     </div>
   )
-  const Still = ({ i }) => stills[i] ? (
+  const still = (i) => stills[i] ? (
     <figure className={`pd-still pd-still--${i + 1}`}>
       <img src={asset(stills[i])} alt={`${project.title[lang]} still ${i + 1}`} loading="lazy" />
       <figcaption className="pd-fig__cap"><Fig n={`${figStill}.${i + 1}`}>STILL</Fig></figcaption>
@@ -111,7 +116,7 @@ export default function ProjectDetail() {
             <span className="sys-label pd-head__index"><span className="tri" /> P.{project.index}</span>
             <h1 className="pd-title">{project.title[lang]}</h1>
             <p className="pd-subtitle">{project.subtitle[lang]}</p>
-            <Measure label="A" dir="v" className="pd-head__measure" />
+            <Measure label="A" className="pd-head__measure" />
           </div>
           <dl className="pd-meta">
             {meta.map((m) => (
@@ -130,10 +135,10 @@ export default function ProjectDetail() {
 
         {/* ── 영상 (본문 전체 폭) — 영상이 없으면(ALD) 대표 이미지 ── */}
         <section className="pd-s">
-          <Head k="video" />
+          {head('video')}
           <figure className="pd-fig">
             {project.video ? (
-              <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} thumbs={project.video?.thumbs} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
+              <ProjectVideo {...project.video} />
             ) : (
               <img className="pd-cover" src={asset(project.cover)} alt={project.title[lang]} />
             )}
@@ -144,16 +149,19 @@ export default function ProjectDetail() {
         {/* ── 맵핑 예시 (projects.js 의 mapping 이 있을 때만) — src/components/MappingStage.css ── */}
         {project.mapping && (
           <section className="pd-s">
-            <Head k="mapping" />
-            <Suspense fallback={<div className="pd-mapping__loading sys-label">LOADING MAPPING EXAMPLE…</div>}>
-              <MappingStage key={project.slug} project={project} lang={lang} fig={figMap} />
-            </Suspense>
+            {head('mapping')}
+            {/* 스크롤해서 가까워질 때 three.js 를 내려받음 — 그 전엔 같은 크기의 LOADING 칸 */}
+            <WhenNear key={project.slug} placeholder={mapLoading}>
+              <Suspense fallback={mapLoading}>
+                <MappingStage project={project} lang={lang} fig={figMap} />
+              </Suspense>
+            </WhenNear>
           </section>
         )}
 
         {/* ── 노트: 왼쪽 레일 = 역할·결과물·Tools / 오른쪽 본문 = 리드 → 사진+글 → 와이드 사진 → 주요 작업 → 글+사진 ── */}
         <section className="pd-s">
-          <Head k="notes" />
+          {head('notes')}
           <div className="pd-split">
             <aside className="pd-rail">
               <dl className="pd-facts">
@@ -171,12 +179,12 @@ export default function ProjectDetail() {
 
               {(stills[0] || textA.length > 0) && (
                 <div className="pd-pair">
-                  <Still i={0} />
-                  {textA.length > 0 && <div className="pd-pair__text">{textA.map((x) => <Para key={x.label.en} x={x} />)}</div>}
+                  {still(0)}
+                  {textA.length > 0 && <div className="pd-pair__text">{textA.map(para)}</div>}
                 </div>
               )}
 
-              <Still i={1} />
+              {still(1)}
 
               {f.keyWork?.length > 0 && (
                 <div className="pd-para">
@@ -184,7 +192,7 @@ export default function ProjectDetail() {
                   <ol className="pd-list">
                     {f.keyWork.map((it, i) => (
                       <li key={i}>
-                        <span className="sys-label pd-list__n">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="sys-label pd-list__n">{pad2(i + 1)}</span>
                         <span>{it[lang]}</span>
                       </li>
                     ))}
@@ -194,8 +202,8 @@ export default function ProjectDetail() {
 
               {(stills[2] || textB.length > 0) && (
                 <div className="pd-pair pd-pair--rev">
-                  {textB.length > 0 && <div className="pd-pair__text">{textB.map((x) => <Para key={x.label.en} x={x} />)}</div>}
-                  <Still i={2} />
+                  {textB.length > 0 && <div className="pd-pair__text">{textB.map(para)}</div>}
+                  {still(2)}
                 </div>
               )}
             </div>
@@ -205,7 +213,7 @@ export default function ProjectDetail() {
         {/* ── 프로세스 노드 그래프 (전체 폭) — 내용은 projects.js 의 flow ── */}
         {project.flow && (
           <section className="pd-s">
-            <Head k="process" />
+            {head('process')}
             <figure className="pd-fig">
               <ProcessGraph key={project.slug} flow={project.flow} lang={lang} />
               <figcaption className="pd-fig__cap"><Fig n={figFlow}>{L.flow[lang]}</Fig></figcaption>

@@ -3,7 +3,7 @@
 //  [색상변경] 실제 색은 src/styles/tokens.css 의 :root(다크) / :root[data-theme='light'](라이트)
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
-export const DEFAULT_THEME = 'dark'
+const DEFAULT_THEME = 'dark'
 const STORAGE_KEY = 'portfolio-theme'
 
 function readSaved() {
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }) {
   }, [theme])
 
   const value = useMemo(
-    () => ({ theme, setTheme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) }),
+    () => ({ theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) }),
     [theme],
   )
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

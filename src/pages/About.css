@@ -67,7 +67,6 @@
   color: var(--color-text-tertiary);
   margin-bottom: var(--space-1);
 }
-.ab-skills__list { list-style: none; margin: 0; padding: 0; }
 .ab-skills__list li {
   padding: 8px 0;
   border-bottom: 1px dotted var(--color-line);

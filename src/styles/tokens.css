@@ -73,6 +73,9 @@
 
   --transition-base: 180ms ease;  /* 공통 전환 속도 */
 
+  /* [크기조정] 상세 페이지 맵핑 3D 뷰어 높이 (불러오는 동안의 LOADING 칸도 같은 값) — 모바일 값은 아래 */
+  --mapping-h: clamp(420px, 72vh, 760px);
+
   color-scheme: dark;
 }
 
@@ -98,4 +101,8 @@
   --color-text-tertiary: #7d7d87;
 
   color-scheme: light;
+}
+
+@media (max-width: 640px) {
+  :root { --mapping-h: clamp(340px, 62vh, 520px); }
 }

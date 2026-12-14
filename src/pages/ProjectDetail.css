@@ -106,7 +106,7 @@
   margin-top: var(--space-1);
 }
 .pd-mapping__loading {
-  height: clamp(420px, 72vh, 760px);
+  height: var(--mapping-h);   /* tokens.css — 3D 뷰어와 같은 높이 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +259,7 @@
   }
   /* 섹션 머리: 번호 · 제목 한 줄, 한글 라벨 · 러닝헤드는 아래 */
   .pd-shead { grid-template-columns: auto 1fr; column-gap: var(--space-2); row-gap: 4px; }
-  .pd-shead__n, .pd-shead__title, .pd-shead__ko, .pd-shead__run { grid-column: auto; }
+  .pd-shead__n, .pd-shead__title, .pd-shead__ko { grid-column: auto; }
   .pd-shead__run { display: none; }
   .pd-shead__ko { grid-column: 2; }
   .pd-split { grid-template-columns: 1fr; }

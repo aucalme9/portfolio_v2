@@ -6,6 +6,7 @@
 //  스타일: src/styles/editorial.css → .ptitle
 import { useEffect, useRef } from 'react'
 import { Measure } from './Marks'
+import { reduced, springStep } from '../utils/motion'
 
 // [움직임 세기] 홈(Hero.jsx MOTION)과 같은 느낌으로 맞춤
 const M = { amount: 0.7, dx: 48, dy: 24, stiffness: 0.06, damping: 0.82, skew: 0.9, maxSkew: 16 }
@@ -14,7 +15,7 @@ function useLetterSpring(enabled, rootRef) {
   useEffect(() => {
     const root = rootRef.current
     if (!enabled || !root) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    if (reduced) return
     const chars = [...root.querySelectorAll('.ptitle__ch')]
     const st = chars.map(() => ({ x: 0, y: 0, vx: 0, vy: 0 }))
     const ptr = { nx: 0, ny: 0, active: false }
@@ -40,12 +41,7 @@ function useLetterSpring(enabled, rootRef) {
         const tx = (ptr.active ? ptr.nx : 0.6 * Math.sin(t * 0.4)) * M.dx * k
         const ty = (ptr.active ? ptr.ny : 0.6 * Math.cos(t * 0.33 + i * 1.3)) * M.dy * k
         const s = st[i]
-        s.vx = (s.vx + (tx - s.x) * M.stiffness) * M.damping
-        s.vy = (s.vy + (ty - s.y) * M.stiffness) * M.damping
-        s.x += s.vx
-        s.y += s.vy
-        const max = M.maxSkew * M.amount
-        const skew = Math.max(-max, Math.min(max, -s.vx * M.skew * M.amount))
+        const skew = springStep(s, tx, ty, M)
         el.style.transform = `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px) skewX(${skew.toFixed(2)}deg)`
       })
     }
@@ -83,7 +79,7 @@ export default function PageTitle({ word, count, label, note = [], live = false 
           {label && <span className="sys-label">{label}</span>}
         </div>
       </div>
-      <Measure label="A" dir="v" />
+      <Measure label="A" />
       {note.length > 0 && (
         <div className="ptitle__note sys-label">
           <span>{note[0]}</span>

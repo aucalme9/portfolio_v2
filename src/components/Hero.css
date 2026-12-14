@@ -12,10 +12,7 @@
 .ph {
   --L: clamp(8rem, 24vw, 21rem);       /* 기준 글자 크기 */
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-3);
-  align-items: start;
+  align-items: start;   /* 12칸 그리드 = editorial.css 의 .grid12 */
 }
 
 /* ── 글자 칸 ─────────────────────────────────────────────────────────── */
@@ -177,8 +174,6 @@
 @media (max-width: 800px) {
   .ph {
     --L: clamp(6.5rem, 40vw, 12rem);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: var(--space-2);
   }
   .ph-w { grid-column: 1 / 5; }
   .ph-o { grid-column: 5 / 7; --s: 0.7; }

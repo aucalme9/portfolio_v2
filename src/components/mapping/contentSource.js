@@ -10,8 +10,9 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import * as THREE from 'three'
 import { asset } from '../../utils/asset'
+import { pad2 } from '../../utils/format'
 
-const PALETTE = {
+export const PALETTE = {
   bg: '#0a0a0b',
   line: '#29292f',
   purple: '#6e3aff',
@@ -86,7 +87,7 @@ function drawPattern(ctx, t, label) {
     ctx.fillText(label, x, H / 2 - 58)
     ctx.font = '400 13px "IBM Plex Mono", monospace'
     ctx.fillStyle = PALETTE.dim
-    ctx.fillText(`CH.${String(i + 1).padStart(2, '0')} / TEST SIGNAL`, x, H / 2 - 10)
+    ctx.fillText(`CH.${pad2(i + 1)} / TEST SIGNAL`, x, H / 2 - 10)
   }
 
   // 하단 타임코드
@@ -94,13 +95,14 @@ function drawPattern(ctx, t, label) {
   ctx.fillStyle = PALETTE.purpleLight
   const sec = Math.floor(t) % 60
   const fr = Math.floor((t % 1) * 30)
-  ctx.fillText(`TC 00:00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`, 24, H / 2 + 52)
+  ctx.fillText(`TC 00:00:${pad2(sec)}:${pad2(fr)}`, 24, H / 2 + 52)
 }
 
 // 미디어 경로에 맞는 소스를 만들어 반환.
 //   texture  : three.js 텍스처 (3D 표면용)
 //   drawable : 2D 캔버스에 그릴 수 있는 원본 (픽셀맵 카드용)
 //   update(t): 매 프레임 호출 (테스트 패턴일 때만 실제로 다시 그림)
+//   setActive(who, on): 3D 뷰어 / 픽셀맵 중 하나라도 화면에 보이면 영상 재생, 모두 안 보이면 일시정지
 export function createContentSource({ media = '', label = 'P.00' } = {}) {
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -111,13 +113,13 @@ export function createContentSource({ media = '', label = 'P.00' } = {}) {
     kind: 'pattern',
     texture: new THREE.CanvasTexture(canvas),
     drawable: canvas,
-    ready: true,
+    setActive: () => {},
     update: (t) => {
       if (source.kind !== 'pattern') return
       drawPattern(ctx, t, label)
       source.texture.needsUpdate = true
     },
-    dispose: () => {},
+    dispose: () => source.texture.dispose(),
   }
   source.texture.colorSpace = THREE.SRGBColorSpace
   drawPattern(ctx, 0, label)
@@ -141,8 +143,14 @@ export function createContentSource({ media = '', label = 'P.00' } = {}) {
       },
       { once: true },
     )
-    video.play().catch(() => {})
-    source.dispose = () => { video.pause(); video.removeAttribute('src'); video.load() }
+    const watchers = new Set()
+    source.setActive = (who, on) => {
+      if (on) watchers.add(who)
+      else watchers.delete(who)
+      if (watchers.size) video.play().catch(() => {})
+      else video.pause()
+    }
+    source.dispose = () => { video.pause(); video.removeAttribute('src'); video.load(); source.texture.dispose() }
   } else if (url) {
     new THREE.TextureLoader().load(url, (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace

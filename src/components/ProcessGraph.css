@@ -41,6 +41,7 @@
   opacity: 0.9;
 }
 @keyframes pg-flow { to { stroke-dashoffset: -28; } }
+.pg__field.is-paused .pg__signal { animation-play-state: paused; }   /* 화면 밖에선 멈춤 */
 
 /* 노드에 올렸을 때: 연결된 선만 강조, 나머지는 흐리게 */
 .pg__field.is-focus .pg__wire { opacity: 0.18; }

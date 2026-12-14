@@ -37,7 +37,6 @@ const t = (ko, en) => ({ ko, en })
 export const projects = [
   // ── 01 — OUTSOURCING PROJECT (아래 블록이 다른 프로젝트의 작성 템플릿) ──
   {
-    id: 'outsourcing-project',
     slug: 'outsourcing-project',   // URL: /projects/outsourcing-project
     index: '01',                   // 화면에 보이는 번호 (P.01)
     year: '2024',                  // 제작 연도 (비우면 숨김)
@@ -103,7 +102,6 @@ export const projects = [
 
   // ── 02 — AWARD PROJECT ──────────────────────────────────────────────
   {
-    id: 'award-project',
     slug: 'award-project',
     index: '02',
     year: '2024',
@@ -162,7 +160,6 @@ export const projects = [
 
   // ── 03 — GRADUATION EXHIBITION ──────────────────────────────────────
   {
-    id: 'graduation-exhibition',
     slug: 'graduation-exhibition',
     index: '03',
     year: '2025',
@@ -223,7 +220,6 @@ export const projects = [
   // ── 04 — ALD (AutoLineData) — 업무 자동화 ─────────────────────────────
   //  도면 캡처는 쓰지 않음 (터널명 · 도면번호 · 발주처 노출 방지) — 대표 이미지는 단계 구성도
   {
-    id: 'ald-autolinedata',
     slug: 'ald-autolinedata',
     index: '04',
     year: '2026',

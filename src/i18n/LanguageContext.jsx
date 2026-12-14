@@ -9,7 +9,6 @@ export function LanguageProvider({ children }) {
     () => ({
       lang,
       toggleLang: () => setLang((prev) => (prev === 'ko' ? 'en' : 'ko')),
-      setLang,
     }),
     [lang]
   )

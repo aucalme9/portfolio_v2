@@ -8,6 +8,9 @@
 //  [레이아웃조정] 플레이어 비율(16:9)·테두리는 src/components/ProjectVideo.css → .project-video
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '../utils/asset'
+import { pad2 } from '../utils/format'
+import { useLanguage } from '../i18n/LanguageContext'
+import { strings } from '../i18n/strings'
 import './ProjectVideo.css'
 
 const YT = 'yt'   // 탭 목록에서 유튜브 전체 버전을 가리키는 값
@@ -25,7 +28,7 @@ function YouTube({ id }) {
 }
 
 // 초 → 00:15
-const mmss = (t) => (Number.isFinite(t) ? `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.round(t % 60)).padStart(2, '0')}` : '--:--')
+const mmss = (t) => (Number.isFinite(t) ? `${pad2(Math.floor(t / 60))}:${pad2(Math.round(t % 60))}` : '--:--')
 
 // 영상 길이만 미리 읽기 (파일 앞부분의 정보만 받음)
 function useDurations(files) {
@@ -43,25 +46,30 @@ function useDurations(files) {
   return d
 }
 
-export default function ProjectVideo({ youtubeId, src, poster, thumbs = [], labels = { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' } }) {
+// [내용수정] 버튼·안내 문구는 strings.js → project.video
+export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
+  const { lang } = useLanguage()
+  const T = strings.project.video
   const files = Array.isArray(src) ? src : src ? [src] : []
   // 탭: 영상 파일들 (+ 유튜브 전체 버전)
   const tabs = [...files, ...(files.length && youtubeId ? [YT] : [])]
   const [i, setI] = useState(0)
-  const [prog, setProg] = useState(0)     // 재생 중인 클립 진행률 0~1
   const videoRef = useRef(null)
+  const bars = useRef([])                  // 카드별 진행 막대 — 재생 중엔 리렌더 없이 직접 갱신
   const clips = files.length > 1           // 여러 편이면 썸네일 카드 방식
+  const cards = clips && !youtubeId        // 썸네일 카드를 쓰는 경우
   const dur = useDurations(clips ? files : [])
+  const setBar = (n, v) => { const el = bars.current[n]; if (el) el.style.transform = `scaleX(${v})` }
 
   const go = (n) => {
     setI(n)
-    setProg(0)
+    bars.current.forEach((_, k) => setBar(k, 0))
     if (tabs[n] !== YT) requestAnimationFrame(() => videoRef.current?.play().catch(() => {}))
   }
   const tabLabel = (t, n) => {
-    if (t === YT) return labels.full
-    if (youtubeId && files.length === 1) return labels.highlight
-    return String(n + 1).padStart(2, '0')
+    if (t === YT) return T.full[lang]
+    if (youtubeId && files.length === 1) return T.highlight[lang]
+    return pad2(n + 1)
   }
 
   if (files.length) {
@@ -82,12 +90,12 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [], labe
               playsInline
               preload="metadata"
               onEnded={() => { if (i < files.length - 1) go(i + 1) }}
-              onTimeUpdate={clips ? (e) => setProg(e.currentTarget.currentTime / (e.currentTarget.duration || 1)) : undefined}
+              onTimeUpdate={clips ? (e) => setBar(i, e.currentTarget.currentTime / (e.currentTarget.duration || 1)) : undefined}
             />
           )}
         </div>
         {/* 여러 편: 썸네일 카드 */}
-        {clips && !youtubeId && (
+        {cards && (
           <div className="pv-clips" role="tablist" style={{ '--n': files.length }}>
             {files.map((f, n) => {
               const on = n === i
@@ -95,19 +103,19 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [], labe
                 <button key={f} role="tab" aria-selected={on} className={`pv-clip${on ? ' is-on' : ''}`} onClick={() => go(n)}>
                   <span className="pv-clip__thumb">
                     {thumbs[n] && <img src={asset(thumbs[n])} alt="" loading="lazy" />}
-                    <span className="pv-clip__state sys-label">{on ? '● NOW PLAYING' : '▶ PLAY'}</span>
+                    <span className="pv-clip__state sys-label">{on ? T.nowPlaying[lang] : T.play[lang]}</span>
                   </span>
                   <span className="pv-clip__info">
-                    <span className="pv-clip__n">CLIP {String(n + 1).padStart(2, '0')}</span>
+                    <span className="pv-clip__n">CLIP {pad2(n + 1)}</span>
                     <span className="sys-label pv-clip__t">{n + 1} / {files.length} · {mmss(dur[f])}</span>
                   </span>
-                  <span className="pv-clip__bar"><i style={{ transform: `scaleX(${on ? prog : 0})` }} /></span>
+                  <span className="pv-clip__bar"><i ref={(el) => { bars.current[n] = el }} style={{ transform: 'scaleX(0)' }} /></span>
                 </button>
               )
             })}
           </div>
         )}
-        {tabs.length > 1 && !(clips && !youtubeId) && (
+        {tabs.length > 1 && !cards && (
           <div className="project-video__bar sys-label">
             <div className="project-video__parts" role="tablist">
               {tabs.map((t, n) => (
@@ -126,6 +134,6 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [], labe
     return <div className="project-video"><YouTube id={youtubeId} /></div>
   }
 
-  // 둘 다 비어 있으면 안내 박스. [내용수정] 영상 미첨부 시 보이는 안내 문구
-  return <div className="project-video project-video--empty sys-label">NO_SIGNAL — VIDEO LINK PENDING</div>
+  // 둘 다 비어 있으면 안내 박스. [내용수정] 문구는 strings.js → project.video.empty
+  return <div className="project-video project-video--empty sys-label">{T.empty[lang]}</div>
 }

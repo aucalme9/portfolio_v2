@@ -69,7 +69,7 @@
 }
 .mapping__stage {
   position: relative;
-  height: clamp(420px, 72vh, 760px);
+  height: var(--mapping-h);   /* tokens.css — LOADING 칸과 같은 값 */
   border: var(--border);
   background: var(--color-bg);
   overflow: hidden;
@@ -93,12 +93,11 @@
   background: var(--hatch);
 }
 
-/* 겹쳐 놓는 UI 공통: 단색 면 + 테두리 */
+/* 겹쳐 놓는 UI 공통 모양: 단색 면 + 테두리 (위치는 각자) */
 .mapping__tag,
+.mapping__modes,
 .mapping__btn,
 .mapping__hint {
-  position: absolute;
-  z-index: 1;
   background: var(--color-surface);
   border: var(--border);
 }
@@ -114,7 +113,6 @@
   align-items: flex-start;
   gap: var(--space-1);
 }
-.mapping__corner .mapping__tag { position: static; }
 .mapping__tag {
   display: flex;
   flex-direction: column;
@@ -130,8 +128,6 @@
   display: flex;
   padding: 3px;
   gap: 3px;
-  background: var(--color-surface);
-  border: var(--border);
 }
 .mapping__mode {
   display: flex;
@@ -158,7 +154,6 @@
   gap: var(--space-1);
 }
 .mapping__btn {
-  position: static;
   width: 40px;
   height: 40px;
   display: flex;
@@ -181,6 +176,8 @@
 .mapping__btn--time span:first-child { font-size: 1rem; color: var(--color-purple-400); letter-spacing: 0; }
 
 .mapping__hint {
+  position: absolute;
+  z-index: 1;
   left: var(--space-2);
   bottom: var(--space-2);
   display: flex;
@@ -192,12 +189,11 @@
 
 /* ── 태블릿·모바일: 설명 위, 뷰어 아래 (전체 폭) ───────────────────────── */
 @media (max-width: 900px) {
-  .mapx__text { grid-column: 1 / -1; padding-top: 0; margin-bottom: var(--space-4); }
+  .mapx__text { grid-column: 1 / -1; margin-bottom: var(--space-4); }
   .mapx__fig { grid-column: 1 / -1; }
   .mapx__info, .mapx__map { max-width: 520px; }
 }
 @media (max-width: 640px) {
-  .mapping__stage { height: clamp(340px, 62vh, 520px); }
   .mapping__corner { top: var(--space-1); left: var(--space-1); }
   .mapping__mode { padding: 7px 9px; font-size: 0.625rem; letter-spacing: 0.04em; }
   .mapping__zoom { right: var(--space-1); }

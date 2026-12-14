@@ -20,7 +20,8 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
 import { projects } from '../data/projects'
 import { asset } from '../utils/asset'
-import { subscribe, pointer, leave, setVisible, reduced } from './hero/heroLoop'
+import { subscribe, pointer, leave, setVisible } from './hero/heroLoop'
+import { reduced, springStep } from '../utils/motion'
 import './Hero.css'
 
 // [내용수정] 어느 글자 칸에 몇 번째 프로젝트를 숨길지 (projects.js 배열 순서, 0부터)
@@ -76,7 +77,7 @@ function Cell({ ch, className, lang, register }) {
       <span className="ph-glyph ph-glyph--hatch" aria-hidden="true" ref={(el) => register(ch, 'hatch', el)}>{ch}</span>
       <span className="ph-clip">
         {target && (target.img && imgOk
-          ? <img className="ph-peek" src={asset(target.img)} alt="" onError={() => setImgOk(false)} />
+          ? <img className="ph-peek" src={asset(target.img)} alt="" fetchpriority="low" decoding="async" onError={() => setImgOk(false)} />
           : <span className="ph-peek ph-peek--empty" />)}
         <span className="ph-glyph ph-glyph--solid" ref={(el) => register(ch, 'solid', el)}>{ch}</span>
       </span>
@@ -152,20 +153,25 @@ export default function Hero({ style }) {
       const nx = h.active ? (h.x / h.w) * 2 - 1 : MOTION.idle * Math.sin(h.t * 0.42)
       const ny = h.active ? (h.y / h.h) * 2 - 1 : MOTION.idle * 0.8 * Math.cos(h.t * 0.31)
 
-      LETTERS.forEach((ch, i) => {
+      // 레이아웃 값은 먼저 한꺼번에 읽고(읽기 → 쓰기 순서) 아래에서 transform 만 씀 — 프레임마다 레이아웃을 여러 번 다시 계산하지 않게
+      const box = LETTERS.map((ch) => {
         const el = parts.current[ch]
-        if (!el?.solid || !el?.hatch || !el?.cell) return
+        if (!el?.solid || !el?.hatch || !el?.cell) return null
+        return { el, size: el.solid.offsetHeight, r: h.active ? el.cell.getBoundingClientRect() : null }
+      })
+
+      LETTERS.forEach((ch, i) => {
+        if (!box[i]) return
+        const { el, size, r } = box[i]
         const st = S[ch]
         const d = DEPTH[ch]
-        // 글자 크기에 맞춰 움직임 거리 조절 (데스크톱 칸 폭 약 400px 기준 — 모바일은 작게)
-        // 글자 크기에 맞춘 거리 배율(데스크톱 약 380px 기준) × 전체 반응 세기
-        const k = Math.min(1.3, Math.max(0.3, el.solid.offsetHeight / 380)) * MOTION.amount
+        // 글자 크기에 맞춘 거리 배율(데스크톱 약 380px 기준 — 모바일은 작게) × 전체 반응 세기
+        const k = Math.min(1.3, Math.max(0.3, size / 380)) * MOTION.amount
         let tx = nx * d.dx * k
         let ty = ny * d.dy * k
         let near = 0
         if (h.active) {
           // 커서와 칸 중심 거리 → 가까울수록 커지고 반대쪽으로 밀려남
-          const r = el.cell.getBoundingClientRect()
           const ccx = r.left + r.width / 2
           const ccy = r.top + r.height / 2
           const dx = ccx - h.cx
@@ -180,16 +186,10 @@ export default function Hero({ style }) {
           tx += Math.sin(h.t * 0.9 + i * 1.3) * 14 * MOTION.idle * k
           ty += Math.cos(h.t * 0.7 + i * 1.7) * 10 * MOTION.idle * k
         }
+        let skew = 0
         if (reduced) { st.x = 0; st.y = 0; st.vx = 0; st.vy = 0 }
-        else {
-          st.vx = (st.vx + (tx - st.x) * MOTION.stiffness) * MOTION.damping
-          st.vy = (st.vy + (ty - st.y) * MOTION.stiffness) * MOTION.damping
-          st.x += st.vx
-          st.y += st.vy
-        }
+        else skew = springStep(st, tx, ty, MOTION)
         st.s += (1 + MOTION.near * MOTION.amount * near - st.s) * 0.12
-        const maxSkew = MOTION.maxSkew * MOTION.amount
-        const skew = Math.max(-maxSkew, Math.min(maxSkew, -st.vx * MOTION.skew * MOTION.amount))
         const tf = `translate(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px) skewX(${skew.toFixed(2)}deg) scale(${st.s.toFixed(3)})`
         el.solid.style.transform = tf
         el.hatch.style.transform = tf
@@ -211,7 +211,7 @@ export default function Hero({ style }) {
       <span className="ph-tag" ref={tagRef} aria-hidden="true" />
 
       <div className="container">
-        <div className="ph">
+        <div className="ph grid12">
           <Cell ch="w" className="ph-w" lang={lang} register={register} />
           <Cell ch="o" className="ph-o ph-crop-r" lang={lang} register={register} />
           <Phrase text={line1} className="ph-line1" />

@@ -63,11 +63,9 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
 .cross::after { top: 6px; left: 0; height: 1px; width: 13px; }
-.cross--tl, .cross--tr, .cross--bl, .cross--br { position: absolute; }
+.cross--tl, .cross--tr { position: absolute; }
 .cross--tl { top: -7px; left: -7px; }
 .cross--tr { top: -7px; right: -7px; }
-.cross--bl { bottom: -7px; left: -7px; }
-.cross--br { bottom: -7px; right: -7px; }
 
 /* ── 치수선 (A / B / C …) ─────────────────────────────────────────────── */
 .measure {

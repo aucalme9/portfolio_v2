@@ -6,11 +6,11 @@
 //  (수정할 필요 없음 — 움직임 세기는 Hero.jsx 의 MOTION 에서 조절)
 // ═══════════════════════════════════════════════════════════════════════════
 
-export const reduced =
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+import { reduced } from '../../utils/motion'
+export { reduced }
 
 // 매 프레임 갱신되는 공유 상태
-export const hero = {
+const hero = {
   t: 0,             // 경과 시간(초)
   cx: 0, cy: 0,     // 마우스 화면 좌표 (clientX / clientY)
   x: 0, y: 0,       // 포스터 기준 좌표(px)
@@ -28,7 +28,7 @@ function frame(now) {
   const dt = Math.min(0.064, (now - last) / 1000)
   last = now
   if (!reduced) hero.t += dt
-  subs.forEach((fn) => fn(hero, dt))
+  subs.forEach((fn) => fn(hero))
   if (subs.size && visible && !document.hidden) raf = requestAnimationFrame(frame)
 }
 

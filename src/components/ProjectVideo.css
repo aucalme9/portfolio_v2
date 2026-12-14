@@ -27,14 +27,7 @@
   align-items: center;
   justify-content: center;
   color: var(--color-text-tertiary);
-  background:
-    repeating-linear-gradient(
-      45deg,
-      var(--color-surface),
-      var(--color-surface) 10px,
-      var(--color-surface-raised) 10px,
-      var(--color-surface-raised) 11px
-    );
+  background: var(--hatch);
 }
 
 /* 영상 아래 줄 — 여러 편 전환 버튼(01 / 02) · 전체 영상 링크 */

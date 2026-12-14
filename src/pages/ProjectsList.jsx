@@ -1,5 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext'
+import { strings } from '../i18n/strings'
 import { projects } from '../data/projects'
+import { pad2 } from '../utils/format'
 import PageTitle from '../components/PageTitle'
 import WorkIndex from '../components/WorkIndex'
 
@@ -9,7 +11,7 @@ const LIST_PAD = { paddingTop: '0rem', paddingBottom: '7rem' }
 
 export default function ProjectsList() {
   const { lang } = useLanguage()
-  const n = String(projects.length).padStart(2, '0')
+  const n = pad2(projects.length)
 
   return (
     <div className="page-blocks">
@@ -20,7 +22,7 @@ export default function ProjectsList() {
             count={`(${n})`}
             label="INDEX"
             live
-            note={[lang === 'ko' ? '외주 · 수상 · 졸업전시 · 자동화' : 'CLIENT · AWARD · GRADUATION · AUTOMATION', `01 — ${n}`]}
+            note={[strings.footer.categories[lang], `01 — ${n}`]}
           />
           <WorkIndex projects={projects} />
         </div>

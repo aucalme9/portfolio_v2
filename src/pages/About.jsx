@@ -4,6 +4,7 @@ import PageTitle from '../components/PageTitle'
 import { Cross } from '../components/Marks'
 import { useRef } from 'react'
 import { useReveal, useCursorTag } from '../components/Interact'
+import { pad2 } from '../utils/format'
 import './About.css'
 
 // About — 큰 제목 + 번호 붙은 섹션들 (왼쪽 여백에 번호·라벨, 오른쪽 좁은 단에 내용)
@@ -49,7 +50,7 @@ export default function About() {
   const t = strings.about
   const learning = strings.evolution.exploring
   let n = 0
-  const num = () => String(++n).padStart(2, '0')
+  const num = () => pad2(++n)
   const root = useRef(null)
   useReveal(root)
   const [tag, bind] = useCursorTag()
@@ -108,7 +109,7 @@ export default function About() {
           <ol className="ab-flow">
             {t.workflow.map((w, i) => (
               <li key={w.step} className="ab-flow__step" style={{ '--k': i }}>
-                <span className="sys-label ab-flow__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="sys-label ab-flow__n">{pad2(i + 1)}</span>
                 <span className="sys-label ab-flow__name">{w.step}</span>
                 <span className="ab-flow__lead" aria-hidden="true" />
                 <span className="ab-flow__desc">{w.desc[lang]}</span>

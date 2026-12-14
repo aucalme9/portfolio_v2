@@ -133,7 +133,6 @@ export const strings = {
   // ── 프로젝트 상세 페이지의 섹션 제목 [내용수정] ─────────────
   //    각 프로젝트 본문 내용은 여기가 아니라 src/data/projects.js 에서 입력합니다.
   project: {
-    overview: { ko: '핵심 내용', en: 'Overview' },
     keyWork: { ko: '주요 작업', en: 'Key Work' },
     statement: { ko: '작품 설명', en: 'Statement' },
     flow: { ko: 'PROCESS — 노드를 끌어 옮길 수 있습니다', en: 'PROCESS — drag the nodes' },
@@ -146,12 +145,20 @@ export const strings = {
     nextProject: { ko: 'NEXT PROJECT', en: 'NEXT PROJECT' },
     view: { ko: 'VIEW PROJECT', en: 'VIEW PROJECT' },
     back: { ko: '← Projects', en: '← Projects' },
+    // 영상 칸 (src/components/ProjectVideo.jsx)
+    video: {
+      highlight: { ko: '하이라이트', en: 'HIGHLIGHT' },
+      full: { ko: '전체 영상 — YOUTUBE', en: 'FULL VERSION — YOUTUBE' },
+      nowPlaying: { ko: '● NOW PLAYING', en: '● NOW PLAYING' },
+      play: { ko: '▶ PLAY', en: '▶ PLAY' },
+      empty: { ko: 'NO_SIGNAL — VIDEO LINK PENDING', en: 'NO_SIGNAL — VIDEO LINK PENDING' },
+    },
+    mappingLoading: { ko: 'LOADING MAPPING EXAMPLE…', en: 'LOADING MAPPING EXAMPLE…' },
   },
 
   // ── 프로젝트 상세 '맵핑 예시' (3D 뷰어) [내용수정] — 컴포넌트는 src/components/MappingStage.jsx
   mapping: {
     label: { ko: 'MAPPING EXAMPLE', en: 'MAPPING EXAMPLE' },
-    title: { ko: 'MAPPING', en: 'MAPPING' },
     intro: {
       ko: '이 영상을 실제 공간에 설치한다고 가정한 맵핑 예시입니다. 표면을 바꿔 가며 같은 영상이 어떻게 나뉘어 출력되는지 볼 수 있습니다.',
       en: 'A mapping example imagining this video installed in a real space. Switch surfaces to see how the same footage is split across screens.',
@@ -224,6 +231,7 @@ export const strings = {
 
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
-    rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시 · 자동화', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION · AUTOMATION' },
+    // 작업 분류 한 줄 — 푸터('SELECTED WORKS — ' 뒤)와 Projects 페이지 제목 옆에 같이 쓰임
+    categories: { ko: '외주 · 수상 · 졸업전시 · 자동화', en: 'CLIENT · AWARD · GRADUATION · AUTOMATION' },
   },
 }

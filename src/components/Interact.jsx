@@ -5,15 +5,17 @@
 import { useEffect, useRef } from 'react'
 import './Interact.css'
 
-export function useReveal(rootRef) {
+//  selector / options 를 바꾸면 다른 요소에도 사용 (Projects 목록: '.wi-row')
+const REVEAL_OPTIONS = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+export function useReveal(rootRef, selector = '[data-reveal]', options = REVEAL_OPTIONS) {
   useEffect(() => {
-    const els = rootRef.current?.querySelectorAll('[data-reveal]') || []
+    const els = rootRef.current?.querySelectorAll(selector) || []
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    }, options)
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [rootRef])
+  }, [rootRef, selector, options])
 }
 
 // 사용: const [tag, bind] = useCursorTag();  <a {...bind('OPEN ↗')}>  …  {tag}
