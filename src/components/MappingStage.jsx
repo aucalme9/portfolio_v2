@@ -149,23 +149,6 @@ export default function MappingStage({ project, lang, fig = 'B' }) {
         <h2 className="mapx__title">{t.title[lang]}</h2>
         <p className="mapx__intro">{t.intro[lang]}</p>
 
-        {/* 표면 전환 — 'READ MORE ——' 처럼 글자 + 가는 선 */}
-        <div className="mapx__modes" role="tablist" aria-label={t.surfaces[lang]}>
-          {modes.map((m, i) => (
-            <button
-              key={m}
-              role="tab"
-              aria-selected={mode === m}
-              className={`mapx__mode sys-label${mode === m ? ' is-active' : ''}`}
-              onClick={() => selectMode(m)}
-            >
-              <span className="mapx__mode-n">{String(i + 1).padStart(2, '0')}</span>
-              <span>{t.modes[m].tab[lang]}</span>
-              <span className="mapx__mode-line" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-
         <div className="mapx__info">
           <p className="mapx__name">{info.name[lang]}</p>
           <p className="mapx__desc">{info.desc[lang]}</p>
@@ -194,9 +177,28 @@ export default function MappingStage({ project, lang, fig = 'B' }) {
             {!webgl && <div className="mapping__fallback sys-label">{t.noWebgl[lang]}</div>}
           </div>
 
-          <div className="mapping__tag sys-label">
-            <span className="mapping__tag-key">P.{project.index}</span>
-            <span>{info.name[lang]} · {t[time][lang]}</span>
+          {/* 좌상단 — 현재 표면 라벨 + 바로 아래 표면 전환 버튼 */}
+          <div className="mapping__corner">
+            <div className="mapping__tag sys-label">
+              <span className="mapping__tag-key">P.{project.index}</span>
+              <span>{info.name[lang]} · {t[time][lang]}</span>
+            </div>
+            {modes.length > 1 && (
+              <div className="mapping__modes" role="tablist" aria-label={t.surfaces[lang]}>
+                {modes.map((m, i) => (
+                  <button
+                    key={m}
+                    role="tab"
+                    aria-selected={mode === m}
+                    className={`mapping__mode sys-label${mode === m ? ' is-active' : ''}`}
+                    onClick={() => selectMode(m)}
+                  >
+                    <span className="mapping__mode-n">{String(i + 1).padStart(2, '0')}</span>
+                    {t.modes[m].tab[lang]}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {webgl && (

@@ -34,36 +34,6 @@
   line-height: 1.8;
 }
 
-/* 표면 전환 — 글자 + 오른쪽으로 뻗는 가는 선 */
-.mapx__modes {
-  display: flex;
-  flex-direction: column;
-}
-.mapx__mode {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 10px 0;
-  text-align: left;
-  color: var(--color-text-tertiary);
-  transition: color var(--transition-base);
-}
-.mapx__mode-n { color: var(--color-text-tertiary); }
-.mapx__mode-line {
-  flex: 1;
-  height: 1px;
-  margin-left: var(--space-1);
-  background: var(--color-line);
-  transform-origin: left;
-  transform: scaleX(0.35);
-  transition: transform var(--transition-base), background var(--transition-base);
-}
-.mapx__mode:hover { color: var(--color-text-primary); }
-.mapx__mode:hover .mapx__mode-line { transform: scaleX(0.7); }
-.mapx__mode.is-active { color: var(--color-text-primary); }
-.mapx__mode.is-active .mapx__mode-n { color: var(--color-purple-400); }
-.mapx__mode.is-active .mapx__mode-line { transform: scaleX(1); background: var(--color-purple-400); }
-
 .mapx__info {
   border-top: 1px dotted var(--color-line-strong);
   padding-top: var(--space-2);
@@ -143,9 +113,20 @@
   background: var(--color-surface);
   border: var(--border);
 }
-.mapping__tag {
+/* 좌상단 묶음 — 라벨 박스 아래에 표면 전환 버튼
+   [위치조정] top / left */
+.mapping__corner {
+  position: absolute;
+  z-index: 1;
   top: var(--space-2);
   left: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.mapping__corner .mapping__tag { position: static; }
+.mapping__tag {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -154,6 +135,28 @@
   pointer-events: none;
 }
 .mapping__tag-key { color: var(--color-purple-400); }
+
+/* 표면 전환 버튼 — 라벨 박스와 같은 면·테두리, 선택된 쪽은 보라 */
+.mapping__modes {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--color-surface);
+  border: var(--border);
+}
+.mapping__mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-base), background var(--transition-base);
+}
+.mapping__mode:hover { color: var(--color-text-primary); }
+.mapping__mode-n { color: var(--color-text-tertiary); }
+.mapping__mode.is-active { background: var(--color-purple-500); color: #fff; }
+.mapping__mode.is-active .mapping__mode-n { color: rgba(255, 255, 255, 0.7); }
 
 .mapping__zoom {
   position: absolute;
@@ -206,7 +209,8 @@
 }
 @media (max-width: 640px) {
   .mapping__stage { height: clamp(340px, 62vh, 520px); }
-  .mapping__tag { top: var(--space-1); left: var(--space-1); }
+  .mapping__corner { top: var(--space-1); left: var(--space-1); }
+  .mapping__mode { padding: 7px 9px; font-size: 0.625rem; letter-spacing: 0.04em; }
   .mapping__zoom { right: var(--space-1); }
   .mapping__btn { width: 36px; height: 36px; }
   .mapping__hint { display: none; }
