@@ -67,8 +67,8 @@
 
   /* ★ 페이지 좌우 여백 공통값 — 전 페이지의 .container 가 사용 (적용부: global.css)
      특정 블럭만 다르게 하려면 그 페이지 BLOCKS 의 padLeft/padRight 를 쓰세요. */
-  --page-max: 1280px;                   /* 본문 최대 폭 (넓은 화면은 양옆 자동 여백 + 가운데 정렬) */
-  --page-gutter: var(--space-3);        /* PC/태블릿 좌우 간격 */
+  --page-max: 2400px;                   /* 본문 최대 폭 (넓은 화면은 양옆 자동 여백 + 가운데 정렬) */
+  --page-gutter: clamp(var(--space-3), 4vw, 120px);      /* PC/태블릿 좌우 간격 */
   --page-gutter-mobile: var(--space-2); /* 모바일(≤640px) 좌우 간격 */
 
   --transition-base: 180ms ease;  /* 공통 전환 속도 */
