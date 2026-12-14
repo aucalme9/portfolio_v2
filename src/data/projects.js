@@ -25,6 +25,8 @@
 //     - gallery[]      : 상세 페이지 스틸컷 (여러 장, 순서대로 표시)
 //     - video.youtubeId: 유튜브 '보기' URL 의  v=  뒤 11자리 값만
 //     - video.src      : 유튜브 대신 사이트에 직접 올린 mp4 (100MB 이하). poster = 재생 전 이미지
+//     - mapping.media  : 상세 '맵핑 예시' 3D 뷰어에 씌울 mp4 (짧고 가볍게). mapping 줄을 지우면 섹션이 사라짐
+//                        modes: ['split','walls','dome'] 로 표면 순서 지정 가능
 //   * 파일이 없거나 경로가 틀리면 자동으로 NO_SIGNAL 플레이스홀더로 대체됩니다.
 // ============================================================================
 
@@ -58,6 +60,7 @@ export const projects = [
       '/assets/projects/outsourcing/result/still-03.jpg',
       '/assets/projects/outsourcing/result/still-04.jpg',
     ],
+    mapping: { media: '/assets/projects/outsourcing/result/mapping.mp4' },   // 맵핑 예시에 씌울 짧은 저용량 영상 (960px · 무음)
     video: {                 // 하이라이트(47초 mp4) / 전체 버전(5분 57초 유튜브)을 버튼으로 전환
       src: '/assets/projects/outsourcing/result/outsourcing-highlight.mp4',
       poster: '/assets/projects/outsourcing/result/still-02.jpg',
@@ -121,6 +124,7 @@ export const projects = [
       '/assets/projects/award/result/still-04.jpg',
       '/assets/projects/award/result/still-05.jpg',
     ],
+    mapping: { media: '/assets/projects/award/result/mapping.mp4' },   // 맵핑 예시에 씌울 짧은 저용량 영상 (960px · 무음)
     video: {                 // 사이트에 올린 영상 파일 (1280×720 · 60fps · 1분). 유튜브 고화질 링크가 생기면 youtubeId 에 추가
       youtubeId: '',
       src: '/assets/projects/award/result/award.mp4',
@@ -182,6 +186,7 @@ export const projects = [
       '/assets/projects/graduation/result/still-04.jpg',
       '/assets/projects/graduation/result/still-05.jpg',
     ],
+    mapping: { media: '/assets/projects/graduation/result/mapping.mp4' },   // 맵핑 예시에 씌울 짧은 저용량 영상 (960px · 무음)
     video: {                 // 전시 영상 2편(각 15초, 1080p·60fps) — 썸네일 카드로 전환, 이어서 재생
       src: ['/assets/projects/graduation/result/graduation-1.mp4', '/assets/projects/graduation/result/graduation-2.mp4'],
       thumbs: ['/assets/projects/graduation/result/still-02.jpg', '/assets/projects/graduation/result/still-04.jpg'],   // 카드 썸네일

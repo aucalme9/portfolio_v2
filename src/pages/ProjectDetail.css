@@ -87,21 +87,73 @@
   justify-content: space-between;
   margin-top: var(--space-1);
 }
-/* 스틸컷은 오른쪽으로 비켜 작게 — 비대칭 배치 */
-.pd-fig--stills {
-  width: 66%;
-  margin-left: auto;
-}
-
-/* ── 3. 본문: 좁은 단 두 개를 엇갈리게 ──────────────────────────────── */
-.pd-body {
+/* ── 3. 맵핑 예시 (안쪽 구성은 src/components/MappingStage.css) ──────── */
+.pd-mapping {
+  margin: var(--space-6) 0;
   padding-top: var(--space-4);
   border-top: 1px dotted var(--color-line-strong);
-  align-items: start;
 }
-.pd-col--left { grid-column: 1 / 6; }
-.pd-col--right { grid-column: 8 / 13; margin-top: var(--space-6); }   /* 아래로 내려 엇갈림 */
+.pd-mapping__loading {
+  height: clamp(420px, 72vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border);
+  background: var(--hatch);
+}
 
+/* ── 4. 설명 + 스틸컷 — 레퍼런스처럼 사진과 글이 좌우로 엇갈림 ─────────
+   한 줄(.pd-row) = 스틸컷 1장 + 글 묶음 1개
+   --a(짝수 줄): 사진 왼쪽 6칸 / 글 오른쪽       --b(홀수 줄): 글 왼쪽 / 사진 오른쪽 + 아래로 내림
+   [레이아웃조정] grid-column 값 = 차지하는 칸(12칸 기준) */
+.pd-detail {
+  position: relative;
+  margin-bottom: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px dotted var(--color-line-strong);
+}
+.pd-row { align-items: start; }
+.pd-row + .pd-row { margin-top: var(--space-6); }
+
+.pd-still { position: relative; margin: 0; }
+.pd-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+/* 짝수 줄: 사진 왼쪽 큼직하게, 글은 오른쪽에서 조금 내려 시작 */
+.pd-row--a .pd-still { grid-column: 1 / 7; grid-row: 1; }
+.pd-row--a .pd-row__text { grid-column: 8 / 13; grid-row: 1; padding-top: var(--space-4); }
+/* 홀수 줄: 글 왼쪽 한 칸 들여서, 사진은 오른쪽으로 더 아래 */
+.pd-row--b .pd-row__text { grid-column: 2 / 7; grid-row: 1; padding-top: var(--space-2); }
+.pd-row--b .pd-still { grid-column: 8 / 13; grid-row: 1; margin-top: var(--space-6); }
+
+/* 사진만 남는 줄 / 글만 있는 줄 */
+.pd-row--a.pd-row--notext .pd-still { grid-column: 3 / 9; }
+.pd-row--b.pd-row--notext .pd-still { grid-column: 6 / 13; margin-top: 0; }
+.pd-row--a.pd-row--nostill .pd-row__text { grid-column: 1 / 7; padding-top: 0; }
+.pd-row--b.pd-row--nostill .pd-row__text { grid-column: 7 / 13; padding-top: 0; }
+
+/* 'DETAIL' 큰 제목 — 첫 줄 사진 옆에 세로로 (레퍼런스의 INTERVIEW) */
+.pd-detail__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.pd-detail__title--v {
+  grid-column: 7 / 8;
+  grid-row: 1;
+  margin: 0;
+  writing-mode: vertical-rl;
+  justify-self: center;
+}
+
+/* ── 글 묶음 공통 ───────────────────────────────────────────────────── */
 .pd-sec + .pd-sec { margin-top: var(--space-5); }
 .pd-sec__label {
   display: flex;
@@ -180,10 +232,19 @@
     margin-top: var(--space-4);
     text-align: left;
   }
-  .pd-fig--stills { width: 100%; }
-  .pd-col--left,
-  .pd-col--right { grid-column: 1 / 7; margin-top: 0; }
-  .pd-col--right { margin-top: var(--space-5); }
+  /* 설명 + 스틸컷: 한 줄씩 쌓되, 홀수 줄은 글 먼저 · 사진을 한 칸 들여 엇갈림 유지 */
+  .pd-row + .pd-row { margin-top: var(--space-5); }
+  .pd-row .pd-still,
+  .pd-row .pd-row__text,
+  .pd-row--a.pd-row--notext .pd-still,
+  .pd-row--a.pd-row--nostill .pd-row__text,
+  .pd-row--b.pd-row--nostill .pd-row__text { grid-column: 1 / -1; grid-row: auto; padding-top: 0; margin-top: 0; }
+  .pd-row--a .pd-still + .pd-row__text,
+  .pd-row--a .pd-still ~ .pd-row__text { margin-top: var(--space-3); }
+  .pd-row--b .pd-still,
+  .pd-row--b.pd-row--notext .pd-still { grid-column: 2 / -1; order: 2; margin-top: var(--space-3); }
+  .pd-row--b.pd-row--notext .pd-still { margin-top: 0; }
+  .pd-detail__title--v { display: none; }
 }
 
 /* 영상 없는 프로젝트의 대표 이미지 (FIG.A) */

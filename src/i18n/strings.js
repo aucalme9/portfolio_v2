@@ -148,6 +148,72 @@ export const strings = {
     back: { ko: '← Projects', en: '← Projects' },
   },
 
+  // ── 프로젝트 상세 '맵핑 예시' (3D 뷰어) [내용수정] — 컴포넌트는 src/components/MappingStage.jsx
+  mapping: {
+    label: { ko: 'MAPPING EXAMPLE', en: 'MAPPING EXAMPLE' },
+    title: { ko: 'MAPPING', en: 'MAPPING' },
+    intro: {
+      ko: '이 영상을 실제 공간에 설치한다고 가정한 맵핑 예시입니다. 표면을 바꿔 가며 같은 영상이 어떻게 나뉘어 출력되는지 볼 수 있습니다.',
+      en: 'A mapping example imagining this video installed in a real space. Switch surfaces to see how the same footage is split across screens.',
+    },
+    pixelMap: { ko: 'PIXEL MAP — 원본에서 각 화면으로 가는 영역', en: 'PIXEL MAP — which region goes to which screen' },
+    surfaces: { ko: 'SURFACE', en: 'SURFACE' },
+    hint: { ko: '드래그 · 회전  /  + − · 확대·축소', en: 'DRAG · ORBIT  /  + − · ZOOM' },
+    reset: { ko: '시점 초기화', en: 'Reset view' },
+    zoomIn: { ko: '확대', en: 'Zoom in' },
+    zoomOut: { ko: '축소', en: 'Zoom out' },
+    // DAY / NIGHT 전환 버튼 (우측 버튼 맨 아래)
+    day: { ko: 'DAY', en: 'DAY' },
+    night: { ko: 'NIGHT', en: 'NIGHT' },
+    toDay: { ko: '낮 환경으로 전환', en: 'Switch to day' },
+    toNight: { ko: '밤 환경으로 전환', en: 'Switch to night' },
+    noWebgl: { ko: 'NO_SIGNAL — 이 브라우저에서는 3D 미리보기를 표시할 수 없습니다', en: 'NO_SIGNAL — 3D PREVIEW UNAVAILABLE IN THIS BROWSER' },
+    sourceTest: { ko: 'SOURCE · TEST PATTERN', en: 'SOURCE · TEST PATTERN' },
+    sourceMedia: { ko: 'SOURCE · PROJECT MEDIA', en: 'SOURCE · PROJECT MEDIA' },
+    // 표면 3종 — 탭 이름 / 설명 / 고정 정보(미리보기 모델 기준)
+    modes: {
+      split: {
+        tab: { ko: '분할 디스플레이', en: 'SPLIT DISPLAY' },
+        name: { ko: 'Split LED Wall', en: 'Split LED Wall' },
+        desc: {
+          ko: '무대 백월 LED 4×2 패널과 좌우 세로 스크린. 한 장의 콘텐츠를 10개 화면으로 나눠 출력합니다.',
+          en: 'A 4×2 LED back wall with two portrait side screens. One canvas is sliced across ten surfaces.',
+        },
+        facts: [
+          { k: 'SURFACES', v: '10' },
+          { k: 'LAYOUT', v: 'L + 4×2 + R' },
+          { k: 'SCALE', v: '14.8 × 3.2 m' },
+        ],
+      },
+      dome: {
+        tab: { ko: '반구형 디스플레이', en: 'SPHERICAL DISPLAY' },
+        name: { ko: 'Spherical Display', en: 'Spherical Display' },
+        desc: {
+          ko: '바깥 면 전체가 화면인 구형 구조물. 360° equirect 콘텐츠를 둘레를 따라 감싸 출력합니다.',
+          en: 'A sphere whose entire exterior is a screen. 360° equirectangular content wraps around its surface.',
+        },
+        facts: [
+          { k: 'SURFACES', v: '1' },
+          { k: 'PROJECTION', v: 'EQUIRECT 360°' },
+          { k: 'DIAMETER', v: '13 m' },
+        ],
+      },
+      walls: {
+        tab: { ko: '3면 벽 맵핑', en: '3-WALL ROOM' },
+        name: { ko: 'Three-Wall Room', en: 'Three-Wall Room' },
+        desc: {
+          ko: '정면과 좌·우 벽이 이어지는 몰입형 룸. 펼친 와이드 콘텐츠가 세 벽을 따라 끊김 없이 이어집니다.',
+          en: 'An immersive room of front and side walls. One unfolded wide canvas runs seamlessly across all three.',
+        },
+        facts: [
+          { k: 'SURFACES', v: '3' },
+          { k: 'LAYOUT', v: 'L + F + R' },
+          { k: 'UNFOLDED', v: '30 × 4.5 m' },
+        ],
+      },
+    },
+  },
+
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
     rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시 · 자동화', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION · AUTOMATION' },

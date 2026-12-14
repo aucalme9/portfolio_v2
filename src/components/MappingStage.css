@@ -1,0 +1,213 @@
+/* 프로젝트 상세 '맵핑 예시' — 구조는 src/components/MappingStage.jsx
+   레이아웃: 왼쪽 좁은 설명 단(4칸) + 오른쪽 3D 뷰어(8칸 = 화면 절반 이상)
+   사이트 규칙 유지: 각진 모서리 / 그라디언트·글로우 없음 / 블랙 + 퍼플 */
+
+.mapx {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-3);
+  align-items: start;
+}
+
+/* ── 왼쪽 설명 단 ─────────────────────────────────────────────────────
+   [레이아웃조정] 칸 범위: grid-column (뷰어는 .mapx__fig) */
+.mapx__text {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+.mapx__kicker { color: var(--color-purple-400); }
+/* [크기조정] 큰 제목 */
+.mapx__title {
+  margin: calc(var(--space-2) * -1) 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.mapx__intro {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-small);
+  line-height: 1.8;
+}
+
+/* 표면 전환 — 글자 + 오른쪽으로 뻗는 가는 선 */
+.mapx__modes {
+  display: flex;
+  flex-direction: column;
+}
+.mapx__mode {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 10px 0;
+  text-align: left;
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-base);
+}
+.mapx__mode-n { color: var(--color-text-tertiary); }
+.mapx__mode-line {
+  flex: 1;
+  height: 1px;
+  margin-left: var(--space-1);
+  background: var(--color-line);
+  transform-origin: left;
+  transform: scaleX(0.35);
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+.mapx__mode:hover { color: var(--color-text-primary); }
+.mapx__mode:hover .mapx__mode-line { transform: scaleX(0.7); }
+.mapx__mode.is-active { color: var(--color-text-primary); }
+.mapx__mode.is-active .mapx__mode-n { color: var(--color-purple-400); }
+.mapx__mode.is-active .mapx__mode-line { transform: scaleX(1); background: var(--color-purple-400); }
+
+.mapx__info {
+  border-top: 1px dotted var(--color-line-strong);
+  padding-top: var(--space-2);
+}
+.mapx__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-1);
+}
+.mapx__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+.mapx__facts { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.mapx__facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-top: 1px dotted var(--color-line);
+}
+.mapx__facts li span:last-child { color: var(--color-text-primary); text-align: right; }
+
+.mapx__map-cap { margin-top: var(--space-1); }
+
+/* 픽셀맵 캔버스 (2:1) */
+.mapping-card__pixelmap {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  display: block;
+  border: var(--border);
+  background: #0a0a0b;
+}
+.mapping-card__pixelmap--empty { background: var(--hatch); }
+
+/* ── 오른쪽 3D 뷰어 ───────────────────────────────────────────────────
+   [크기조정] 뷰어 높이: clamp(최소, 화면높이 비율, 최대) */
+.mapx__fig {
+  grid-column: 5 / 13;
+  position: relative;
+  margin: 0;
+}
+.mapping__stage {
+  position: relative;
+  height: clamp(420px, 72vh, 760px);
+  border: var(--border);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.mapping__viewport {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.mapping__viewport:active { cursor: grabbing; }
+.mapping__viewport canvas { display: block; }
+
+.mapping__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  background: var(--hatch);
+}
+
+/* 겹쳐 놓는 UI 공통: 단색 면 + 테두리 */
+.mapping__tag,
+.mapping__btn,
+.mapping__hint {
+  position: absolute;
+  z-index: 1;
+  background: var(--color-surface);
+  border: var(--border);
+}
+.mapping__tag {
+  top: var(--space-2);
+  left: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-1) 12px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+.mapping__tag-key { color: var(--color-purple-400); }
+
+.mapping__zoom {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.mapping__btn {
+  position: static;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-base), color var(--transition-base);
+}
+.mapping__btn:hover { border-color: var(--color-purple-400); color: var(--color-purple-400); }
+.mapping__btn--reset { font-size: 1rem; }
+.mapping__btn--time {
+  height: 52px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+.mapping__btn--time span:first-child { font-size: 1rem; color: var(--color-purple-400); letter-spacing: 0; }
+
+.mapping__hint {
+  left: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  pointer-events: none;
+}
+.mapping__hint-src { color: var(--color-purple-400); }
+
+/* ── 태블릿·모바일: 설명 위, 뷰어 아래 (전체 폭) ───────────────────────── */
+@media (max-width: 900px) {
+  .mapx__text { grid-column: 1 / -1; padding-top: 0; margin-bottom: var(--space-4); }
+  .mapx__fig { grid-column: 1 / -1; }
+  .mapx__info, .mapx__map { max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .mapping__stage { height: clamp(340px, 62vh, 520px); }
+  .mapping__tag { top: var(--space-1); left: var(--space-1); }
+  .mapping__zoom { right: var(--space-1); }
+  .mapping__btn { width: 36px; height: 36px; }
+  .mapping__hint { display: none; }
+}
