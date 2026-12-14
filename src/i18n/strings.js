@@ -150,6 +150,6 @@ export const strings = {
 
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
-    rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION' },
+    rights: { ko: 'SELECTED WORKS — 외주 · 수상 · 졸업전시 · 자동화', en: 'SELECTED WORKS — CLIENT · AWARD · GRADUATION · AUTOMATION' },
   },
 }

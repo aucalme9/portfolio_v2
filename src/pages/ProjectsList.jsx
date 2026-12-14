@@ -20,7 +20,7 @@ export default function ProjectsList() {
             count={`(${n})`}
             label="INDEX"
             live
-            note={[lang === 'ko' ? '외주 · 수상 · 졸업전시' : 'CLIENT · AWARD · GRADUATION', `01 — ${n}`]}
+            note={[lang === 'ko' ? '외주 · 수상 · 졸업전시 · 자동화' : 'CLIENT · AWARD · GRADUATION · AUTOMATION', `01 — ${n}`]}
           />
           <WorkIndex projects={projects} />
         </div>

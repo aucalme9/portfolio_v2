@@ -6,6 +6,7 @@ import { getProjectBySlug } from '../data/projects'
 import ProjectGallery from '../components/ProjectGallery'
 import ProjectVideo from '../components/ProjectVideo'
 import ProcessGraph from '../components/ProcessGraph'
+import { asset } from '../utils/asset'
 import { Cross, Fig, Measure } from '../components/Marks'
 import './ProjectDetail.css'
 
@@ -80,11 +81,20 @@ export default function ProjectDetail() {
 
         {/* ── 2. 미디어 ───────────────────────────────────────────── */}
         <section className="pd-media">
-          <figure className="pd-fig">
-            <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
-            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} thumbs={project.video?.thumbs} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
-            <figcaption className="pd-fig__cap"><Fig n="A">VIDEO</Fig></figcaption>
-          </figure>
+          {/* 영상이 없는 프로젝트(ALD 등)는 대표 이미지(cover)를 FIG.A 로 */}
+          {project.video ? (
+            <figure className="pd-fig">
+              <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
+              <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} thumbs={project.video?.thumbs} labels={lang === 'ko' ? { highlight: '하이라이트', full: '전체 영상 — YOUTUBE' } : { highlight: 'HIGHLIGHT', full: 'FULL VERSION — YOUTUBE' }} />
+              <figcaption className="pd-fig__cap"><Fig n="A">VIDEO</Fig></figcaption>
+            </figure>
+          ) : project.cover && (
+            <figure className="pd-fig">
+              <Cross pos="tl" /><Cross pos="tr" /><Cross pos="bl" /><Cross pos="br" />
+              <img className="pd-cover" src={asset(project.cover)} alt={project.title[lang]} />
+              <figcaption className="pd-fig__cap"><Fig n="A">SYSTEM</Fig></figcaption>
+            </figure>
+          )}
           {project.gallery?.length > 0 && (
             <figure className="pd-fig pd-fig--stills">
               <Cross pos="tl" /><Cross pos="tr" />

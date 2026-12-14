@@ -185,3 +185,6 @@
   .pd-col--right { grid-column: 1 / 7; margin-top: 0; }
   .pd-col--right { margin-top: var(--space-5); }
 }
+
+/* 영상 없는 프로젝트의 대표 이미지 (FIG.A) */
+.pd-cover { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); }
