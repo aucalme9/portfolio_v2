@@ -87,9 +87,9 @@ export default function About() {
           <p className="ab-text"><RichText text={t.approach[lang]} /></p>
         </Sec>
         </div>
-        {/* [사진교체] public/assets/about/profile.jpg (머리 위·양옆 여백을 잘라낸 원본) */}
+        {/* [사진교체] public/assets/about/profile-v2.jpg (머리 위·양옆 여백을 잘라낸 원본) */}
         <figure className="ab-photo">
-          <img src={asset('/assets/about/profile.jpg')} alt={strings.profile.name} decoding="async" />
+          <img src={asset('/assets/about/profile-v2.jpg')} alt={strings.profile.name} decoding="async" />
           <figcaption className="sys-label ab-photo__cap">{strings.profile.name}</figcaption>
         </figure>
         </div>
