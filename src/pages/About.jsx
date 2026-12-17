@@ -33,7 +33,7 @@ function RichText({ text }) {
 }
 
 // 섹션 한 줄 = 왼쪽(번호·라벨) + 오른쪽(내용)
-function Sec({ n, label, wide, aside, children }) {
+function Sec({ n, label, wide, children }) {
   return (
     <section className="ab-sec grid12 hatch-host" data-reveal>
       <Cross pos="tl" />
@@ -42,7 +42,6 @@ function Sec({ n, label, wide, aside, children }) {
         <span className="sys-label ab-sec__label rv" style={{ '--d': 1 }}>{label}</span>
       </h2>
       <div className={`ab-sec__body rv ${wide ? 'ab-sec__body--wide' : ''}`} style={{ '--d': 2 }}>{children}</div>
-      {aside}
     </section>
   )
 }
@@ -63,16 +62,10 @@ export default function About() {
       <div className="container">
         <PageTitle word="about" live label={strings.profile.name} note={[strings.hero.eyebrow[lang], 'PROFILE — WORKFLOW']} />
 
-        <Sec
-          n={num()}
-          label={t.profileLabel[lang]}
-          aside={
-            // [사진교체] public/assets/about/profile.jpg
-            <figure className="ab-photo rv" style={{ '--d': 3 }}>
-              <img src={asset('/assets/about/profile.jpg')} alt={strings.profile.name} loading="lazy" decoding="async" />
-            </figure>
-          }
-        >
+        {/* PROFILE · BACKGROUND · APPROACH 를 왼쪽에, 사진은 오른쪽에 붙어서 따라옴 */}
+        <div className="ab-lead">
+        <div className="ab-lead__secs">
+        <Sec n={num()} label={t.profileLabel[lang]}>
           <p className="ab-text ab-text--lead"><RichText text={t.body[lang]} /></p>
           {/* SNS 링크 — 항목·주소는 strings.js → contact.links (Contact 페이지와 같은 목록) */}
           <ul className="ab-links sys-label">
@@ -93,6 +86,13 @@ export default function About() {
         <Sec n={num()} label={t.approachLabel[lang]}>
           <p className="ab-text"><RichText text={t.approach[lang]} /></p>
         </Sec>
+        </div>
+        {/* [사진교체] public/assets/about/profile.jpg (머리 위·양옆 여백을 잘라낸 원본) */}
+        <figure className="ab-photo">
+          <img src={asset('/assets/about/profile.jpg')} alt={strings.profile.name} decoding="async" />
+          <figcaption className="sys-label ab-photo__cap">{strings.profile.name}</figcaption>
+        </figure>
+        </div>
 
         <Sec n={num()} label={t.skillsLabel[lang]} wide>
           <div className="ab-skills">

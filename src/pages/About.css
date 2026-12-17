@@ -28,12 +28,21 @@
 .ab-sec__body { grid-column: 5 / 11; }
 .ab-sec__body--wide { grid-column: 5 / 13; }
 
-/* PROFILE 오른쪽 사진 — 원본 그대로 */
-.ab-photo {
-  grid-column: 11 / 13;
-  margin: 0;
+/* 앞 세 섹션(왼쪽) + 사진(오른쪽, 스크롤 따라 고정) */
+.ab-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 520px);
+  column-gap: var(--space-5);
+  align-items: start;
 }
-.ab-photo img { width: 100%; height: auto; }
+.ab-lead .ab-sec__body { grid-column: 4 / 13; }
+.ab-photo {
+  position: sticky;
+  top: 96px;
+  margin: var(--space-4) 0 var(--space-5);
+}
+.ab-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; display: block; }   /* 무릎 위까지만 — 왼쪽 세 섹션 높이에 맞춤 */
+.ab-photo__cap { margin-top: var(--space-1); color: var(--color-text-secondary); }
 
 /* 본문 — 문장 단위 줄바꿈 + 최소 강조 */
 .ab-text {
@@ -142,7 +151,9 @@
   .ab-sec__n { font-size: 2.25rem; }
   .ab-sec__body,
   .ab-sec__body--wide { grid-column: 1 / 7; }
-  .ab-photo { grid-column: 1 / 7; width: min(100%, 360px); margin-top: var(--space-3); }
+  .ab-lead { grid-template-columns: 1fr; }
+  .ab-lead .ab-sec__body { grid-column: 1 / 7; }
+  .ab-photo { position: static; order: -1; width: min(100%, 420px); margin: var(--space-3) 0 0; }
   .ab-skills { grid-template-columns: 1fr; }
   .ab-flow__step { grid-template-columns: 2.5rem 1fr; row-gap: 4px; }
   .ab-flow__lead { display: none; }
