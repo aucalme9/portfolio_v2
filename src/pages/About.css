@@ -28,7 +28,7 @@
 .ab-sec__body { grid-column: 5 / 11; }
 .ab-sec__body--wide { grid-column: 5 / 13; }
 
-/* PROFILE 오른쪽 사진 — 검은 옷이 바탕에 묻히지 않게 보라 판 위에, 의자 아래는 잘라냄 */
+/* PROFILE 오른쪽 사진 — 투명 배경, 의자 아래는 잘라냄 */
 .ab-photo {
   grid-column: 11 / 13;
   display: flex;
@@ -37,7 +37,6 @@
   margin: 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--color-purple-500);
 }
 .ab-photo img { width: 72%; height: auto; translate: 0 18%; }
 
