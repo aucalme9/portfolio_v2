@@ -41,7 +41,7 @@
   top: 96px;
   margin: var(--space-4) 0 var(--space-5);
 }
-.ab-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; display: block; }   /* 무릎 위까지만 — 왼쪽 세 섹션 높이에 맞춤 */
+.ab-photo img { width: 100%; height: auto; display: block; }
 .ab-photo__cap { margin-top: var(--space-1); color: var(--color-text-secondary); }
 
 /* 본문 — 문장 단위 줄바꿈 + 최소 강조 */
