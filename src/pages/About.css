@@ -28,17 +28,12 @@
 .ab-sec__body { grid-column: 5 / 11; }
 .ab-sec__body--wide { grid-column: 5 / 13; }
 
-/* PROFILE 오른쪽 사진 — 투명 배경, 의자 아래는 잘라냄 */
+/* PROFILE 오른쪽 사진 — 원본 그대로 */
 .ab-photo {
   grid-column: 11 / 13;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
   margin: 0;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
 }
-.ab-photo img { width: 72%; height: auto; translate: 0 18%; }
+.ab-photo img { width: 100%; height: auto; }
 
 /* 본문 — 문장 단위 줄바꿈 + 최소 강조 */
 .ab-text {

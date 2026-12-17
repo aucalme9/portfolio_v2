@@ -67,9 +67,9 @@ export default function About() {
           n={num()}
           label={t.profileLabel[lang]}
           aside={
-            // [사진교체] public/assets/about/profile.webp (배경 지운 사진)
+            // [사진교체] public/assets/about/profile.jpg
             <figure className="ab-photo rv" style={{ '--d': 3 }}>
-              <img src={asset('/assets/about/profile.webp')} alt={strings.profile.name} loading="lazy" decoding="async" />
+              <img src={asset('/assets/about/profile.jpg')} alt={strings.profile.name} loading="lazy" decoding="async" />
             </figure>
           }
         >
