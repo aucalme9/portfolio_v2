@@ -28,6 +28,19 @@
 .ab-sec__body { grid-column: 5 / 11; }
 .ab-sec__body--wide { grid-column: 5 / 13; }
 
+/* PROFILE 오른쪽 사진 — 검은 옷이 바탕에 묻히지 않게 보라 판 위에, 의자 아래는 잘라냄 */
+.ab-photo {
+  grid-column: 11 / 13;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-purple-500);
+}
+.ab-photo img { width: 72%; height: auto; translate: 0 18%; }
+
 /* 본문 — 문장 단위 줄바꿈 + 최소 강조 */
 .ab-text {
   color: var(--color-text-secondary);
@@ -135,6 +148,7 @@
   .ab-sec__n { font-size: 2.25rem; }
   .ab-sec__body,
   .ab-sec__body--wide { grid-column: 1 / 7; }
+  .ab-photo { grid-column: 1 / 7; width: min(100%, 360px); margin-top: var(--space-3); }
   .ab-skills { grid-template-columns: 1fr; }
   .ab-flow__step { grid-template-columns: 2.5rem 1fr; row-gap: 4px; }
   .ab-flow__lead { display: none; }

@@ -5,6 +5,7 @@ import { Cross } from '../components/Marks'
 import { useRef } from 'react'
 import { useReveal, useCursorTag } from '../components/Interact'
 import { pad2 } from '../utils/format'
+import { asset } from '../utils/asset'
 import './About.css'
 
 // About — 큰 제목 + 번호 붙은 섹션들 (왼쪽 여백에 번호·라벨, 오른쪽 좁은 단에 내용)
@@ -32,7 +33,7 @@ function RichText({ text }) {
 }
 
 // 섹션 한 줄 = 왼쪽(번호·라벨) + 오른쪽(내용)
-function Sec({ n, label, wide, children }) {
+function Sec({ n, label, wide, aside, children }) {
   return (
     <section className="ab-sec grid12 hatch-host" data-reveal>
       <Cross pos="tl" />
@@ -41,6 +42,7 @@ function Sec({ n, label, wide, children }) {
         <span className="sys-label ab-sec__label rv" style={{ '--d': 1 }}>{label}</span>
       </h2>
       <div className={`ab-sec__body rv ${wide ? 'ab-sec__body--wide' : ''}`} style={{ '--d': 2 }}>{children}</div>
+      {aside}
     </section>
   )
 }
@@ -61,7 +63,16 @@ export default function About() {
       <div className="container">
         <PageTitle word="about" live label={strings.profile.name} note={[strings.hero.eyebrow[lang], 'PROFILE — WORKFLOW']} />
 
-        <Sec n={num()} label={t.profileLabel[lang]}>
+        <Sec
+          n={num()}
+          label={t.profileLabel[lang]}
+          aside={
+            // [사진교체] public/assets/about/profile.webp (배경 지운 사진)
+            <figure className="ab-photo rv" style={{ '--d': 3 }}>
+              <img src={asset('/assets/about/profile.webp')} alt={strings.profile.name} loading="lazy" decoding="async" />
+            </figure>
+          }
+        >
           <p className="ab-text ab-text--lead"><RichText text={t.body[lang]} /></p>
           {/* SNS 링크 — 항목·주소는 strings.js → contact.links (Contact 페이지와 같은 목록) */}
           <ul className="ab-links sys-label">
