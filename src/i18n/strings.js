@@ -122,11 +122,11 @@ export const strings = {
       { label: 'Instagram', handle: '@acm._.abyss_', href: 'https://www.instagram.com/acm._.abyss_' },
       { label: 'YouTube', handle: '@aucalme9', href: 'https://www.youtube.com/@aucalme9' },
     ],
-    // PDF 문서 바로가기 [내용수정] — 파일은 public/assets/docs/ (같은 이름으로 덮어쓰면 교체)
+    // PDF 문서 바로가기 [내용수정] — 파일은 public/assets/docs/ (같은 이름으로 덮어쓰면 교체 · 바꾼 뒤 ?v= 날짜도 올려야 브라우저가 새 파일을 받음)
     docsLabel: { ko: 'DOCUMENTS', en: 'DOCUMENTS' },
     docs: [
-      { label: 'Portfolio', desc: { ko: '포트폴리오', en: 'Selected works' }, href: '/assets/docs/LEE_JAEHOON_PORTFOLIO.pdf' },
-      { label: 'Resume', desc: { ko: '이력서 / 자기소개서', en: 'Resume / Cover letter' }, href: '/assets/docs/LEE_JAEHOON_RESUME.pdf' },
+      { label: 'Portfolio', desc: { ko: '포트폴리오', en: 'Selected works' }, href: '/assets/docs/LEE_JAEHOON_PORTFOLIO.pdf?v=20261217' },
+      { label: 'Resume', desc: { ko: '이력서 / 자기소개서', en: 'Resume / Cover letter' }, href: '/assets/docs/LEE_JAEHOON_RESUME.pdf?v=20261217' },
     ],
   },
 
